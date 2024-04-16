@@ -21,14 +21,35 @@ import com.sendgrid.helpers.mail.objects.Email;
 
 import com.theassay.wealthmax.advisorapp.dto.*;
 import com.theassay.wealthmax.advisorapp.enity.*;
+import com.theassay.wealthmax.advisorapp.mapper.*;
+import com.theassay.wealthmax.advisorapp.mapper.AddressHistoryPreviousMapper;
+import com.theassay.wealthmax.advisorapp.mapper.AdvisorMapper;
+import com.theassay.wealthmax.advisorapp.mapper.AuthBusinessRoleMapper;
+import com.theassay.wealthmax.advisorapp.mapper.AuthorisationMapper;
+import com.theassay.wealthmax.advisorapp.mapper.CategoryMapper;
+import com.theassay.wealthmax.advisorapp.mapper.ConductCompetentMapper;
+import com.theassay.wealthmax.advisorapp.mapper.ConductMapper;
+import com.theassay.wealthmax.advisorapp.mapper.CpdRegisterMapper;
+import com.theassay.wealthmax.advisorapp.mapper.CurrentAdressMapper;
+import com.theassay.wealthmax.advisorapp.mapper.DeclarationMapper;
+import com.theassay.wealthmax.advisorapp.mapper.DirectorshipsMapper;
+import com.theassay.wealthmax.advisorapp.mapper.DocumentsMapper;
+import com.theassay.wealthmax.advisorapp.mapper.EmployeeDocumentsMapper;
+import com.theassay.wealthmax.advisorapp.mapper.EmploymentHistoryMapper;
+import com.theassay.wealthmax.advisorapp.mapper.ExamAcceptInstructionsMapper;
+import com.theassay.wealthmax.advisorapp.mapper.ExamAnswerMapper;
+import com.theassay.wealthmax.advisorapp.mapper.ExamMapper;
+import com.theassay.wealthmax.advisorapp.mapper.ExamMaterialMapper;
+import com.theassay.wealthmax.advisorapp.mapper.ExamSummaryMapper;
+import com.theassay.wealthmax.advisorapp.mapper.PersonalInformationMapper;
+import com.theassay.wealthmax.advisorapp.mapper.PreviousFirmMapper;
+import com.theassay.wealthmax.advisorapp.mapper.QuestionMapper;
 import com.theassay.wealthmax.advisorapp.repository.*;
 import com.theassay.wealthmax.advisorapp.service.AdvisorApplicationService;
 import com.theassay.wealthmax.common.CommonObject;
 import com.theassay.wealthmax.common.CommonResponse;
-
 import lombok.extern.slf4j.Slf4j;
-
-import org.modelmapper.ModelMapper;
+// import org.modelmapper.ModelMapper;
 // import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -55,6 +76,108 @@ import java.time.LocalDate;
 @Transactional
 @Service
 public class AdvisorApplicationServiceImpl implements AdvisorApplicationService {
+
+	@Autowired
+	AdvisorMapper advisorMapper;
+
+	@Autowired
+	PersonalInformationMapper personalInformationMapper;
+
+	@Autowired
+	AuthorisationMapper authorisationMapper;
+
+	@Autowired
+	AuthBusinessRoleMapper authBusinessRoleMapper;
+
+	@Autowired
+	CategoryMapper categoryMapper;
+
+	@Autowired
+
+	ExamMapper examMapper;
+
+	@Autowired
+	CpdRegisterMapper cpdRegisterMapper;
+
+	@Autowired
+	QuestionMapper questionMapper;
+
+	@Autowired
+
+	ConductMapper conductMapper;
+
+	@Autowired
+
+	ConductCompetentMapper conductCompetentMapper;
+
+	@Autowired
+
+	CurrentAdressMapper currentAdressMapper;
+
+	@Autowired
+	ExamAnswerMapper examAnswerMapper;
+
+	@Autowired
+
+	AddressHistoryPreviousMapper addressHistoryPreviousMapper;
+
+	@Autowired
+
+	DeclarationMapper declarationMapper;
+
+	@Autowired
+	DirectorshipsMapper directorshipsMapper;
+
+	@Autowired
+	DocumentsMapper documentsMapper;
+
+	@Autowired
+
+	EmployeeDocumentsMapper employeeDocumentsMapper;
+
+	@Autowired
+
+	EmploymentHistoryMapper employmentHistoryMapper;
+
+	@Autowired
+	PreviousFirmMapper previousFirmMapper;
+
+	@Autowired
+
+	ExamAcceptInstructionsMapper examAcceptInstructionsMapper;
+
+	@Autowired
+	ExamMaterialMapper examMaterialMapper;
+
+	@Autowired
+
+	ExamSummaryMapper examSummaryMapper;
+
+	@Autowired
+
+	FinancialInfoMapper financialInfoMapper;
+
+	@Autowired
+
+	FinancialPropertyMapper financialProperty;
+
+	@Autowired
+	QualificationMapper qualificationMapper;
+
+	@Autowired
+
+	PersonalDetailsMapper personalDetailsMapper;
+
+	@Autowired
+	MedicalDetailsMapper medicalDetailsMapper;
+
+	@Autowired
+
+	SalesInfoMapper salesInfoMapper;
+
+	@Autowired
+
+	NotificationTemplateMapper notificationTemplateMapper;
 
 	@Autowired
 	SendGrid sendGrid;
@@ -179,7 +302,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addAdvisor(AdvisorReq request) {
 		CommonResponse response = new CommonResponse();
-		AdvisorEntity entity = new AdvisorEntity();
+		AdvisorEntity entity = advisorMapper.dtoToEntity(request);
 
 		// List<AdvisorEntity> storeEmail=advisorRepository.findAll();
 
@@ -187,56 +310,56 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 			entity.setId(request.getId());
 		}
 
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setRecruitingManager(request.getRecruitingManager());
-		entity.setRecruitingManagerId(request.getRecruitingManagerId());
-		entity.setNameOfCandidate(request.getNameOfCandidate());
-		entity.setDomeeting(request.getDomeeting());
-		entity.setEmailId(request.getEmailId());
-		entity.setPhoneNo(request.getPhoneNo());
-		entity.setIncome(request.getIncome());
-		entity.setIncomeToEarn(request.getIncomeToEarn());
-		entity.setGoals(request.getGoals());
-		entity.setClients(request.getClients());
-		entity.setFamilyMembers(request.getFamilyMembers());
-		entity.setReferrals(request.getReferrals());
-		entity.setProtectionAdviser(request.getProtectionAdviser());
-		entity.setRole(request.getRole());
-		entity.setFurtherAppointments(request.getFurtherAppointments());
-		entity.setAchievements(request.getAchievements());
-		entity.setMotivates(request.getMotivates());
-		entity.setWorkExample(request.getWorkExample());
-		entity.setFairly(request.getFairly());
-		entity.setWealthmaxProtection(request.getWealthmaxProtection());
-		entity.setCustomerSatisfaction(request.getCustomerSatisfaction());
-		entity.setPersuade(request.getPersuade());
-		entity.setRapport(request.getRapport());
-		entity.setSubstantiate(request.getSubstantiate());
-		entity.setReasons(request.getReasons());
-		entity.setReferees(request.getReferees());
-		entity.setRecommend(request.getRecommend());
-		entity.setApplicable(request.getApplicable());
-		entity.setPros(request.getPros());
-		entity.setCons(request.getCons());
-		entity.setNotes(request.getNotes());
-		entity.setAspiration(request.getAspiration());
-		entity.setFinancialServices(request.getFinancialServices());
-		entity.setTechnology(request.getTechnology());
-		entity.setTrainings(request.getTrainings());
-		entity.setEarn(request.getEarn());
-		entity.setDressed(request.getDressed());
-		entity.setArriveOnTime(request.getArriveOnTime());
-		entity.setStatus(request.getStatus());
-		entity.setCompletion(request.getCompletion());
-		entity.setSentDate(new Date());
-		entity.setCompletedDate(request.getCompletedDate());
-		entity.setSubmittedDate(request.getSubmittedDate());
-		entity.setIntroducerId(request.getIntroducerId());
-		entity.setIntroducerName(request.getIntroducerName());
-		entity.setAreaManagerId(request.getAreaManagerId());
-		entity.setAreaManagerName(request.getAreaManagerName());
-		entity.setDesignation(request.getDesignation());
-		entity.setPassword(request.getPassword());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setRecruitingManager(request.getRecruitingManager());
+		// entity.setRecruitingManagerId(request.getRecruitingManagerId());
+		// entity.setNameOfCandidate(request.getNameOfCandidate());
+		// entity.setDomeeting(request.getDomeeting());
+		// entity.setEmailId(request.getEmailId());
+		// entity.setPhoneNo(request.getPhoneNo());
+		// entity.setIncome(request.getIncome());
+		// entity.setIncomeToEarn(request.getIncomeToEarn());
+		// entity.setGoals(request.getGoals());
+		// entity.setClients(request.getClients());
+		// entity.setFamilyMembers(request.getFamilyMembers());
+		// entity.setReferrals(request.getReferrals());
+		// entity.setProtectionAdviser(request.getProtectionAdviser());
+		// entity.setRole(request.getRole());
+		// entity.setFurtherAppointments(request.getFurtherAppointments());
+		// entity.setAchievements(request.getAchievements());
+		// entity.setMotivates(request.getMotivates());
+		// entity.setWorkExample(request.getWorkExample());
+		// entity.setFairly(request.getFairly());
+		// entity.setWealthmaxProtection(request.getWealthmaxProtection());
+		// entity.setCustomerSatisfaction(request.getCustomerSatisfaction());
+		// entity.setPersuade(request.getPersuade());
+		// entity.setRapport(request.getRapport());
+		// entity.setSubstantiate(request.getSubstantiate());
+		// entity.setReasons(request.getReasons());
+		// entity.setReferees(request.getReferees());
+		// entity.setRecommend(request.getRecommend());
+		// entity.setApplicable(request.getApplicable());
+		// entity.setPros(request.getPros());
+		// entity.setCons(request.getCons());
+		// entity.setNotes(request.getNotes());
+		// entity.setAspiration(request.getAspiration());
+		// entity.setFinancialServices(request.getFinancialServices());
+		// entity.setTechnology(request.getTechnology());
+		// entity.setTrainings(request.getTrainings());
+		// entity.setEarn(request.getEarn());
+		// entity.setDressed(request.getDressed());
+		// entity.setArriveOnTime(request.getArriveOnTime());
+		// entity.setStatus(request.getStatus());
+		// entity.setCompletion(request.getCompletion());
+		// entity.setSentDate(new Date());
+		// entity.setCompletedDate(request.getCompletedDate());
+		// entity.setSubmittedDate(request.getSubmittedDate());
+		// entity.setIntroducerId(request.getIntroducerId());
+		// entity.setIntroducerName(request.getIntroducerName());
+		// entity.setAreaManagerId(request.getAreaManagerId());
+		// entity.setAreaManagerName(request.getAreaManagerName());
+		// entity.setDesignation(request.getDesignation());
+		// entity.setPassword(request.getPassword());
 
 		// if(storeEmail.equals(entity.getEmailId())){
 		// response.setStatus("EMAIL ALREADY EXIST");
@@ -247,27 +370,37 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		advisorRepository.save(entity);
 
 		if (entity != null) {
-			PersonalInformationEntity personalEntity = new PersonalInformationEntity();
-			personalEntity.setAdvisorId(request.getAdvisorId());
-			personalEntity.setFullName(request.getNameOfCandidate());
-			personalEntity.setArName(request.getRecruitingManager());
-			personalEntity.setBdmReferenceName(request.getIntroducerName());
-			personalEntity.setEmailAddress(request.getEmailId());
-			personalEntity.setTelePhone(Long.parseLong(request.getPhoneNo()));
-			personalEntity.setAdvisorStatus("INITIATED");
-			personalEntity.setJobTitle(request.getDesignation());
-			personalEntity.setComplianceComments(request.getComments());
+			// PersonalInformationEntity personalEntity = new PersonalInformationEntity();
+			PersonalInformationEntity personalEntity = personalInformationMapper.dtoToEntity(request);
 
-			personalInformationRepository.save(personalEntity);
-			if (personalEntity != null) {
-				sendAdvisorMail(request.getEmailId(), request.getNameOfCandidate(), request.getPassword(),
-						request.getAdvisorId());
-				response.setStatus("SUCCESS");
-				response.setMessage("Saved Successfully");
-			} else {
-				response.setStatus("FAILED");
-				response.setMessage("Unable to save. Please try later");
-			}
+			// personalEntity.setAdvisorId(request.getAdvisorId());
+			// personalEntity.setFullName(request.getNameOfCandidate());
+			// personalEntity.setArName(request.getRecruitingManager());
+			// personalEntity.setBdmReferenceName(request.getIntroducerName());
+			// personalEntity.setEmailAddress(request.getEmailId());
+			// personalEntity.setTelePhone(Long.parseLong(request.getPhoneNo()));
+			personalEntity.setAdvisorStatus("INITIATED");
+			// personalEntity.setJobTitle(request.getDesignation());
+			// personalEntity.setComplianceComments(request.getComments());
+		}
+		// personalInformationRepository.save(personalEntity);
+		// if (personalEntity != null) {
+		// // sendAdvisorMail(request.getEmailId(), request.getNameOfCandidate(),
+		// // request.getPassword(),
+		// // request.getAdvisorId());
+		// // response.setStatus("SUCCESS");
+		// // response.setMessage("Saved Successfully");
+		// // } else {
+		// // response.setStatus("FAILED");
+		// // response.setMessage("Unable to save. Please try later");
+		// // }
+		// } else {
+		// response.setStatus("FAILED");
+		// response.setMessage("Unable to save. Please try later");
+		// }
+		if (entity != null) {
+			response.setStatus("SUCCESS");
+			response.setMessage("Saved Successfully");
 		} else {
 			response.setStatus("FAILED");
 			response.setMessage("Unable to save. Please try later");
@@ -279,34 +412,35 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse personalInformation(PersonalInformationReq request) {
 		CommonResponse response = new CommonResponse();
-		PersonalInformationEntity entity = new PersonalInformationEntity();
+		// PersonalInformationEntity entity = new PersonalInformationEntity();
+		PersonalInformationEntity entity = personalInformationMapper.dtoToEntity(request);
 		// To edit and save
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setTitle(request.getTitle());
-		entity.setFullName(request.getFullName());
-		entity.setEmailAddress(request.getEmailAddress());
-		entity.setArName(request.getArName());
-		entity.setTelePhone(request.getTelePhone());
-		entity.setMobile(request.getMobile());
-		entity.setDateOfBirth(request.getDateOfBirth());
-		entity.setNiNumber(request.getNiNumber());
-		entity.setNationality(request.getNationality());
-		entity.setPreviousName(request.getPreviousName());
-		entity.setDateOfNameChange(request.getDateOfNameChange());
-		entity.setHearAboutUs(request.getHearAboutUs());
-		entity.setReasonForChange(request.getReasonForChange());
-		entity.setIndividualRefNum(request.getIndividualRefNum());
-		entity.setBdmReferenceName(request.getBdmReferenceName());
-		entity.setAdvisorStatus("INPROGRESS");
-		entity.setCreatedOn(new Timestamp(System.currentTimeMillis()));
-		entity.setCreatedBy(request.getReferredBy());
-		entity.setLastUpdatedOn(new Timestamp(System.currentTimeMillis()));
-		entity.setLastUpdatedBy(request.getAdvisorId());
-		entity.setJobTitle(request.getJobTitle());
-		entity.setComplianceComments(request.getComplianceComments());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setTitle(request.getTitle());
+		// entity.setFullName(request.getFullName());
+		// entity.setEmailAddress(request.getEmailAddress());
+		// entity.setArName(request.getArName());
+		// entity.setTelePhone(request.getTelePhone());
+		// entity.setMobile(request.getMobile());
+		// entity.setDateOfBirth(request.getDateOfBirth());
+		// entity.setNiNumber(request.getNiNumber());
+		// entity.setNationality(request.getNationality());
+		// entity.setPreviousName(request.getPreviousName());
+		// entity.setDateOfNameChange(request.getDateOfNameChange());
+		// entity.setHearAboutUs(request.getHearAboutUs());
+		// entity.setReasonForChange(request.getReasonForChange());
+		// entity.setIndividualRefNum(request.getIndividualRefNum());
+		// entity.setBdmReferenceName(request.getBdmReferenceName());
+		// entity.setAdvisorStatus("INPROGRESS");
+		// entity.setCreatedOn(new Timestamp(System.currentTimeMillis()));
+		// entity.setCreatedBy(request.getReferredBy());
+		// entity.setLastUpdatedOn(new Timestamp(System.currentTimeMillis()));
+		// entity.setLastUpdatedBy(request.getAdvisorId());
+		// entity.setJobTitle(request.getJobTitle());
+		// entity.setComplianceComments(request.getComplianceComments());
 
 		entity = personalInformationRepository.save(entity);
 		if (entity != null) {
@@ -740,15 +874,15 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 				}
 
 				// if ("APPROVED".equals(advisorStatus)) {
-				// if ("director".equals(role))
-				// distList.add(0, complianceEmail);
-				// distList.add(1, advEntity.getRecruitingManagerId());
-				// if ("Onboarding".equals(role))
-				// distList.add(0, directorEmail);
-				// distList.add(1, advEntity.getRecruitingManagerId());
-				// // distList.add(2,"info@theassay.co.uk");
-				// sendOtherMails("APPROVAL_MAIL", distList, advEntity.getNameOfCandidate(),
-				// comments);
+				// 	if ("director".equals(role))
+				// 		distList.add(0, complianceEmail);
+				// 	distList.add(1, advEntity.getRecruitingManagerId());
+				// 	if ("Onboarding".equals(role))
+				// 		distList.add(0, directorEmail);
+				// 	distList.add(1, advEntity.getRecruitingManagerId());
+				// 	// distList.add(2,"info@theassay.co.uk");
+				// 	sendOtherMails("APPROVAL_MAIL", distList, advEntity.getNameOfCandidate(),
+				// 			comments);
 				// }
 
 				// TODO: Rejected by Director - Hello
@@ -759,7 +893,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 				// send mail to director and manager
 				// TODO: Approved by Director
 				// send mail to compliance and manager
-
+				//
 				// What do we need here?
 				// Role who is approving / rejecting - get from approve action in UI
 				// Manager ID -- Capture at interview form
@@ -864,44 +998,49 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addressHistory(AddressHistoryReq request) {
 		CommonResponse response = new CommonResponse();
-		CurrentAddressEntity currEntity = new CurrentAddressEntity();
+		// CurrentAddressEntity currEntity = new CurrentAddressEntity();
+		CurrentAddressEntity currEntity = currentAdressMapper.dtoToEntity(request);
 		// To edit and save
 		if (request.getId() != null) {
 			currEntity.setId(request.getId());
 		}
-		currEntity.setAdvisorId(request.getAdvisorId());
-		currEntity.setCurrAddress(request.getCurrAddress());
-		currEntity.setPostCode(request.getPostCode());
-		currEntity.setResidentialStatus(request.getResidentialStatus());
-		currEntity.setStayStartDate(request.getStayStartDate());
+		// currEntity.setAdvisorId(request.getAdvisorId());
+		// currEntity.setCurrAddress(request.getCurrAddress());
+		// currEntity.setPostCode(request.getPostCode());
+		// currEntity.setResidentialStatus(request.getResidentialStatus());
+		// currEntity.setStayStartDate(request.getStayStartDate());
 		currEntity.setCreatedOn(new Timestamp(System.currentTimeMillis()));
-		currEntity.setCreatedBy(request.getAdvisorId());
+		// currEntity.setCreatedBy(request.getAdvisorId());
 		currEntity.setLastUpdatedOn(new Timestamp(System.currentTimeMillis()));
-		currEntity.setLastUpdatedBy(request.getAdvisorId());
-		currEntity.setManualEnter(request.getManualEnter());
-		currEntity.setComplianceComments(request.getComplianceComments());
+		// currEntity.setLastUpdatedBy(request.getAdvisorId());
+		// currEntity.setManualEnter(request.getManualEnter());
+		// currEntity.setComplianceComments(request.getComplianceComments());
 
 		currEntity = currentAddressRepository.save(currEntity);
 		if (currEntity != null) {
 			if (request.previousAddr.size() > 0) {
 				List<PreviousAddressEntity> prevEntity = new ArrayList<>();
 				for (int i = 0; i < request.previousAddr.size(); i++) {
-					PreviousAddressEntity entity = new PreviousAddressEntity();
+
+					// PreviousAddressEntity entity= new PreviousAddressEntity();
+					AddressHistoryPreviousReq previousReq = request.previousAddr.get(i);
+					PreviousAddressEntity entity = addressHistoryPreviousMapper
+							.addressHistoryReqToPreviousAddressEntity(previousReq);
 					// To edit and save
 					if (request.previousAddr.get(i).getId() != null) {
 						entity.setId(request.previousAddr.get(i).getId());
 					}
-					entity.setAdvisorId(request.previousAddr.get(i).getAdvisorId());
-					entity.setCurrAddress(request.previousAddr.get(i).getCurrAddress());
-					entity.setPostCode(request.previousAddr.get(i).getPostCode());
-					entity.setResidentialStatus(request.previousAddr.get(i).getResidentialStatus());
-					entity.setStayStartDate(request.previousAddr.get(i).getStayStartDate());
-					entity.setStayEndDate(request.previousAddr.get(i).getStayEndDate());
+					// entity.setAdvisorId(request.previousAddr.get(i).getAdvisorId());
+					// entity.setCurrAddress(request.previousAddr.get(i).getCurrAddress());
+					// entity.setPostCode(request.previousAddr.get(i).getPostCode());
+					// entity.setResidentialStatus(request.previousAddr.get(i).getResidentialStatus());
+					// entity.setStayStartDate(request.previousAddr.get(i).getStayStartDate());
+					// entity.setStayEndDate(request.previousAddr.get(i).getStayEndDate());
 					entity.setCreatedOn(new Timestamp(System.currentTimeMillis()));
-					entity.setCreatedBy(request.previousAddr.get(i).getAdvisorId());
+					// entity.setCreatedBy(request.previousAddr.get(i).getAdvisorId());
 					entity.setLastUpdatedOn(new Timestamp(System.currentTimeMillis()));
-					entity.setLastUpdatedBy(request.previousAddr.get(i).getAdvisorId());
-					entity.setManualEnter(request.previousAddr.get(i).getManualEnter());
+					// entity.setLastUpdatedBy(request.previousAddr.get(i).getAdvisorId());
+					// entity.setManualEnter(request.previousAddr.get(i).getManualEnter());
 					prevEntity.add(entity);
 				}
 
@@ -932,31 +1071,34 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addAuthorization(AuthorisationReq request) {
 		CommonResponse response = new CommonResponse();
-		AuthorisationEntity authEntity = new AuthorisationEntity();
+		// AuthorisationEntity authEntity = new AuthorisationEntity();
+		AuthorisationEntity authEntity = authorisationMapper.dtoToEntity(request);
 		// To edit and save
 		if (request.getId() != null) {
 			authEntity.setId(request.getId());
 		}
-		authEntity.setAdvisorId(request.getAdvisorId());
-		authEntity.setIsAdvisor(request.getIsAdvisor());
-		authEntity.setRole(request.getRole());
-		authEntity.setOverseasBusiness(request.getOverseasBusiness());
-		authEntity.setOverseasClient(request.getOverseasClient());
-		authEntity.setComplianceComments(request.getComplianceComments());
+		// authEntity.setAdvisorId(request.getAdvisorId());
+		// authEntity.setIsAdvisor(request.getIsAdvisor());
+		// authEntity.setRole(request.getRole());
+		// authEntity.setOverseasBusiness(request.getOverseasBusiness());
+		// authEntity.setOverseasClient(request.getOverseasClient());
+		// authEntity.setComplianceComments(request.getComplianceComments());
 
 		authEntity = authorisationRepository.save(authEntity);
+		// System.err.println(authEntity);
 		if (authEntity != null) {
 			List<AuthBusinessRoleEntity> roleList = new ArrayList<>();
 			for (int i = 0; i < request.roles.size(); i++) {
-				AuthBusinessRoleEntity roleEntity = new AuthBusinessRoleEntity();
+				// AuthBusinessRoleEntity roleEntity = new AuthBusinessRoleEntity();
+				AuthBusinessRoleEntity roleEntity = authBusinessRoleMapper.dtoToEntity(request);
 				// To edit and save
 				if (request.roles.get(i).getId() != null) {
 					roleEntity.setId(request.roles.get(i).getId());
 				}
-				roleEntity.setAdvisorId(request.roles.get(i).getAdvisorId());
-				roleEntity.setAuthorisationId(authEntity.getId());
-				roleEntity.setRole(request.roles.get(i).getRole());
-				roleEntity.setValue(request.roles.get(i).getValue());
+				// roleEntity.setAdvisorId(request.roles.get(i).getAdvisorId());
+				// roleEntity.setAuthorisationId(authEntity.getId());
+				// roleEntity.setRole(request.roles.get(i).getRole());
+				// roleEntity.setValue(request.roles.get(i).getValue());
 
 				roleList.add(roleEntity);
 			}
@@ -982,64 +1124,66 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addConduct(ConductReq request) {
 		CommonResponse response = new CommonResponse();
-		ConductEntity conductEntity = new ConductEntity();
+		// ConductEntity conductEntity = new ConductEntity();
+		ConductEntity conductEntity = conductMapper.dtoToEntity(request);
 		// To edit and save
 		if (request.getId() != null) {
 			conductEntity.setId(request.getId());
 		}
-		conductEntity.setAdvisorId(request.getAdvisorId());
-		conductEntity.setTraineeAdvisers(request.getTraineeAdvisers());
-		conductEntity.setTraineeAdvisersFrom(request.getTraineeAdvisersFrom());
-		conductEntity.setTraineeAdvisersTo(request.getTraineeAdvisersTo());
-		conductEntity.setSupervisingTraineeAdvisers(request.getSupervisingTraineeAdvisers());
-		conductEntity.setCpdActivity(request.getCpdActivity());
-		conductEntity.setCriminalConvictions(request.getCriminalConvictions());
-		conductEntity.setBankruptcyProceedings(request.getBankruptcyProceedings());
-		conductEntity.setPanelRemoval(request.getPanelRemoval());
-		conductEntity.setSaleOfArch(request.getSaleOfArch());
-		conductEntity.setFcaWarning(request.getFcaWarning());
-		conductEntity.setRegulatedBusiness(request.getRegulatedBusiness());
-		conductEntity.setRegulatedActivity(request.getRegulatedActivity());
-		conductEntity.setFitnessAndPropriety(request.getFitnessAndPropriety());
-		conductEntity.setBusinessFirmIndividual(request.getBusinessFirmIndividual());
-		conductEntity.setFirmOrIndividual(request.getFirmOrIndividual());
-		conductEntity.setFinancialServicesIndustry(request.getFinancialServicesIndustry());
-		conductEntity.setMonthlyExpenses(request.getMonthlyExpenses());
-		conductEntity.setTotalAssets(request.getTotalAssets());
-		conductEntity.setPropertyRepossessed(request.getPropertyRepossessed());
-		conductEntity.setCountyCourtJudgement(request.getCountyCourtJudgement());
-		conductEntity.setBankruptcyOrder(request.getBankruptcyOrder());
-		conductEntity.setPaymentArrangement(request.getPaymentArrangement());
-		conductEntity.setAdditionalInformation(request.getAdditionalInformation());
-		conductEntity.setOverdrafts(request.getOverdrafts());
-		conductEntity.setCriminalOffence(request.getCriminalOffence());
+		// conductEntity.setAdvisorId(request.getAdvisorId());
+		// conductEntity.setTraineeAdvisers(request.getTraineeAdvisers());
+		// conductEntity.setTraineeAdvisersFrom(request.getTraineeAdvisersFrom());
+		// conductEntity.setTraineeAdvisersTo(request.getTraineeAdvisersTo());
+		// conductEntity.setSupervisingTraineeAdvisers(request.getSupervisingTraineeAdvisers());
+		// conductEntity.setCpdActivity(request.getCpdActivity());
+		// conductEntity.setCriminalConvictions(request.getCriminalConvictions());
+		// conductEntity.setBankruptcyProceedings(request.getBankruptcyProceedings());
+		// conductEntity.setPanelRemoval(request.getPanelRemoval());
+		// conductEntity.setSaleOfArch(request.getSaleOfArch());
+		// conductEntity.setFcaWarning(request.getFcaWarning());
+		// conductEntity.setRegulatedBusiness(request.getRegulatedBusiness());
+		// conductEntity.setRegulatedActivity(request.getRegulatedActivity());
+		// conductEntity.setFitnessAndPropriety(request.getFitnessAndPropriety());
+		// conductEntity.setBusinessFirmIndividual(request.getBusinessFirmIndividual());
+		// conductEntity.setFirmOrIndividual(request.getFirmOrIndividual());
+		// conductEntity.setFinancialServicesIndustry(request.getFinancialServicesIndustry());
+		// conductEntity.setMonthlyExpenses(request.getMonthlyExpenses());
+		// conductEntity.setTotalAssets(request.getTotalAssets());
+		// conductEntity.setPropertyRepossessed(request.getPropertyRepossessed());
+		// conductEntity.setCountyCourtJudgement(request.getCountyCourtJudgement());
+		// conductEntity.setBankruptcyOrder(request.getBankruptcyOrder());
+		// conductEntity.setPaymentArrangement(request.getPaymentArrangement());
+		// conductEntity.setAdditionalInformation(request.getAdditionalInformation());
+		// conductEntity.setOverdrafts(request.getOverdrafts());
+		// conductEntity.setCriminalOffence(request.getCriminalOffence());
 
-		conductEntity.setCriminalConvictionsDesc(request.getCriminalConvictionsDesc());
-		conductEntity.setBankruptcyProceedingsDesc(request.getBankruptcyProceedingsDesc());
-		conductEntity.setPanelRemovalDesc(request.getPanelRemovalDesc());
-		conductEntity.setSaleOfArchDesc(request.getSaleOfArchDesc());
-		conductEntity.setFcaWarningDesc(request.getFcaWarningDesc());
-		conductEntity.setRegulatedBusinessDesc(request.getRegulatedBusinessDesc());
-		conductEntity.setRegulatedActivityDesc(request.getRegulatedActivityDesc());
-		conductEntity.setFitnessAndProprietyDesc(request.getFitnessAndProprietyDesc());
-		conductEntity.setBusinessFirmIndividualDesc(request.getBusinessFirmIndividualDesc());
-		conductEntity.setFirmOrIndividualDesc(request.getFirmOrIndividualDesc());
-		conductEntity.setMonthlyExpensesDesc(request.getMonthlyExpensesDesc());
-		conductEntity.setTotalAssetsDesc(request.getTotalAssetsDesc());
-		conductEntity.setPropertyRepossessedDesc(request.getPropertyRepossessedDesc());
-		conductEntity.setCountyCourtJudgementDesc(request.getCountyCourtJudgementDesc());
-		conductEntity.setBankruptcyOrderDesc(request.getBankruptcyOrderDesc());
-		conductEntity.setPaymentArrangementDesc(request.getPaymentArrangementDesc());
-		conductEntity.setAdditionalInformationDesc(request.getAdditionalInformationDesc());
-		conductEntity.setOverdraftsDesc(request.getOverdraftsDesc());
-		conductEntity.setCriminalOffenceDesc(request.getCriminalOffenceDesc());
-		conductEntity.setComplianceComments(request.getComplianceComments());
+		// conductEntity.setCriminalConvictionsDesc(request.getCriminalConvictionsDesc());
+		// conductEntity.setBankruptcyProceedingsDesc(request.getBankruptcyProceedingsDesc());
+		// conductEntity.setPanelRemovalDesc(request.getPanelRemovalDesc());
+		// conductEntity.setSaleOfArchDesc(request.getSaleOfArchDesc());
+		// conductEntity.setFcaWarningDesc(request.getFcaWarningDesc());
+		// conductEntity.setRegulatedBusinessDesc(request.getRegulatedBusinessDesc());
+		// conductEntity.setRegulatedActivityDesc(request.getRegulatedActivityDesc());
+		// conductEntity.setFitnessAndProprietyDesc(request.getFitnessAndProprietyDesc());
+		// conductEntity.setBusinessFirmIndividualDesc(request.getBusinessFirmIndividualDesc());
+		// conductEntity.setFirmOrIndividualDesc(request.getFirmOrIndividualDesc());
+		// conductEntity.setMonthlyExpensesDesc(request.getMonthlyExpensesDesc());
+		// conductEntity.setTotalAssetsDesc(request.getTotalAssetsDesc());
+		// conductEntity.setPropertyRepossessedDesc(request.getPropertyRepossessedDesc());
+		// conductEntity.setCountyCourtJudgementDesc(request.getCountyCourtJudgementDesc());
+		// conductEntity.setBankruptcyOrderDesc(request.getBankruptcyOrderDesc());
+		// conductEntity.setPaymentArrangementDesc(request.getPaymentArrangementDesc());
+		// conductEntity.setAdditionalInformationDesc(request.getAdditionalInformationDesc());
+		// conductEntity.setOverdraftsDesc(request.getOverdraftsDesc());
+		// conductEntity.setCriminalOffenceDesc(request.getCriminalOffenceDesc());
+		// conductEntity.setComplianceComments(request.getComplianceComments());
 
 		conductEntity = conductRepository.save(conductEntity);
 		if (conductEntity != null) {
 			List<ConductCompetentAdviserEntity> ccaList = new ArrayList<>();
 
 			for (int i = 0; i < request.conductCompetentAdviser.size(); i++) {
+
 				ConductCompetentAdviserEntity ccaEntity = new ConductCompetentAdviserEntity();
 				// To edit and save
 				if (request.conductCompetentAdviser.get(i).getId() != null) {
@@ -1079,19 +1223,20 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		String advisorId = request.directorshipsList.get(0).getAdvisorId();
 
 		for (int i = 0; i < request.directorshipsList.size(); i++) {
-			DirectorshipsEntity entity = new DirectorshipsEntity();
+			// DirectorshipsEntity entity = new DirectorshipsEntity();
+			DirectorshipsEntity entity = directorshipsMapper.dtoToEntity(request.directorshipsList.get(i));
 			// To edit and save
 			if (request.directorshipsList.get(i).getId() != null) {
 				entity.setId(request.directorshipsList.get(i).getId());
 			}
-			entity.setAdvisorId(request.directorshipsList.get(i).getAdvisorId());
-			entity.setFirmName(request.directorshipsList.get(i).getFirmName());
-			entity.setNatureOfBusiness(request.directorshipsList.get(i).getNatureOfBusiness());
-			entity.setRoleInBusiness(request.directorshipsList.get(i).getRoleInBusiness());
-			entity.setDateFrom(request.directorshipsList.get(i).getDateFrom());
-			entity.setDateTo(request.directorshipsList.get(i).getDateTo());
-			entity.setShareholder(request.directorshipsList.get(i).getShareholder());
-			entity.setBusinessRelationship(request.directorshipsList.get(i).getBusinessRelationship());
+			// entity.setAdvisorId(request.directorshipsList.get(i).getAdvisorId());
+			// entity.setFirmName(request.directorshipsList.get(i).getFirmName());
+			// entity.setNatureOfBusiness(request.directorshipsList.get(i).getNatureOfBusiness());
+			// entity.setRoleInBusiness(request.directorshipsList.get(i).getRoleInBusiness());
+			// entity.setDateFrom(request.directorshipsList.get(i).getDateFrom());
+			// entity.setDateTo(request.directorshipsList.get(i).getDateTo());
+			// entity.setShareholder(request.directorshipsList.get(i).getShareholder());
+			// entity.setBusinessRelationship(request.directorshipsList.get(i).getBusinessRelationship());
 			entity.setComplianceComments(request.getComplianceComments());
 
 			list.add(entity);
@@ -1113,61 +1258,64 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addEmploymentHistory(EmploymentHistroryReq request) {
 		CommonResponse response = new CommonResponse();
-		EmploymentHistroryEntity entity = new EmploymentHistroryEntity();
+		// EmploymentHistroryEntity entity = new EmploymentHistroryEntity();
+		EmploymentHistroryEntity entity = employmentHistoryMapper.dtoToEntity(request);
 		// To edit and save
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setCurrentFirm(request.getCurrentFirm());
-		entity.setFirmFacNumber(request.getFirmFacNumber());
-		entity.setPositionHeld(request.getPositionHeld());
-		entity.setEmploymentStatus(request.getEmploymentStatus());
-		entity.setAddress(request.getAddress());
-		entity.setPostcode(request.getPostcode());
-		entity.setPeriodEmploymentFrom(request.getPeriodEmploymentFrom());
-		entity.setPeriodEmploymentTo(request.getPeriodEmploymentTo());
-		entity.setAppointedRepresentative(request.getAppointedRepresentative());
-		entity.setPrincipalName(request.getPrincipalName());
-		entity.setFcaRegulated(request.getFcaRegulated());
-		entity.setPrincipalFcaNumber(request.getPrincipalFcaNumber());
-		entity.setPrincipalsDuringEmployment(request.getPrincipalsDuringEmployment());
-		entity.setReferenceNow(request.getReferenceNow());
-		entity.setReferenceEmail(request.getReferenceEmail());
-		entity.setReferencePhone(request.getReferencePhone());
-		entity.setContactPerson(request.getContactPerson());
-		entity.setCurrentEmployer(request.getCurrentEmployer());
-		entity.setComplianceComments(request.getComplianceComments());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setCurrentFirm(request.getCurrentFirm());
+		// entity.setFirmFacNumber(request.getFirmFacNumber());
+		// entity.setPositionHeld(request.getPositionHeld());
+		// entity.setEmploymentStatus(request.getEmploymentStatus());
+		// entity.setAddress(request.getAddress());
+		// entity.setPostcode(request.getPostcode());
+		// entity.setPeriodEmploymentFrom(request.getPeriodEmploymentFrom());
+		// entity.setPeriodEmploymentTo(request.getPeriodEmploymentTo());
+		// entity.setAppointedRepresentative(request.getAppointedRepresentative());
+		// entity.setPrincipalName(request.getPrincipalName());
+		// entity.setFcaRegulated(request.getFcaRegulated());
+		// entity.setPrincipalFcaNumber(request.getPrincipalFcaNumber());
+		// entity.setPrincipalsDuringEmployment(request.getPrincipalsDuringEmployment());
+		// entity.setReferenceNow(request.getReferenceNow());
+		// entity.setReferenceEmail(request.getReferenceEmail());
+		// entity.setReferencePhone(request.getReferencePhone());
+		// entity.setContactPerson(request.getContactPerson());
+		// entity.setCurrentEmployer(request.getCurrentEmployer());
+		// entity.setComplianceComments(request.getComplianceComments());
 
 		entity = employmentHistroryRepository.save(entity);
 		if (entity != null) {
 			List<PreviousFirmEntity> entityList = new ArrayList<>();
 			for (int i = 0; i < request.previousFirm.size(); i++) {
-				PreviousFirmEntity preEntity = new PreviousFirmEntity();
+				// PreviousFirmEntity preEntity = new PreviousFirmEntity();
+				PreviousFirmReq previousFirmReq = request.previousFirm.get(i);
+				PreviousFirmEntity preEntity = previousFirmMapper.dtoToEntity(previousFirmReq);
 				// To edit and save
 				if (request.previousFirm.get(i).getId() != null) {
 					preEntity.setId(request.previousFirm.get(i).getId());
 				}
-				preEntity.setAdvisorId(request.previousFirm.get(i).getAdvisorId());
-				preEntity.setEmpHistoryId(entity.getId());
-				preEntity.setFirmName(request.previousFirm.get(i).getFirmName());
-				preEntity.setFirmFcaNumber(request.previousFirm.get(i).getFirmFcaNumber());
-				preEntity.setFcaRegulated(request.previousFirm.get(i).getFcaRegulated());
-				preEntity.setReferenceNow(request.previousFirm.get(i).getFcaRegulated());
-				preEntity.setPositionHeld(request.previousFirm.get(i).getPositionHeld());
-				preEntity.setEmploymentStatus(request.previousFirm.get(i).getEmploymentStatus());
-				preEntity.setAddress(request.previousFirm.get(i).getAddress());
-				preEntity.setPostcode(request.previousFirm.get(i).getPostcode());
-				preEntity.setPeriodOfEmploymentFrom(request.previousFirm.get(i).getPeriodOfEmploymentFrom());
-				preEntity.setPeriodOfEmploymentTo(request.previousFirm.get(i).getPeriodOfEmploymentTo());
-				preEntity.setEmploymentPrincipal(request.previousFirm.get(i).getEmploymentPrincipal());
-				preEntity.setReasonForLeaving(request.previousFirm.get(i).getReasonForLeaving());
-				preEntity.setProvideDetails(request.previousFirm.get(i).getProvideDetails());
-				preEntity.setContactFirm(request.previousFirm.get(i).getContactFirm());
-				preEntity.setReferenceEmail(request.previousFirm.get(i).getReferenceEmail());
-				preEntity.setReferencePhone(request.previousFirm.get(i).getReferencePhone());
-				preEntity.setGapsEmploymentHistory(request.previousFirm.get(i).getGapsEmploymentHistory());
-				preEntity.setContactPerson(request.previousFirm.get(i).getContactPerson());
+				// preEntity.setAdvisorId(request.previousFirm.get(i).getAdvisorId());
+				// preEntity.setEmpHistoryId(entity.getId());
+				// preEntity.setFirmName(request.previousFirm.get(i).getFirmName());
+				// preEntity.setFirmFcaNumber(request.previousFirm.get(i).getFirmFcaNumber());
+				// preEntity.setFcaRegulated(request.previousFirm.get(i).getFcaRegulated());
+				// preEntity.setReferenceNow(request.previousFirm.get(i).getFcaRegulated());
+				// preEntity.setPositionHeld(request.previousFirm.get(i).getPositionHeld());
+				// preEntity.setEmploymentStatus(request.previousFirm.get(i).getEmploymentStatus());
+				// preEntity.setAddress(request.previousFirm.get(i).getAddress());
+				// preEntity.setPostcode(request.previousFirm.get(i).getPostcode());
+				// preEntity.setPeriodOfEmploymentFrom(request.previousFirm.get(i).getPeriodOfEmploymentFrom());
+				// preEntity.setPeriodOfEmploymentTo(request.previousFirm.get(i).getPeriodOfEmploymentTo());
+				// preEntity.setEmploymentPrincipal(request.previousFirm.get(i).getEmploymentPrincipal());
+				// preEntity.setReasonForLeaving(request.previousFirm.get(i).getReasonForLeaving());
+				// preEntity.setProvideDetails(request.previousFirm.get(i).getProvideDetails());
+				// preEntity.setContactFirm(request.previousFirm.get(i).getContactFirm());
+				// preEntity.setReferenceEmail(request.previousFirm.get(i).getReferenceEmail());
+				// preEntity.setReferencePhone(request.previousFirm.get(i).getReferencePhone());
+				// preEntity.setGapsEmploymentHistory(request.previousFirm.get(i).getGapsEmploymentHistory());
+				// preEntity.setContactPerson(request.previousFirm.get(i).getContactPerson());
 				entityList.add(preEntity);
 			}
 
@@ -1192,34 +1340,35 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addQualifications(QualificationsReq request) {
 		CommonResponse response = new CommonResponse();
-		QualificationsEntity entity = new QualificationsEntity();
+		// QualificationsEntity entity = new QualificationsEntity();
+		QualificationsEntity entity = qualificationMapper.dtoToEntity(request);
 		// To edit and save
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setCemap(request.getCemap());
-		entity.setCemapDateAttained(request.getCemapDateAttained());
-		entity.setMaq(request.getMaq());
-		entity.setMaqDateAttained(request.getMaqDateAttained());
-		entity.setCemapBridge(request.getCemapBridge());
-		entity.setCemapBridgeDateAttained(request.getCemapBridgeDateAttained());
-		entity.setFpcCefa(request.getFpcCefa());
-		entity.setFpcCefaDateAttained(request.getFpcCefaDateAttained());
-		entity.setCflCf6(request.getCflCf6());
-		entity.setCflCf6DateAttained(request.getCflCf6DateAttained());
-		entity.setOtherRow1Col1(request.getOtherRow1Col1());
-		entity.setOtherRow1Col2(request.getOtherRow1Col2());
-		entity.setOtherRow1Col3(request.getOtherRow1Col3());
-		entity.setOtherRow2Col1(request.getOtherRow2Col1());
-		entity.setOtherRow2Col2(request.getOtherRow2Col2());
-		entity.setOtherRow2Col3(request.getOtherRow2Col3());
-		entity.setOtherRow3Col1(request.getOtherRow3Col1());
-		entity.setOtherRow3Col2(request.getOtherRow3Col2());
-		entity.setOtherRow3Col3(request.getOtherRow3Col3());
-		entity.setEduQual(request.getEduQual());
-		entity.setEduQualDateAttained(request.getEduQualDateAttained());
-		entity.setComplianceComments(request.getComplianceComments());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setCemap(request.getCemap());
+		// entity.setCemapDateAttained(request.getCemapDateAttained());
+		// entity.setMaq(request.getMaq());
+		// entity.setMaqDateAttained(request.getMaqDateAttained());
+		// entity.setCemapBridge(request.getCemapBridge());
+		// entity.setCemapBridgeDateAttained(request.getCemapBridgeDateAttained());
+		// entity.setFpcCefa(request.getFpcCefa());
+		// entity.setFpcCefaDateAttained(request.getFpcCefaDateAttained());
+		// entity.setCflCf6(request.getCflCf6());
+		// entity.setCflCf6DateAttained(request.getCflCf6DateAttained());
+		// entity.setOtherRow1Col1(request.getOtherRow1Col1());
+		// entity.setOtherRow1Col2(request.getOtherRow1Col2());
+		// entity.setOtherRow1Col3(request.getOtherRow1Col3());
+		// entity.setOtherRow2Col1(request.getOtherRow2Col1());
+		// entity.setOtherRow2Col2(request.getOtherRow2Col2());
+		// entity.setOtherRow2Col3(request.getOtherRow2Col3());
+		// entity.setOtherRow3Col1(request.getOtherRow3Col1());
+		// entity.setOtherRow3Col2(request.getOtherRow3Col2());
+		// entity.setOtherRow3Col3(request.getOtherRow3Col3());
+		// entity.setEduQual(request.getEduQual());
+		// entity.setEduQualDateAttained(request.getEduQualDateAttained());
+		// entity.setComplianceComments(request.getComplianceComments());
 
 		entity = qualificationsRepository.save(entity);
 		if (entity != null) {
@@ -1237,42 +1386,43 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addSalesInfo(SalesInfoReq request) {
 		CommonResponse response = new CommonResponse();
-		SalesInfoEntity entity = new SalesInfoEntity();
+		// SalesInfoEntity entity = new SalesInfoEntity();
+		SalesInfoEntity entity = salesInfoMapper.dtoToEntity(request);
 		// To edit and save
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setMortgageAdvisor(request.getMortgageAdvisor());
-		entity.setResidentialMortgages12(request.getResidentialMortgages12());
-		entity.setResidentialMortgages24(request.getResidentialMortgages24());
-		entity.setBuyToLet12(request.getBuyToLet12());
-		entity.setBuyToLet24(request.getBuyToLet24());
-		entity.setEquityRelease12(request.getEquityRelease12());
-		entity.setEquityRelease24(request.getEquityRelease24());
-		entity.setCommercialBusiness12(request.getCommercialBusiness12());
-		entity.setCommercialBusiness24(request.getCommercialBusiness24());
-		entity.setBridging12(request.getBridging12());
-		entity.setBridging24(request.getBridging24());
-		entity.setSecondCharge12(request.getSecondCharge12());
-		entity.setSecondCharge24(request.getSecondCharge24());
-		entity.setPrivateMedicalInsurance12(request.getPrivateMedicalInsurance12());
-		entity.setPrivateMedicalInsurance24(request.getPrivateMedicalInsurance24());
-		entity.setMortgageProtection12(request.getMortgageProtection12());
-		entity.setMortgageProtection24(request.getMortgageProtection24());
-		entity.setIncomeProtection12(request.getIncomeProtection12());
-		entity.setIncomeProtection24(request.getIncomeProtection24());
-		entity.setBusinessProtection12(request.getBusinessProtection12());
-		entity.setBusinessProtection24(request.getBusinessProtection24());
-		entity.setHomeInsurance12(request.getHomeInsurance12());
-		entity.setHomeInsurance24(request.getHomeInsurance24());
-		entity.setPaymentProtectionInsurance12(request.getPaymentProtectionInsurance12());
-		entity.setPaymentProtectionInsurance24(request.getPaymentProtectionInsurance24());
-		entity.setTotalTurnover12(request.getTotalTurnover12());
-		entity.setTotalTurnover24(request.getTotalTurnover24());
-		entity.setPersistency12(request.getPersistency12());
-		entity.setPersistency24(request.getPersistency24());
-		entity.setComplianceComments(request.getComplianceComments());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setMortgageAdvisor(request.getMortgageAdvisor());
+		// entity.setResidentialMortgages12(request.getResidentialMortgages12());
+		// entity.setResidentialMortgages24(request.getResidentialMortgages24());
+		// entity.setBuyToLet12(request.getBuyToLet12());
+		// entity.setBuyToLet24(request.getBuyToLet24());
+		// entity.setEquityRelease12(request.getEquityRelease12());
+		// entity.setEquityRelease24(request.getEquityRelease24());
+		// entity.setCommercialBusiness12(request.getCommercialBusiness12());
+		// entity.setCommercialBusiness24(request.getCommercialBusiness24());
+		// entity.setBridging12(request.getBridging12());
+		// entity.setBridging24(request.getBridging24());
+		// entity.setSecondCharge12(request.getSecondCharge12());
+		// entity.setSecondCharge24(request.getSecondCharge24());
+		// entity.setPrivateMedicalInsurance12(request.getPrivateMedicalInsurance12());
+		// entity.setPrivateMedicalInsurance24(request.getPrivateMedicalInsurance24());
+		// entity.setMortgageProtection12(request.getMortgageProtection12());
+		// entity.setMortgageProtection24(request.getMortgageProtection24());
+		// entity.setIncomeProtection12(request.getIncomeProtection12());
+		// entity.setIncomeProtection24(request.getIncomeProtection24());
+		// entity.setBusinessProtection12(request.getBusinessProtection12());
+		// entity.setBusinessProtection24(request.getBusinessProtection24());
+		// entity.setHomeInsurance12(request.getHomeInsurance12());
+		// entity.setHomeInsurance24(request.getHomeInsurance24());
+		// entity.setPaymentProtectionInsurance12(request.getPaymentProtectionInsurance12());
+		// entity.setPaymentProtectionInsurance24(request.getPaymentProtectionInsurance24());
+		// entity.setTotalTurnover12(request.getTotalTurnover12());
+		// entity.setTotalTurnover24(request.getTotalTurnover24());
+		// entity.setPersistency12(request.getPersistency12());
+		// entity.setPersistency24(request.getPersistency24());
+		// entity.setComplianceComments(request.getComplianceComments());
 
 		entity = salesInfoRepository.save(entity);
 
@@ -1291,67 +1441,70 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addFinancialInfo(FinancialInfoReq request) {
 		CommonResponse response = new CommonResponse();
-		FinancialInfoEntity entity = new FinancialInfoEntity();
+		// FinancialInfoEntity entity = new FinancialInfoEntity();
+		FinancialInfoEntity entity = financialInfoMapper.dtoToEntity(request);
 		// To edit and save
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setPrincipleResidence(request.getPrincipleResidence());
-		entity.setOtherProperties(request.getOtherProperties());
-		entity.setBankAccounts(request.getBankAccounts());
-		entity.setSavings(request.getSavings());
-		entity.setInvestments(request.getInvestments());
-		entity.setTotalAssets(request.getTotalAssets());
-		entity.setMortgage(request.getMortgage());
-		entity.setOtherMortgages(request.getOtherMortgages());
-		entity.setLoans(request.getLoans());
-		entity.setHirePurchase(request.getHirePurchase());
-		entity.setPaymentArrangements(request.getPaymentArrangements());
-		entity.setIndustryDebt(request.getIndustryDebt());
-		entity.setTotalLiabilities(request.getTotalLiabilities());
-		entity.setFullName(request.getFullName());
-		entity.setEmailId(request.getEmailId());
-		entity.setPhoneNo(request.getPhoneNo());
-		entity.setMortgageInPlace(request.getMortgageInPlace());
-		entity.setProtection(request.getProtection());
-		entity.setPropertyValue(request.getPropertyValue());
-		entity.setOutstandingValue(request.getOutstandingValue());
-		entity.setReMortgageDate(request.getReMortgageDate());
-		entity.setMortgageLender(request.getMortgageLender());
-		entity.setRateOfInterest(request.getRateOfInterest());
-		entity.setOutstandingTerm(request.getOutstandingTerm());
-		entity.setMonthlyPayment(request.getMonthlyPayment());
-		entity.setHaveAWill(request.getHaveAwill());
-		entity.setLifeCoverAmount(request.getLifeCoverAmount());
-		entity.setLifeCoverTerm(request.getLifeCoverTerm());
-		entity.setCriticalIllnessAmount(request.getCriticalIllnessAmount());
-		entity.setCriticalIllnessTerm(request.getCriticalIllnessTerm());
-		entity.setIncomeProtectionAmount(request.getIncomeProtectionAmount());
-		entity.setIncomeProtectionTerm(request.getIncomeProtectionTerm());
-		entity.setRelevantLifeAmount(request.getRelevantLifeAmount());
-		entity.setRelevantLifeTerm(request.getRelevantLifeTerm());
-		entity.setHealthInsuranceAmount(request.getHealthInsuranceAmount());
-		entity.setHealthInsuranceTerm(request.getHealthInsuranceTerm());
-		entity.setComplianceComments(request.getComplianceComments());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setPrincipleResidence(request.getPrincipleResidence());
+		// entity.setOtherProperties(request.getOtherProperties());
+		// entity.setBankAccounts(request.getBankAccounts());
+		// entity.setSavings(request.getSavings());
+		// entity.setInvestments(request.getInvestments());
+		// entity.setTotalAssets(request.getTotalAssets());
+		// entity.setMortgage(request.getMortgage());
+		// entity.setOtherMortgages(request.getOtherMortgages());
+		// entity.setLoans(request.getLoans());
+		// entity.setHirePurchase(request.getHirePurchase());
+		// entity.setPaymentArrangements(request.getPaymentArrangements());
+		// entity.setIndustryDebt(request.getIndustryDebt());
+		// entity.setTotalLiabilities(request.getTotalLiabilities());
+		// entity.setFullName(request.getFullName());
+		// entity.setEmailId(request.getEmailId());
+		// entity.setPhoneNo(request.getPhoneNo());
+		// entity.setMortgageInPlace(request.getMortgageInPlace());
+		// entity.setProtection(request.getProtection());
+		// entity.setPropertyValue(request.getPropertyValue());
+		// entity.setOutstandingValue(request.getOutstandingValue());
+		// entity.setReMortgageDate(request.getReMortgageDate());
+		// entity.setMortgageLender(request.getMortgageLender());
+		// entity.setRateOfInterest(request.getRateOfInterest());
+		// entity.setOutstandingTerm(request.getOutstandingTerm());
+		// entity.setMonthlyPayment(request.getMonthlyPayment());
+		// entity.setHaveAWill(request.getHaveAwill());
+		// entity.setLifeCoverAmount(request.getLifeCoverAmount());
+		// entity.setLifeCoverTerm(request.getLifeCoverTerm());
+		// entity.setCriticalIllnessAmount(request.getCriticalIllnessAmount());
+		// entity.setCriticalIllnessTerm(request.getCriticalIllnessTerm());
+		// entity.setIncomeProtectionAmount(request.getIncomeProtectionAmount());
+		// entity.setIncomeProtectionTerm(request.getIncomeProtectionTerm());
+		// entity.setRelevantLifeAmount(request.getRelevantLifeAmount());
+		// entity.setRelevantLifeTerm(request.getRelevantLifeTerm());
+		// entity.setHealthInsuranceAmount(request.getHealthInsuranceAmount());
+		// entity.setHealthInsuranceTerm(request.getHealthInsuranceTerm());
+		// entity.setComplianceComments(request.getComplianceComments());
 		entity = financialInfoRepository.save(entity);
 
 		if (entity != null) {
 			List<FinancialPropertyEntity> list = new ArrayList<>();
 			if (request.financialProperty != null) {
 				for (int i = 0; i < request.financialProperty.size(); i++) {
-					FinancialPropertyEntity proEntity = new FinancialPropertyEntity();
+					// FinancialPropertyEntity proEntity = new FinancialPropertyEntity();
+					FinancialPropertyReq financialPropertyReq = request.financialProperty.get(i);
+					FinancialPropertyEntity proEntity = financialProperty.dtoToEntity(financialPropertyReq);
 					// To edit and save
 					if (request.financialProperty.get(i).getId() != null) {
 						proEntity.setId(request.financialProperty.get(i).getId());
 					}
-					proEntity.setAdvisorId(request.financialProperty.get(i).getAdvisorId());
+					// proEntity.setAdvisorId(request.financialProperty.get(i).getAdvisorId());
 					proEntity.setFinancialId(entity.getId());
-					proEntity.setPropertyName(request.financialProperty.get(i).getPropertyName());
-					proEntity.setPropertyType(request.financialProperty.get(i).getPropertyType());
-					proEntity.setPostcode(request.financialProperty.get(i).getPostcode());
-					proEntity.setValue(request.financialProperty.get(i).getValue());
-					proEntity.setMortgage(request.financialProperty.get(i).getMortgage());
+					// proEntity.setPropertyName(request.financialProperty.get(i).getPropertyName());
+					// proEntity.setPropertyType(request.financialProperty.get(i).getPropertyType());
+					// proEntity.setPostcode(request.financialProperty.get(i).getPostcode());
+					// proEntity.setValue(request.financialProperty.get(i).getValue());
+					// proEntity.setMortgage(request.financialProperty.get(i).getMortgage());
 
 					list.add(proEntity);
 
@@ -1378,32 +1531,33 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addPersonalDetails(PersonalDetailsReq request) {
 		CommonResponse response = new CommonResponse();
-		PersonalDetailsEntity entity = new PersonalDetailsEntity();
+		// PersonalDetailsEntity entity = new PersonalDetailsEntity();
+		PersonalDetailsEntity entity = personalDetailsMapper.dtoToEntity(request);
 		// To edit and save
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setName(request.getName());
-		entity.setJobTitle(request.getJobTitle());
-		entity.setStartDate(request.getStartDate());
-		entity.setDateOfBirth(request.getDateOfBirth());
-		entity.setHomeAddress(request.getHomeAddress());
-		entity.setHomeTelephone(request.getHomeTelephone());
-		entity.setMobile(request.getMobile());
-		entity.setEmailAddress(request.getEmailAddress());
-		entity.setBankName(request.getBankName());
-		entity.setBankAddress(request.getBankAddress());
-		entity.setSortCode(request.getSortCode());
-		entity.setAccountNumber(request.getAccountNumber());
-		entity.setNiNumber(request.getNiNumber());
-		entity.setKinName(request.getKinName());
-		entity.setRelationship(request.getRelationship());
-		entity.setKinAddress(request.getKinAddress());
-		entity.setKinTelephone(request.getKinTelephone());
-		entity.setKinMobile(request.getKinMobile());
-		entity.setKinNiNumber(request.getKinNiNumber());
-		entity.setComplianceComments(request.getComplianceComments());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setName(request.getName());
+		// entity.setJobTitle(request.getJobTitle());
+		// entity.setStartDate(request.getStartDate());
+		// entity.setDateOfBirth(request.getDateOfBirth());
+		// entity.setHomeAddress(request.getHomeAddress());
+		// entity.setHomeTelephone(request.getHomeTelephone());
+		// entity.setMobile(request.getMobile());
+		// entity.setEmailAddress(request.getEmailAddress());
+		// entity.setBankName(request.getBankName());
+		// entity.setBankAddress(request.getBankAddress());
+		// entity.setSortCode(request.getSortCode());
+		// entity.setAccountNumber(request.getAccountNumber());
+		// entity.setNiNumber(request.getNiNumber());
+		// entity.setKinName(request.getKinName());
+		// entity.setRelationship(request.getRelationship());
+		// entity.setKinAddress(request.getKinAddress());
+		// entity.setKinTelephone(request.getKinTelephone());
+		// entity.setKinMobile(request.getKinMobile());
+		// entity.setKinNiNumber(request.getKinNiNumber());
+		// entity.setComplianceComments(request.getComplianceComments());
 
 		entity = personalDetailsRepository.save(entity);
 
@@ -1422,27 +1576,29 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addMedicalDetails(MedicalDetailsReq request) {
 		CommonResponse response = new CommonResponse();
-		MedicalDetailsEntity entity = new MedicalDetailsEntity();
+		// MedicalDetailsEntity entity = new MedicalDetailsEntity();
+		MedicalDetailsEntity entity = medicalDetailsMapper.dtoToEntity(request);
+
 		// To edit and save
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setMedicalName(request.getMedicalName());
-		entity.setMedicalAddress(request.getMedicalAddress());
-		entity.setMedicalPhone(request.getMedicalPhone());
-		entity.setMedicalDateOfBirth(request.getMedicalDateOfBirth());
-		entity.setAbsenceFromWorkDays(request.getAbsenceFromWorkDays());
-		entity.setAbsenceFromWorkPeriods(request.getAbsenceFromWorkPeriods());
-		entity.setWearGlasses(request.getWearGlasses());
-		entity.setAnyMedication(request.getAnyMedication());
-		entity.setPhysicalMentalCondition(request.getPhysicalMentalCondition());
-		entity.setSufferredInjury(request.getSufferredInjury());
-		entity.setDisability(request.getDisability());
-		entity.setDisabilityFurtherDetails(request.getDisabilityFurtherDetails());
-		entity.setInfoSignature(request.getInfoSignature());
-		entity.setInfoDate(request.getInfoDate());
-		entity.setComplianceComments(request.getComplianceComments());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setMedicalName(request.getMedicalName());
+		// entity.setMedicalAddress(request.getMedicalAddress());
+		// entity.setMedicalPhone(request.getMedicalPhone());
+		// entity.setMedicalDateOfBirth(request.getMedicalDateOfBirth());
+		// entity.setAbsenceFromWorkDays(request.getAbsenceFromWorkDays());
+		// entity.setAbsenceFromWorkPeriods(request.getAbsenceFromWorkPeriods());
+		// entity.setWearGlasses(request.getWearGlasses());
+		// entity.setAnyMedication(request.getAnyMedication());
+		// entity.setPhysicalMentalCondition(request.getPhysicalMentalCondition());
+		// entity.setSufferredInjury(request.getSufferredInjury());
+		// entity.setDisability(request.getDisability());
+		// entity.setDisabilityFurtherDetails(request.getDisabilityFurtherDetails());
+		// entity.setInfoSignature(request.getInfoSignature());
+		// entity.setInfoDate(request.getInfoDate());
+		// entity.setComplianceComments(request.getComplianceComments());
 
 		entity = medicalDetailsRepository.save(entity);
 
@@ -1460,23 +1616,24 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addDeclaration(DeclarationReq request) {
 		CommonResponse response = new CommonResponse();
-		DeclarationEntity entity = new DeclarationEntity();
+		// DeclarationEntity entity = new DeclarationEntity();
+		DeclarationEntity entity = declarationMapper.dtoToEntity(request);
 		// To edit and save
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setPost(request.getPost());
-		entity.setPhone(request.getPhone());
-		entity.setSms(request.getSms());
-		entity.setEmail(request.getEmail());
-		entity.setSignature(request.getSignature());
-		entity.setPrintName(request.getPrintName());
-		entity.setPosition(request.getPosition());
-		entity.setDate(request.getDate());
-		entity.setAdditionalNotes(request.getAdditionalNotes());
-		entity.setSignerName(request.getSignerName());
-		entity.setIpAddress(request.getIpAddress());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setPost(request.getPost());
+		// entity.setPhone(request.getPhone());
+		// entity.setSms(request.getSms());
+		// entity.setEmail(request.getEmail());
+		// entity.setSignature(request.getSignature());
+		// entity.setPrintName(request.getPrintName());
+		// entity.setPosition(request.getPosition());
+		// entity.setDate(request.getDate());
+		// entity.setAdditionalNotes(request.getAdditionalNotes());
+		// entity.setSignerName(request.getSignerName());
+		// entity.setIpAddress(request.getIpAddress());
 
 		entity = declarationRepository.save(entity);
 		if (entity != null) {
@@ -1494,87 +1651,88 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addDocuments(DocumentsReq request) {
 		CommonResponse response = new CommonResponse();
-		DocumentsEntity entity = new DocumentsEntity();
+		// DocumentsEntity entity = new DocumentsEntity();
+		DocumentsEntity entity = documentsMapper.dtoToEntity(request);
 		// To edit and save
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
-		entity.setId(request.getId());
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setIdProof(request.getIdProof());
-		entity.setAddressProof(request.getAddressProof());
-		entity.setEducationalQualifications(request.getEducationalQualifications());
-		entity.setProfessionalCertificate(request.getProfessionalCertificate());
-		entity.setBankStmt1(request.getBankStmt1());
-		entity.setBankStmt2(request.getBankStmt2());
-		entity.setBankStmt3(request.getBankStmt3());
-		entity.setBankStmt4(request.getBankStmt4());
-		entity.setBankStmt5(request.getBankStmt5());
-		entity.setBankStmt6(request.getBankStmt6());
-		entity.setTaxReturn(request.getTaxReturn());
-		entity.setTaxReturn2(request.getTaxReturn2());
-		entity.setTaxReturn3(request.getTaxReturn3());
-		entity.setCreditReport(request.getCreditReport());
-		entity.setAdditionalDocument1(request.getAdditionalDocument1());
-		entity.setAdditionalDocument2(request.getAdditionalDocument2());
-		entity.setAdditionalDocument3(request.getAdditionalDocument3());
-		entity.setAdditionalDocumentHeading1(request.getAdditionalDocumentHeading1());
-		entity.setAdditionalDocumentHeading2(request.getAdditionalDocumentHeading2());
-		entity.setAdditionalDocumentHeading3(request.getAdditionalDocumentHeading3());
+		// entity.setId(request.getId());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setIdProof(request.getIdProof());
+		// entity.setAddressProof(request.getAddressProof());
+		// entity.setEducationalQualifications(request.getEducationalQualifications());
+		// entity.setProfessionalCertificate(request.getProfessionalCertificate());
+		// entity.setBankStmt1(request.getBankStmt1());
+		// entity.setBankStmt2(request.getBankStmt2());
+		// entity.setBankStmt3(request.getBankStmt3());
+		// entity.setBankStmt4(request.getBankStmt4());
+		// entity.setBankStmt5(request.getBankStmt5());
+		// entity.setBankStmt6(request.getBankStmt6());
+		// entity.setTaxReturn(request.getTaxReturn());
+		// entity.setTaxReturn2(request.getTaxReturn2());
+		// entity.setTaxReturn3(request.getTaxReturn3());
+		// entity.setCreditReport(request.getCreditReport());
+		// entity.setAdditionalDocument1(request.getAdditionalDocument1());
+		// entity.setAdditionalDocument2(request.getAdditionalDocument2());
+		// entity.setAdditionalDocument3(request.getAdditionalDocument3());
+		// entity.setAdditionalDocumentHeading1(request.getAdditionalDocumentHeading1());
+		// entity.setAdditionalDocumentHeading2(request.getAdditionalDocumentHeading2());
+		// entity.setAdditionalDocumentHeading3(request.getAdditionalDocumentHeading3());
 
-		entity.setIdProofUrl(request.getIdProofUrl());
-		entity.setAddressProofUrl(request.getAddressProofUrl());
-		entity.setEducationalQualificationsUrl(request.getEducationalQualificationsUrl());
-		entity.setProfessionalCertificateUrl(request.getProfessionalCertificateUrl());
-		entity.setBankStmt1Url(request.getBankStmt1Url());
-		entity.setBankStmt2Url(request.getBankStmt2Url());
-		entity.setBankStmt3Url(request.getBankStmt3Url());
-		entity.setBankStmt4Url(request.getBankStmt4Url());
-		entity.setBankStmt5Url(request.getBankStmt5Url());
-		entity.setBankStmt6Url(request.getBankStmt6Url());
-		entity.setTaxReturnUrl(request.getTaxReturnUrl());
-		entity.setTaxReturn2Url(request.getTaxReturn2Url());
-		entity.setTaxReturn3Url(request.getTaxReturn3Url());
-		entity.setCreditReportUrl(request.getCreditReportUrl());
-		entity.setAdditionalDocument1Url(request.getAdditionalDocument1Url());
-		entity.setAdditionalDocument2Url(request.getAdditionalDocument2Url());
-		entity.setAdditionalDocument3Url(request.getAdditionalDocument3Url());
+		// entity.setIdProofUrl(request.getIdProofUrl());
+		// entity.setAddressProofUrl(request.getAddressProofUrl());
+		// entity.setEducationalQualificationsUrl(request.getEducationalQualificationsUrl());
+		// entity.setProfessionalCertificateUrl(request.getProfessionalCertificateUrl());
+		// entity.setBankStmt1Url(request.getBankStmt1Url());
+		// entity.setBankStmt2Url(request.getBankStmt2Url());
+		// entity.setBankStmt3Url(request.getBankStmt3Url());
+		// entity.setBankStmt4Url(request.getBankStmt4Url());
+		// entity.setBankStmt5Url(request.getBankStmt5Url());
+		// entity.setBankStmt6Url(request.getBankStmt6Url());
+		// entity.setTaxReturnUrl(request.getTaxReturnUrl());
+		// entity.setTaxReturn2Url(request.getTaxReturn2Url());
+		// entity.setTaxReturn3Url(request.getTaxReturn3Url());
+		// entity.setCreditReportUrl(request.getCreditReportUrl());
+		// entity.setAdditionalDocument1Url(request.getAdditionalDocument1Url());
+		// entity.setAdditionalDocument2Url(request.getAdditionalDocument2Url());
+		// entity.setAdditionalDocument3Url(request.getAdditionalDocument3Url());
 
-		entity.setIdProofStatus(request.getIdProofStatus());
-		entity.setAddressProofStatus(request.getAddressProofStatus());
-		entity.setEducationalQualificationsStatus(request.getEducationalQualificationsStatus());
-		entity.setProfessionalCertificateStatus(request.getProfessionalCertificateStatus());
-		entity.setBankStmt1Status(request.getBankStmt1Status());
-		entity.setBankStmt2Status(request.getBankStmt2Status());
-		entity.setBankStmt3Status(request.getBankStmt3Status());
-		entity.setBankStmt4Status(request.getBankStmt4Status());
-		entity.setBankStmt5Status(request.getBankStmt5Status());
-		entity.setBankStmt6Status(request.getBankStmt6Status());
-		entity.setTaxReturnStatus(request.getTaxReturnStatus());
-		entity.setTaxReturn2Status(request.getTaxReturn2Status());
-		entity.setTaxReturn3Status(request.getTaxReturn3Status());
-		entity.setCreditReportStatus(request.getCreditReportStatus());
-		entity.setAdditionalDocument1Status(request.getAdditionalDocument1Status());
-		entity.setAdditionalDocument2Status(request.getAdditionalDocument2Status());
-		entity.setAdditionalDocument3Status(request.getAdditionalDocument3Status());
+		// entity.setIdProofStatus(request.getIdProofStatus());
+		// entity.setAddressProofStatus(request.getAddressProofStatus());
+		// entity.setEducationalQualificationsStatus(request.getEducationalQualificationsStatus());
+		// entity.setProfessionalCertificateStatus(request.getProfessionalCertificateStatus());
+		// entity.setBankStmt1Status(request.getBankStmt1Status());
+		// entity.setBankStmt2Status(request.getBankStmt2Status());
+		// entity.setBankStmt3Status(request.getBankStmt3Status());
+		// entity.setBankStmt4Status(request.getBankStmt4Status());
+		// entity.setBankStmt5Status(request.getBankStmt5Status());
+		// entity.setBankStmt6Status(request.getBankStmt6Status());
+		// entity.setTaxReturnStatus(request.getTaxReturnStatus());
+		// entity.setTaxReturn2Status(request.getTaxReturn2Status());
+		// entity.setTaxReturn3Status(request.getTaxReturn3Status());
+		// entity.setCreditReportStatus(request.getCreditReportStatus());
+		// entity.setAdditionalDocument1Status(request.getAdditionalDocument1Status());
+		// entity.setAdditionalDocument2Status(request.getAdditionalDocument2Status());
+		// entity.setAdditionalDocument3Status(request.getAdditionalDocument3Status());
 
-		entity.setIdProofComments(request.getIdProofComments());
-		entity.setAddressProofComments(request.getAddressProofComments());
-		entity.setEducationalQualificationsComments(request.getEducationalQualificationsComments());
-		entity.setProfessionalCertificateComments(request.getProfessionalCertificateComments());
-		entity.setBankStmt1Comments(request.getBankStmt1Comments());
-		entity.setBankStmt2Comments(request.getBankStmt2Comments());
-		entity.setBankStmt3Comments(request.getBankStmt3Comments());
-		entity.setBankStmt4Comments(request.getBankStmt4Comments());
-		entity.setBankStmt5Comments(request.getBankStmt5Comments());
-		entity.setBankStmt6Comments(request.getBankStmt6Comments());
-		entity.setTaxReturnComments(request.getTaxReturnComments());
-		entity.setTaxReturn2Comments(request.getTaxReturn2Comments());
-		entity.setTaxReturn3Comments(request.getTaxReturn3Comments());
-		entity.setCreditReportComments(request.getCreditReportComments());
-		entity.setAdditionalDocument1Comments(request.getAdditionalDocument1Comments());
-		entity.setAdditionalDocument2Comments(request.getAdditionalDocument2Comments());
-		entity.setAdditionalDocument3Comments(request.getAdditionalDocument3Comments());
+		// entity.setIdProofComments(request.getIdProofComments());
+		// entity.setAddressProofComments(request.getAddressProofComments());
+		// entity.setEducationalQualificationsComments(request.getEducationalQualificationsComments());
+		// entity.setProfessionalCertificateComments(request.getProfessionalCertificateComments());
+		// entity.setBankStmt1Comments(request.getBankStmt1Comments());
+		// entity.setBankStmt2Comments(request.getBankStmt2Comments());
+		// entity.setBankStmt3Comments(request.getBankStmt3Comments());
+		// entity.setBankStmt4Comments(request.getBankStmt4Comments());
+		// entity.setBankStmt5Comments(request.getBankStmt5Comments());
+		// entity.setBankStmt6Comments(request.getBankStmt6Comments());
+		// entity.setTaxReturnComments(request.getTaxReturnComments());
+		// entity.setTaxReturn2Comments(request.getTaxReturn2Comments());
+		// entity.setTaxReturn3Comments(request.getTaxReturn3Comments());
+		// entity.setCreditReportComments(request.getCreditReportComments());
+		// entity.setAdditionalDocument1Comments(request.getAdditionalDocument1Comments());
+		// entity.setAdditionalDocument2Comments(request.getAdditionalDocument2Comments());
+		// entity.setAdditionalDocument3Comments(request.getAdditionalDocument3Comments());
 
 		entity.setApprovedCount(request.getApprovedCount());
 
@@ -1608,31 +1766,35 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public AddressHistoryRes getAddressHistory(String advisorId) {
 		CurrentAddressEntity entity = currentAddressRepository.findByAdvisorId(advisorId);
-		AddressHistoryRes response = new AddressHistoryRes();
+		// AddressHistoryRes response = new AddressHistoryRes();
+		AddressHistoryRes response = currentAdressMapper.entityToDto(entity);
 		if (entity != null) {
-			response.setStatus("SUCCESS");
-			response.setId(entity.getId());
-			response.setAdvisorId(entity.getAdvisorId());
-			response.setCurrAddress(entity.getCurrAddress());
-			response.setPostCode(entity.getPostCode());
-			response.setResidentialStatus(entity.getResidentialStatus());
-			response.setStayStartDate(entity.getStayStartDate());
-			response.setComplianceComments(entity.getComplianceComments());
-			response.setManualEnter(entity.getManualEnter());
+			// response.setStatus("SUCCESS");
+			// response.setId(entity.getId());
+			// response.setAdvisorId(entity.getAdvisorId());
+			// response.setCurrAddress(entity.getCurrAddress());
+			// response.setPostCode(entity.getPostCode());
+			// response.setResidentialStatus(entity.getResidentialStatus());
+			// response.setStayStartDate(entity.getStayStartDate());
+			// response.setComplianceComments(entity.getComplianceComments());
+			// response.setManualEnter(entity.getManualEnter());
 
 			List<PreviousAddressEntity> list = previousAddressRepository.findByAdvisorId(advisorId);
 			List<AddressHistoryPreviousRes> prevAddrList = new ArrayList<>();
 			if (list != null) {
 				for (int i = 0; i < list.size(); i++) {
-					AddressHistoryPreviousRes res = new AddressHistoryPreviousRes();
-					res.setId(list.get(i).getId());
-					res.setAdvisorId(list.get(i).getAdvisorId());
-					res.setCurrAddress(list.get(i).getCurrAddress());
-					res.setPostCode(list.get(i).getPostCode());
-					res.setResidentialStatus(list.get(i).getResidentialStatus());
-					res.setStayStartDate(list.get(i).getStayStartDate());
-					res.setStayEndDate(list.get(i).getStayEndDate());
-					res.setManualEnter(list.get(i).getManualEnter());
+					// AddressHistoryPreviousRes res = new AddressHistoryPreviousRes();
+					PreviousAddressEntity addressEntity = list.get(i);
+
+					AddressHistoryPreviousRes res = addressHistoryPreviousMapper.entityToDto(addressEntity);
+					// res.setId(list.get(i).getId());
+					// res.setAdvisorId(list.get(i).getAdvisorId());
+					// res.setCurrAddress(list.get(i).getCurrAddress());
+					// res.setPostCode(list.get(i).getPostCode());
+					// res.setResidentialStatus(list.get(i).getResidentialStatus());
+					// res.setStayStartDate(list.get(i).getStayStartDate());
+					// res.setStayEndDate(list.get(i).getStayEndDate());
+					// res.setManualEnter(list.get(i).getManualEnter());
 					prevAddrList.add(res);
 				}
 				response.setPreviousResidentialAddresses(prevAddrList);
@@ -1647,29 +1809,32 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 	@Override
 	public AuthorizationRes getAuthorization(String advisorId) {
-		AuthorizationRes response = new AuthorizationRes();
+		// AuthorizationRes response = new AuthorizationRes();
 		AuthorisationEntity entity = authorisationRepository.findByAdvisorId(advisorId);
+		AuthorizationRes response = authorisationMapper.entityToDto(entity);
 		if (entity != null) {
-			response.setStatus("SUCCESS");
-			response.setId(entity.getId());
-			response.setIsAdvisor(entity.getIsAdvisor());
-			response.setAdvisorId(entity.getAdvisorId());
-			response.setRole(entity.getRole());
-			response.setOverseasBusiness(entity.getOverseasBusiness());
-			response.setOverseasClient(entity.getOverseasClient());
-			response.setComplianceComments(entity.getComplianceComments());
+			// response.setStatus("SUCCESS");
+			// response.setId(entity.getId());
+			// response.setIsAdvisor(entity.getIsAdvisor());
+			// response.setAdvisorId(entity.getAdvisorId());
+			// response.setRole(entity.getRole());
+			// response.setOverseasBusiness(entity.getOverseasBusiness());
+			// response.setOverseasClient(entity.getOverseasClient());
+			// response.setComplianceComments(entity.getComplianceComments());
 
 			List<AuthBusinessRoleEntity> list = authBusinessRoleRepository.findByAdvisorIdAndAuthorisationId(advisorId,
 					entity.getId());
 			List<AuthorisationRolesRes> rolesList = new ArrayList<>();
 			for (int i = 0; i < list.size(); i++) {
-				AuthorisationRolesRes res = new AuthorisationRolesRes();
+				// AuthorisationRolesRes res = new AuthorisationRolesRes();
+				AuthBusinessRoleEntity roleEntity = list.get(i);
+				AuthorisationRolesRes res = authBusinessRoleMapper.entityToDto(roleEntity);
 
-				res.setId(list.get(i).getId());
-				res.setAdvisorId(list.get(i).getAdvisorId());
-				res.setAuthorisationId(list.get(i).getAuthorisationId());
-				res.setRole(list.get(i).getRole());
-				res.setValue(list.get(i).getValue());
+				// res.setId(list.get(i).getId());
+				// res.setAdvisorId(list.get(i).getAdvisorId());
+				// res.setAuthorisationId(list.get(i).getAuthorisationId());
+				// res.setRole(list.get(i).getRole());
+				// res.setValue(list.get(i).getValue());
 
 				rolesList.add(res);
 			}
@@ -1684,72 +1849,75 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 	@Override
 	public ConductRes getConduct(String advisorId) {
-		ConductRes response = new ConductRes();
+		// ConductRes response = new ConductRes();
 		ConductEntity entity = conductRepository.findByAdvisorId(advisorId);
+		ConductRes response = conductMapper.entityToDto(entity);
 
 		if (entity != null) {
-			response.setStatus("SUCCESS");
-			response.setId(entity.getId());
-			response.setAdvisorId(entity.getAdvisorId());
-			response.setTraineeAdvisers(entity.getTraineeAdvisers());
-			response.setTraineeAdvisersFrom(entity.getTraineeAdvisersFrom());
-			response.setTraineeAdvisersTo(entity.getTraineeAdvisersTo());
-			response.setSupervisingTraineeAdvisers(entity.getSupervisingTraineeAdvisers());
-			response.setCpdActivity(entity.getCpdActivity());
-			response.setCriminalConvictions(entity.getCriminalConvictions());
-			response.setBankruptcyProceedings(entity.getBankruptcyProceedings());
-			response.setPanelRemoval(entity.getPanelRemoval());
-			response.setSaleOfArch(entity.getSaleOfArch());
-			response.setFcaWarning(entity.getFcaWarning());
-			response.setRegulatedBusiness(entity.getRegulatedBusiness());
-			response.setRegulatedActivity(entity.getRegulatedActivity());
-			response.setFitnessAndPropriety(entity.getFitnessAndPropriety());
-			response.setBusinessFirmIndividual(entity.getBusinessFirmIndividual());
-			response.setFirmOrIndividual(entity.getFirmOrIndividual());
-			response.setFinancialServicesIndustry(entity.getFinancialServicesIndustry());
-			response.setMonthlyExpenses(entity.getMonthlyExpenses());
-			response.setTotalAssets(entity.getTotalAssets());
-			response.setPropertyRepossessed(entity.getPropertyRepossessed());
-			response.setCountyCourtJudgement(entity.getCountyCourtJudgement());
-			response.setBankruptcyOrder(entity.getBankruptcyOrder());
-			response.setPaymentArrangement(entity.getPaymentArrangement());
-			response.setAdditionalInformation(entity.getAdditionalInformation());
-			response.setOverdrafts(entity.getOverdrafts());
-			response.setCriminalOffence(entity.getCriminalOffence());
+			// response.setStatus("SUCCESS");
+			// response.setId(entity.getId());
+			// response.setAdvisorId(entity.getAdvisorId());
+			// response.setTraineeAdvisers(entity.getTraineeAdvisers());
+			// response.setTraineeAdvisersFrom(entity.getTraineeAdvisersFrom());
+			// response.setTraineeAdvisersTo(entity.getTraineeAdvisersTo());
+			// response.setSupervisingTraineeAdvisers(entity.getSupervisingTraineeAdvisers());
+			// response.setCpdActivity(entity.getCpdActivity());
+			// response.setCriminalConvictions(entity.getCriminalConvictions());
+			// response.setBankruptcyProceedings(entity.getBankruptcyProceedings());
+			// response.setPanelRemoval(entity.getPanelRemoval());
+			// response.setSaleOfArch(entity.getSaleOfArch());
+			// response.setFcaWarning(entity.getFcaWarning());
+			// response.setRegulatedBusiness(entity.getRegulatedBusiness());
+			// response.setRegulatedActivity(entity.getRegulatedActivity());
+			// response.setFitnessAndPropriety(entity.getFitnessAndPropriety());
+			// response.setBusinessFirmIndividual(entity.getBusinessFirmIndividual());
+			// response.setFirmOrIndividual(entity.getFirmOrIndividual());
+			// response.setFinancialServicesIndustry(entity.getFinancialServicesIndustry());
+			// response.setMonthlyExpenses(entity.getMonthlyExpenses());
+			// response.setTotalAssets(entity.getTotalAssets());
+			// response.setPropertyRepossessed(entity.getPropertyRepossessed());
+			// response.setCountyCourtJudgement(entity.getCountyCourtJudgement());
+			// response.setBankruptcyOrder(entity.getBankruptcyOrder());
+			// response.setPaymentArrangement(entity.getPaymentArrangement());
+			// response.setAdditionalInformation(entity.getAdditionalInformation());
+			// response.setOverdrafts(entity.getOverdrafts());
+			// response.setCriminalOffence(entity.getCriminalOffence());
 
-			response.setCriminalConvictionsDesc(entity.getCriminalConvictionsDesc());
-			response.setBankruptcyProceedingsDesc(entity.getBankruptcyProceedingsDesc());
-			response.setPanelRemovalDesc(entity.getPanelRemovalDesc());
-			response.setSaleOfArchDesc(entity.getSaleOfArchDesc());
-			response.setFcaWarningDesc(entity.getFcaWarningDesc());
-			response.setRegulatedBusinessDesc(entity.getRegulatedBusinessDesc());
-			response.setRegulatedActivityDesc(entity.getRegulatedActivityDesc());
-			response.setFitnessAndProprietyDesc(entity.getFitnessAndProprietyDesc());
-			response.setBusinessFirmIndividualDesc(entity.getBusinessFirmIndividualDesc());
-			response.setFirmOrIndividualDesc(entity.getFirmOrIndividualDesc());
-			response.setMonthlyExpensesDesc(entity.getMonthlyExpensesDesc());
-			response.setTotalAssetsDesc(entity.getTotalAssetsDesc());
-			response.setPropertyRepossessedDesc(entity.getPropertyRepossessedDesc());
-			response.setCountyCourtJudgementDesc(entity.getCountyCourtJudgementDesc());
-			response.setBankruptcyOrderDesc(entity.getBankruptcyOrderDesc());
-			response.setPaymentArrangementDesc(entity.getPaymentArrangementDesc());
-			response.setAdditionalInformationDesc(entity.getAdditionalInformationDesc());
-			response.setOverdraftsDesc(entity.getOverdraftsDesc());
-			response.setCriminalOffenceDesc(entity.getCriminalOffenceDesc());
-			response.setComplianceComments(entity.getComplianceComments());
+			// response.setCriminalConvictionsDesc(entity.getCriminalConvictionsDesc());
+			// response.setBankruptcyProceedingsDesc(entity.getBankruptcyProceedingsDesc());
+			// response.setPanelRemovalDesc(entity.getPanelRemovalDesc());
+			// response.setSaleOfArchDesc(entity.getSaleOfArchDesc());
+			// response.setFcaWarningDesc(entity.getFcaWarningDesc());
+			// response.setRegulatedBusinessDesc(entity.getRegulatedBusinessDesc());
+			// response.setRegulatedActivityDesc(entity.getRegulatedActivityDesc());
+			// response.setFitnessAndProprietyDesc(entity.getFitnessAndProprietyDesc());
+			// response.setBusinessFirmIndividualDesc(entity.getBusinessFirmIndividualDesc());
+			// response.setFirmOrIndividualDesc(entity.getFirmOrIndividualDesc());
+			// response.setMonthlyExpensesDesc(entity.getMonthlyExpensesDesc());
+			// response.setTotalAssetsDesc(entity.getTotalAssetsDesc());
+			// response.setPropertyRepossessedDesc(entity.getPropertyRepossessedDesc());
+			// response.setCountyCourtJudgementDesc(entity.getCountyCourtJudgementDesc());
+			// response.setBankruptcyOrderDesc(entity.getBankruptcyOrderDesc());
+			// response.setPaymentArrangementDesc(entity.getPaymentArrangementDesc());
+			// response.setAdditionalInformationDesc(entity.getAdditionalInformationDesc());
+			// response.setOverdraftsDesc(entity.getOverdraftsDesc());
+			// response.setCriminalOffenceDesc(entity.getCriminalOffenceDesc());
+			// response.setComplianceComments(entity.getComplianceComments());
 
 			List<ConductCompetentAdviserEntity> list = conductCompetentAdvisorRepository
 					.findByConductIdAndAdvisorId(entity.getId(), advisorId);
 			List<ConductCompetentRes> comList = new ArrayList<>();
 			if (comList != null) {
 				for (int i = 0; i < list.size(); i++) {
-					ConductCompetentRes res = new ConductCompetentRes();
+					// ConductCompetentRes res = new ConductCompetentRes();
+					ConductCompetentAdviserEntity conductCompetentAdviEnity = list.get(i);
+					ConductCompetentRes res = conductCompetentMapper.entityToDto(conductCompetentAdviEnity);
 
-					res.setId(list.get(i).getId());
-					res.setAdvisorId(list.get(i).getAdvisorId());
-					res.setConductId(list.get(i).getConductId());
-					res.setRole(list.get(i).getRole());
-					res.setValue(list.get(i).getValue());
+					// res.setId(list.get(i).getId());
+					// res.setAdvisorId(list.get(i).getAdvisorId());
+					// res.setConductId(list.get(i).getConductId());
+					// res.setRole(list.get(i).getRole());
+					// res.setValue(list.get(i).getValue());
 
 					comList.add(res);
 				}
@@ -1772,18 +1940,19 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		List<DirectorshipsRes> response = new ArrayList<>();
 		if (list != null) {
 			for (int i = 0; i < list.size(); i++) {
-				DirectorshipsRes res = new DirectorshipsRes();
-
-				res.setId(list.get(i).getId());
-				res.setAdvisorId(list.get(i).getAdvisorId());
-				res.setFirmName(list.get(i).getFirmName());
-				res.setNatureOfBusiness(list.get(i).getNatureOfBusiness());
-				res.setRoleInBusiness(list.get(i).getRoleInBusiness());
-				res.setDateFrom(list.get(i).getDateFrom());
-				res.setDateTo(list.get(i).getDateTo());
-				res.setShareholder(list.get(i).getShareholder());
-				res.setBusinessRelationship(list.get(i).getBusinessRelationship());
-				res.setComplianceComments(list.get(i).getComplianceComments());
+				DirectorshipsEntity directorshipsEntity = list.get(i);
+				// DirectorshipsRes res = new DirectorshipsRes();
+				DirectorshipsRes res = directorshipsMapper.entityToDto(directorshipsEntity);
+				// res.setId(list.get(i).getId());
+				// res.setAdvisorId(list.get(i).getAdvisorId());
+				// res.setFirmName(list.get(i).getFirmName());
+				// res.setNatureOfBusiness(list.get(i).getNatureOfBusiness());
+				// res.setRoleInBusiness(list.get(i).getRoleInBusiness());
+				// res.setDateFrom(list.get(i).getDateFrom());
+				// res.setDateTo(list.get(i).getDateTo());
+				// res.setShareholder(list.get(i).getShareholder());
+				// res.setBusinessRelationship(list.get(i).getBusinessRelationship());
+				// res.setComplianceComments(list.get(i).getComplianceComments());
 				response.add(res);
 			}
 
@@ -1795,57 +1964,59 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public EmploymentHistoryRes getEmploymentHistory(String advisorId) {
 		EmploymentHistroryEntity entity = employmentHistroryRepository.findByAdvisorId(advisorId);
-		EmploymentHistoryRes response = new EmploymentHistoryRes();
+		// EmploymentHistoryRes response = new EmploymentHistoryRes();
+		EmploymentHistoryRes response = employmentHistoryMapper.entityToDto(entity);
 		if (entity != null) {
-			response.setStatus("SUCCESS");
-			response.setId(entity.getId());
-			response.setAdvisorId(entity.getAdvisorId());
-			response.setCurrentFirm(entity.getCurrentFirm());
-			response.setFirmFacNumber(entity.getFirmFacNumber());
-			response.setPositionHeld(entity.getPositionHeld());
-			response.setEmploymentStatus(entity.getEmploymentStatus());
-			response.setAddress(entity.getAddress());
-			response.setPostcode(entity.getPostcode());
-			response.setPeriodEmploymentFrom(entity.getPeriodEmploymentFrom());
-			response.setPeriodEmploymentTo(entity.getPeriodEmploymentTo());
-			response.setAppointedRepresentative(entity.getAppointedRepresentative());
-			response.setPrincipalName(entity.getPrincipalName());
-			response.setFcaRegulated(entity.getFcaRegulated());
-			response.setPrincipalFcaNumber(entity.getPrincipalFcaNumber());
-			response.setPrincipalsDuringEmployment(entity.getPrincipalsDuringEmployment());
-			response.setReferenceNow(entity.getReferenceNow());
-			response.setReferenceEmail(entity.getReferenceEmail());
-			response.setReferencePhone(entity.getReferencePhone());
-			response.setContactPerson(entity.getContactPerson());
-			response.setCurrentEmployer(entity.getCurrentEmployer());
-			response.setComplianceComments(entity.getComplianceComments());
+			// response.setStatus("SUCCESS");
+			// response.setId(entity.getId());
+			// response.setAdvisorId(entity.getAdvisorId());
+			// response.setCurrentFirm(entity.getCurrentFirm());
+			// response.setFirmFacNumber(entity.getFirmFacNumber());
+			// response.setPositionHeld(entity.getPositionHeld());
+			// response.setEmploymentStatus(entity.getEmploymentStatus());
+			// response.setAddress(entity.getAddress());
+			// response.setPostcode(entity.getPostcode());
+			// response.setPeriodEmploymentFrom(entity.getPeriodEmploymentFrom());
+			// response.setPeriodEmploymentTo(entity.getPeriodEmploymentTo());
+			// response.setAppointedRepresentative(entity.getAppointedRepresentative());
+			// response.setPrincipalName(entity.getPrincipalName());
+			// response.setFcaRegulated(entity.getFcaRegulated());
+			// response.setPrincipalFcaNumber(entity.getPrincipalFcaNumber());
+			// response.setPrincipalsDuringEmployment(entity.getPrincipalsDuringEmployment());
+			// response.setReferenceNow(entity.getReferenceNow());
+			// response.setReferenceEmail(entity.getReferenceEmail());
+			// response.setReferencePhone(entity.getReferencePhone());
+			// response.setContactPerson(entity.getContactPerson());
+			// response.setCurrentEmployer(entity.getCurrentEmployer());
+			// response.setComplianceComments(entity.getComplianceComments());
 
 			List<PreviousFirmEntity> list = previousFirmRepository.findByAdvisorId(advisorId);
 			List<PreviousFirmRes> preRes = new ArrayList<>();
 			if (list != null) {
 				for (int i = 0; i < list.size(); i++) {
-					PreviousFirmRes res = new PreviousFirmRes();
-
-					res.setId(list.get(i).getId());
-					res.setAdvisorId(list.get(i).getAdvisorId());
-					res.setFirmName(list.get(i).getFirmName());
-					res.setFirmFcaNumber(list.get(i).getFirmFcaNumber());
-					res.setFcaRegulated(list.get(i).getFcaRegulated());
-					res.setReferenceNow(list.get(i).getReferenceNow());
-					res.setPositionHeld(list.get(i).getPositionHeld());
-					res.setEmploymentStatus(list.get(i).getEmploymentStatus());
-					res.setAddress(list.get(i).getAddress());
-					res.setPostcode(list.get(i).getPostcode());
-					res.setPeriodOfEmploymentFrom(list.get(i).getPeriodOfEmploymentFrom());
-					res.setPeriodOfEmploymentTo(list.get(i).getPeriodOfEmploymentTo());
-					res.setEmploymentPrincipal(list.get(i).getEmploymentPrincipal());
-					res.setReasonForLeaving(list.get(i).getReasonForLeaving());
-					res.setProvideDetails(list.get(i).getProvideDetails());
-					res.setContactFirm(list.get(i).getContactFirm());
-					res.setReferenceEmail(list.get(i).getReferenceEmail());
-					res.setReferencePhone(list.get(i).getReferencePhone());
-					res.setGapsEmploymentHistory(list.get(i).getGapsEmploymentHistory());
-					res.setContactPerson(list.get(i).getContactPerson());
+					// PreviousFirmRes res = new PreviousFirmRes();
+					PreviousFirmEntity previousFirmEntity = list.get(i);
+					PreviousFirmRes res = previousFirmMapper.entityToDto(previousFirmEntity);
+					// res.setId(list.get(i).getId());
+					// res.setAdvisorId(list.get(i).getAdvisorId());
+					// res.setFirmName(list.get(i).getFirmName());
+					// res.setFirmFcaNumber(list.get(i).getFirmFcaNumber());
+					// res.setFcaRegulated(list.get(i).getFcaRegulated());
+					// res.setReferenceNow(list.get(i).getReferenceNow());
+					// res.setPositionHeld(list.get(i).getPositionHeld());
+					// res.setEmploymentStatus(list.get(i).getEmploymentStatus());
+					// res.setAddress(list.get(i).getAddress());
+					// res.setPostcode(list.get(i).getPostcode());
+					// res.setPeriodOfEmploymentFrom(list.get(i).getPeriodOfEmploymentFrom());
+					// res.setPeriodOfEmploymentTo(list.get(i).getPeriodOfEmploymentTo());
+					// res.setEmploymentPrincipal(list.get(i).getEmploymentPrincipal());
+					// res.setReasonForLeaving(list.get(i).getReasonForLeaving());
+					// res.setProvideDetails(list.get(i).getProvideDetails());
+					// res.setContactFirm(list.get(i).getContactFirm());
+					// res.setReferenceEmail(list.get(i).getReferenceEmail());
+					// res.setReferencePhone(list.get(i).getReferencePhone());
+					// res.setGapsEmploymentHistory(list.get(i).getGapsEmploymentHistory());
+					// res.setContactPerson(list.get(i).getContactPerson());
 
 					preRes.add(res);
 				}
@@ -1861,33 +2032,34 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public QualificationRes getQualification(String advisorId) {
 		QualificationsEntity entity = qualificationsRepository.findByAdvisorId(advisorId);
-		QualificationRes response = new QualificationRes();
+		// QualificationRes response = new QualificationRes();
+		QualificationRes response = qualificationMapper.entityToDto(entity);
 		if (entity != null) {
-			response.setStatus("SUCCESS");
-			response.setId(entity.getId());
-			response.setAdvisorId(entity.getAdvisorId());
-			response.setCemap(entity.getCemap());
-			response.setCemapDateAttained(entity.getCemapDateAttained());
-			response.setMaq(entity.getMaq());
-			response.setMaqDateAttained(entity.getMaqDateAttained());
-			response.setCemapBridge(entity.getCemapBridge());
-			response.setCemapBridgeDateAttained(entity.getCemapBridgeDateAttained());
-			response.setFpcCefa(entity.getFpcCefa());
-			response.setFpcCefaDateAttained(entity.getFpcCefaDateAttained());
-			response.setCflCf6(entity.getCflCf6());
-			response.setCflCf6DateAttained(entity.getCflCf6DateAttained());
-			response.setOtherRow1Col1(entity.getOtherRow1Col1());
-			response.setOtherRow1Col2(entity.getOtherRow1Col2());
-			response.setOtherRow1Col3(entity.getOtherRow1Col3());
-			response.setOtherRow2Col1(entity.getOtherRow2Col1());
-			response.setOtherRow2Col2(entity.getOtherRow2Col2());
-			response.setOtherRow2Col3(entity.getOtherRow2Col3());
-			response.setOtherRow3Col1(entity.getOtherRow3Col1());
-			response.setOtherRow3Col2(entity.getOtherRow3Col2());
-			response.setOtherRow3Col3(entity.getOtherRow3Col3());
-			response.setEduQual(entity.getEduQual());
-			response.setEduQualDateAttained(entity.getEduQualDateAttained());
-			response.setComplianceComments(entity.getComplianceComments());
+			// response.setStatus("SUCCESS");
+			// response.setId(entity.getId());
+			// response.setAdvisorId(entity.getAdvisorId());
+			// response.setCemap(entity.getCemap());
+			// response.setCemapDateAttained(entity.getCemapDateAttained());
+			// response.setMaq(entity.getMaq());
+			// response.setMaqDateAttained(entity.getMaqDateAttained());
+			// response.setCemapBridge(entity.getCemapBridge());
+			// response.setCemapBridgeDateAttained(entity.getCemapBridgeDateAttained());
+			// response.setFpcCefa(entity.getFpcCefa());
+			// response.setFpcCefaDateAttained(entity.getFpcCefaDateAttained());
+			// response.setCflCf6(entity.getCflCf6());
+			// response.setCflCf6DateAttained(entity.getCflCf6DateAttained());
+			// response.setOtherRow1Col1(entity.getOtherRow1Col1());
+			// response.setOtherRow1Col2(entity.getOtherRow1Col2());
+			// response.setOtherRow1Col3(entity.getOtherRow1Col3());
+			// response.setOtherRow2Col1(entity.getOtherRow2Col1());
+			// response.setOtherRow2Col2(entity.getOtherRow2Col2());
+			// response.setOtherRow2Col3(entity.getOtherRow2Col3());
+			// response.setOtherRow3Col1(entity.getOtherRow3Col1());
+			// response.setOtherRow3Col2(entity.getOtherRow3Col2());
+			// response.setOtherRow3Col3(entity.getOtherRow3Col3());
+			// response.setEduQual(entity.getEduQual());
+			// response.setEduQualDateAttained(entity.getEduQualDateAttained());
+			// response.setComplianceComments(entity.getComplianceComments());
 		} else {
 			response.setStatus("FAILED");
 		}
@@ -1897,41 +2069,42 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public SalesInfoRes getSalesinfo(String advisorId) {
 		SalesInfoEntity entity = salesInfoRepository.findByAdvisorId(advisorId);
-		SalesInfoRes response = new SalesInfoRes();
+		// SalesInfoRes response = new SalesInfoRes();
+		SalesInfoRes response = salesInfoMapper.entityToDto(entity);
 		if (entity != null) {
-			response.setStatus("SUCCESS");
-			response.setId(entity.getId());
-			response.setAdvisorId(entity.getAdvisorId());
-			response.setMortgageAdvisor(entity.getMortgageAdvisor());
-			response.setResidentialMortgages12(entity.getResidentialMortgages12());
-			response.setResidentialMortgages24(entity.getResidentialMortgages24());
-			response.setBuyToLet12(entity.getBuyToLet12());
-			response.setBuyToLet24(entity.getBuyToLet24());
-			response.setEquityRelease12(entity.getEquityRelease12());
-			response.setEquityRelease24(entity.getEquityRelease24());
-			response.setCommercialBusiness12(entity.getCommercialBusiness12());
-			response.setCommercialBusiness24(entity.getCommercialBusiness24());
-			response.setBridging12(entity.getBridging12());
-			response.setBridging24(entity.getBridging24());
-			response.setSecondCharge12(entity.getSecondCharge12());
-			response.setSecondCharge24(entity.getSecondCharge24());
-			response.setPrivateMedicalInsurance12(entity.getPrivateMedicalInsurance12());
-			response.setPrivateMedicalInsurance24(entity.getPrivateMedicalInsurance24());
-			response.setMortgageProtection12(entity.getMortgageProtection12());
-			response.setMortgageProtection24(entity.getMortgageProtection24());
-			response.setIncomeProtection12(entity.getIncomeProtection12());
-			response.setIncomeProtection24(entity.getIncomeProtection24());
-			response.setBusinessProtection12(entity.getBusinessProtection12());
-			response.setBusinessProtection24(entity.getBusinessProtection24());
-			response.setHomeInsurance12(entity.getHomeInsurance12());
-			response.setHomeInsurance24(entity.getHomeInsurance24());
-			response.setPaymentProtectionInsurance12(entity.getPaymentProtectionInsurance12());
-			response.setPaymentProtectionInsurance24(entity.getPaymentProtectionInsurance24());
-			response.setTotalTurnover12(entity.getTotalTurnover12());
-			response.setTotalTurnover24(entity.getTotalTurnover24());
-			response.setPersistency12(entity.getPersistency12());
-			response.setPersistency24(entity.getPersistency24());
-			response.setComplianceComments(entity.getComplianceComments());
+			// response.setStatus("SUCCESS");
+			// response.setId(entity.getId());
+			// response.setAdvisorId(entity.getAdvisorId());
+			// response.setMortgageAdvisor(entity.getMortgageAdvisor());
+			// response.setResidentialMortgages12(entity.getResidentialMortgages12());
+			// response.setResidentialMortgages24(entity.getResidentialMortgages24());
+			// response.setBuyToLet12(entity.getBuyToLet12());
+			// response.setBuyToLet24(entity.getBuyToLet24());
+			// response.setEquityRelease12(entity.getEquityRelease12());
+			// response.setEquityRelease24(entity.getEquityRelease24());
+			// response.setCommercialBusiness12(entity.getCommercialBusiness12());
+			// response.setCommercialBusiness24(entity.getCommercialBusiness24());
+			// response.setBridging12(entity.getBridging12());
+			// response.setBridging24(entity.getBridging24());
+			// response.setSecondCharge12(entity.getSecondCharge12());
+			// response.setSecondCharge24(entity.getSecondCharge24());
+			// response.setPrivateMedicalInsurance12(entity.getPrivateMedicalInsurance12());
+			// response.setPrivateMedicalInsurance24(entity.getPrivateMedicalInsurance24());
+			// response.setMortgageProtection12(entity.getMortgageProtection12());
+			// response.setMortgageProtection24(entity.getMortgageProtection24());
+			// response.setIncomeProtection12(entity.getIncomeProtection12());
+			// response.setIncomeProtection24(entity.getIncomeProtection24());
+			// response.setBusinessProtection12(entity.getBusinessProtection12());
+			// response.setBusinessProtection24(entity.getBusinessProtection24());
+			// response.setHomeInsurance12(entity.getHomeInsurance12());
+			// response.setHomeInsurance24(entity.getHomeInsurance24());
+			// response.setPaymentProtectionInsurance12(entity.getPaymentProtectionInsurance12());
+			// response.setPaymentProtectionInsurance24(entity.getPaymentProtectionInsurance24());
+			// response.setTotalTurnover12(entity.getTotalTurnover12());
+			// response.setTotalTurnover24(entity.getTotalTurnover24());
+			// response.setPersistency12(entity.getPersistency12());
+			// response.setPersistency24(entity.getPersistency24());
+			// response.setComplianceComments(entity.getComplianceComments());
 		} else {
 			response.setStatus("FAILED");
 		}
@@ -1942,64 +2115,67 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public FinancialInfoRes getFinancialinfo(String advisorId) {
 		FinancialInfoEntity entity = financialInfoRepository.findByAdvisorId(advisorId);
-		FinancialInfoRes resposne = new FinancialInfoRes();
+		// FinancialInfoRes resposne = new FinancialInfoRes();
+		FinancialInfoRes resposne = financialInfoMapper.entityToDto(entity);
 
 		if (entity != null) {
-			resposne.setStatus("SUCCESS");
-			resposne.setId(entity.getId());
-			resposne.setAdvisorId(entity.getAdvisorId());
-			resposne.setPrincipleResidence(entity.getPrincipleResidence());
-			resposne.setOtherProperties(entity.getOtherProperties());
-			resposne.setBankAccounts(entity.getBankAccounts());
-			resposne.setSavings(entity.getSavings());
-			resposne.setInvestments(entity.getInvestments());
-			resposne.setTotalAssets(entity.getTotalAssets());
-			resposne.setMortgage(entity.getMortgage());
-			resposne.setOtherMortgages(entity.getOtherMortgages());
-			resposne.setLoans(entity.getLoans());
-			resposne.setHirePurchase(entity.getHirePurchase());
-			resposne.setPaymentArrangements(entity.getPaymentArrangements());
-			resposne.setIndustryDebt(entity.getIndustryDebt());
-			resposne.setTotalLiabilities(entity.getTotalLiabilities());
-			resposne.setFullName(entity.getFullName());
-			resposne.setEmailId(entity.getEmailId());
-			resposne.setPhoneNo(entity.getPhoneNo());
-			resposne.setMortgageInPlace(entity.getMortgageInPlace());
-			resposne.setProtection(entity.getProtection());
-			resposne.setPropertyValue(entity.getPropertyValue());
-			resposne.setOutstandingValue(entity.getOutstandingValue());
-			resposne.setReMortgageDate(entity.getReMortgageDate());
-			resposne.setMortgageLender(entity.getMortgageLender());
-			resposne.setRateOfInterest(entity.getRateOfInterest());
-			resposne.setOutstandingTerm(entity.getOutstandingTerm());
-			resposne.setMonthlyPayment(entity.getMonthlyPayment());
-			resposne.setHaveAwill(entity.getHaveAWill());
-			resposne.setLifeCoverAmount(entity.getLifeCoverAmount());
-			resposne.setLifeCoverTerm(entity.getLifeCoverTerm());
-			resposne.setCriticalIllnessAmount(entity.getCriticalIllnessAmount());
-			resposne.setCriticalIllnessTerm(entity.getCriticalIllnessTerm());
-			resposne.setIncomeProtectionAmount(entity.getIncomeProtectionAmount());
-			resposne.setIncomeProtectionTerm(entity.getIncomeProtectionTerm());
-			resposne.setRelevantLifeAmount(entity.getRelevantLifeAmount());
-			resposne.setRelevantLifeTerm(entity.getRelevantLifeTerm());
-			resposne.setHealthInsuranceAmount(entity.getHealthInsuranceAmount());
-			resposne.setHealthInsuranceTerm(entity.getHealthInsuranceTerm());
-			resposne.setComplianceComments(entity.getComplianceComments());
+			// resposne.setStatus("SUCCESS");
+			// resposne.setId(entity.getId());
+			// resposne.setAdvisorId(entity.getAdvisorId());
+			// resposne.setPrincipleResidence(entity.getPrincipleResidence());
+			// resposne.setOtherProperties(entity.getOtherProperties());
+			// resposne.setBankAccounts(entity.getBankAccounts());
+			// resposne.setSavings(entity.getSavings());
+			// resposne.setInvestments(entity.getInvestments());
+			// resposne.setTotalAssets(entity.getTotalAssets());
+			// resposne.setMortgage(entity.getMortgage());
+			// resposne.setOtherMortgages(entity.getOtherMortgages());
+			// resposne.setLoans(entity.getLoans());
+			// resposne.setHirePurchase(entity.getHirePurchase());
+			// resposne.setPaymentArrangements(entity.getPaymentArrangements());
+			// resposne.setIndustryDebt(entity.getIndustryDebt());
+			// resposne.setTotalLiabilities(entity.getTotalLiabilities());
+			// resposne.setFullName(entity.getFullName());
+			// resposne.setEmailId(entity.getEmailId());
+			// resposne.setPhoneNo(entity.getPhoneNo());
+			// resposne.setMortgageInPlace(entity.getMortgageInPlace());
+			// resposne.setProtection(entity.getProtection());
+			// resposne.setPropertyValue(entity.getPropertyValue());
+			// resposne.setOutstandingValue(entity.getOutstandingValue());
+			// resposne.setReMortgageDate(entity.getReMortgageDate());
+			// resposne.setMortgageLender(entity.getMortgageLender());
+			// resposne.setRateOfInterest(entity.getRateOfInterest());
+			// resposne.setOutstandingTerm(entity.getOutstandingTerm());
+			// resposne.setMonthlyPayment(entity.getMonthlyPayment());
+			// resposne.setHaveAwill(entity.getHaveAWill());
+			// resposne.setLifeCoverAmount(entity.getLifeCoverAmount());
+			// resposne.setLifeCoverTerm(entity.getLifeCoverTerm());
+			// resposne.setCriticalIllnessAmount(entity.getCriticalIllnessAmount());
+			// resposne.setCriticalIllnessTerm(entity.getCriticalIllnessTerm());
+			// resposne.setIncomeProtectionAmount(entity.getIncomeProtectionAmount());
+			// resposne.setIncomeProtectionTerm(entity.getIncomeProtectionTerm());
+			// resposne.setRelevantLifeAmount(entity.getRelevantLifeAmount());
+			// resposne.setRelevantLifeTerm(entity.getRelevantLifeTerm());
+			// resposne.setHealthInsuranceAmount(entity.getHealthInsuranceAmount());
+			// resposne.setHealthInsuranceTerm(entity.getHealthInsuranceTerm());
+			// resposne.setComplianceComments(entity.getComplianceComments());
 
 			List<FinancialPropertyEntity> list = financialPropertyRepository
 					.findByFinancialIdAndAdvisorId(entity.getId(), advisorId);
 			List<FinancialPropertyRes> propertyList = new ArrayList<>();
 			if (list != null) {
 				for (int i = 0; i < list.size(); i++) {
-					FinancialPropertyRes res = new FinancialPropertyRes();
+					// FinancialPropertyRes res = new FinancialPropertyRes();
+					FinancialPropertyEntity FinancialPropertyEntity = list.get(i);
+					FinancialPropertyRes res = financialProperty.entityToDto(FinancialPropertyEntity);
 
-					res.setId(list.get(i).getId());
-					res.setAdvisorId(list.get(i).getAdvisorId());
-					res.setPropertyName(list.get(i).getPropertyName());
-					res.setPropertyType(list.get(i).getPropertyType());
-					res.setPostcode(list.get(i).getPostcode());
-					res.setValue(list.get(i).getValue());
-					res.setMortgage(list.get(i).getMortgage());
+					// res.setId(list.get(i).getId());
+					// res.setAdvisorId(list.get(i).getAdvisorId());
+					// res.setPropertyName(list.get(i).getPropertyName());
+					// res.setPropertyType(list.get(i).getPropertyType());
+					// res.setPostcode(list.get(i).getPostcode());
+					// res.setValue(list.get(i).getValue());
+					// res.setMortgage(list.get(i).getMortgage());
 
 					propertyList.add(res);
 				}
@@ -2017,32 +2193,33 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public PersonalDetailsRes getPersonalDetails(String advisorId) {
 		PersonalDetailsEntity entity = personalDetailsRepository.findByAdvisorId(advisorId);
-		PersonalDetailsRes resposne = new PersonalDetailsRes();
+		// PersonalDetailsRes resposne = new PersonalDetailsRes();
+		PersonalDetailsRes resposne = personalDetailsMapper.entityToDto(entity);
 
 		if (entity != null) {
 			resposne.setStatus("SUCCESS");
-			resposne.setId(entity.getId());
-			resposne.setAdvisorId(entity.getAdvisorId());
-			resposne.setName(entity.getName());
-			resposne.setJobTitle(entity.getJobTitle());
-			resposne.setStartDate(entity.getStartDate());
-			resposne.setDateOfBirth(entity.getDateOfBirth());
-			resposne.setHomeAddress(entity.getHomeAddress());
-			resposne.setHomeTelephone(entity.getHomeTelephone());
-			resposne.setMobile(entity.getMobile());
-			resposne.setEmailAddress(entity.getEmailAddress());
-			resposne.setBankName(entity.getBankName());
-			resposne.setBankAddress(entity.getBankAddress());
-			resposne.setSortCode(entity.getSortCode());
-			resposne.setAccountNumber(entity.getAccountNumber());
-			resposne.setNiNumber(entity.getNiNumber());
-			resposne.setKinName(entity.getKinName());
-			resposne.setRelationship(entity.getRelationship());
-			resposne.setKinAddress(entity.getKinAddress());
-			resposne.setKinTelephone(entity.getKinTelephone());
-			resposne.setKinMobile(entity.getKinMobile());
-			resposne.setKinNiNumber(entity.getKinNiNumber());
-			resposne.setComplianceComments(entity.getComplianceComments());
+			// resposne.setId(entity.getId());
+			// resposne.setAdvisorId(entity.getAdvisorId());
+			// resposne.setName(entity.getName());
+			// resposne.setJobTitle(entity.getJobTitle());
+			// resposne.setStartDate(entity.getStartDate());
+			// resposne.setDateOfBirth(entity.getDateOfBirth());
+			// resposne.setHomeAddress(entity.getHomeAddress());
+			// resposne.setHomeTelephone(entity.getHomeTelephone());
+			// resposne.setMobile(entity.getMobile());
+			// resposne.setEmailAddress(entity.getEmailAddress());
+			// resposne.setBankName(entity.getBankName());
+			// resposne.setBankAddress(entity.getBankAddress());
+			// resposne.setSortCode(entity.getSortCode());
+			// resposne.setAccountNumber(entity.getAccountNumber());
+			// resposne.setNiNumber(entity.getNiNumber());
+			// resposne.setKinName(entity.getKinName());
+			// resposne.setRelationship(entity.getRelationship());
+			// resposne.setKinAddress(entity.getKinAddress());
+			// resposne.setKinTelephone(entity.getKinTelephone());
+			// resposne.setKinMobile(entity.getKinMobile());
+			// resposne.setKinNiNumber(entity.getKinNiNumber());
+			// resposne.setComplianceComments(entity.getComplianceComments());
 		} else {
 			resposne.setStatus("FAILED");
 		}
@@ -2052,27 +2229,28 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public MedicalDetailsRes getMedicalDetails(String advisorId) {
 		MedicalDetailsEntity entity = medicalDetailsRepository.findByAdvisorId(advisorId);
-		MedicalDetailsRes resposne = new MedicalDetailsRes();
+		// MedicalDetailsRes resposne = new MedicalDetailsRes();
+		MedicalDetailsRes resposne = medicalDetailsMapper.entityToDto(entity);
 
 		if (entity != null) {
 			resposne.setStatus("SUCCESS");
-			resposne.setId(entity.getId());
-			resposne.setAdvisorId(entity.getAdvisorId());
-			resposne.setMedicalName(entity.getMedicalName());
-			resposne.setMedicalAddress(entity.getMedicalAddress());
-			resposne.setMedicalPhone(entity.getMedicalPhone());
-			resposne.setMedicalDateOfBirth(entity.getMedicalDateOfBirth());
-			resposne.setAbsenceFromWorkDays(entity.getAbsenceFromWorkDays());
-			resposne.setAbsenceFromWorkPeriods(entity.getAbsenceFromWorkPeriods());
-			resposne.setWearGlasses(entity.getWearGlasses());
-			resposne.setAnyMedication(entity.getAnyMedication());
-			resposne.setPhysicalMentalCondition(entity.getPhysicalMentalCondition());
-			resposne.setSufferredInjury(entity.getSufferredInjury());
-			resposne.setDisability(entity.getDisability());
-			resposne.setDisabilityFurtherDetails(entity.getDisabilityFurtherDetails());
-			resposne.setInfoSignature(entity.getInfoSignature());
-			resposne.setInfoDate(entity.getInfoDate());
-			resposne.setComplianceComments(entity.getComplianceComments());
+			// resposne.setId(entity.getId());
+			// resposne.setAdvisorId(entity.getAdvisorId());
+			// resposne.setMedicalName(entity.getMedicalName());
+			// resposne.setMedicalAddress(entity.getMedicalAddress());
+			// resposne.setMedicalPhone(entity.getMedicalPhone());
+			// resposne.setMedicalDateOfBirth(entity.getMedicalDateOfBirth());
+			// resposne.setAbsenceFromWorkDays(entity.getAbsenceFromWorkDays());
+			// resposne.setAbsenceFromWorkPeriods(entity.getAbsenceFromWorkPeriods());
+			// resposne.setWearGlasses(entity.getWearGlasses());
+			// resposne.setAnyMedication(entity.getAnyMedication());
+			// resposne.setPhysicalMentalCondition(entity.getPhysicalMentalCondition());
+			// resposne.setSufferredInjury(entity.getSufferredInjury());
+			// resposne.setDisability(entity.getDisability());
+			// resposne.setDisabilityFurtherDetails(entity.getDisabilityFurtherDetails());
+			// resposne.setInfoSignature(entity.getInfoSignature());
+			// resposne.setInfoDate(entity.getInfoDate());
+			// resposne.setComplianceComments(entity.getComplianceComments());
 
 		} else {
 			resposne.setStatus("FAILED");
@@ -2084,23 +2262,23 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public DeclarationRes getDeclaration(String advisorId) {
 		DeclarationEntity entity = declarationRepository.findByAdvisorId(advisorId);
-		DeclarationRes response = new DeclarationRes();
-
+		// DeclarationRes response = new DeclarationRes();
+		DeclarationRes response = declarationMapper.entityToDto(entity);
 		if (entity != null) {
-			response.setStatus("SUCCESS");
-			response.setId(entity.getId());
-			response.setAdvisorId(entity.getAdvisorId());
-			response.setPost(entity.getPost());
-			response.setPhone(entity.getPhone());
-			response.setSms(entity.getSms());
-			response.setEmail(entity.getEmail());
-			response.setSignature(entity.getSignature());
-			response.setPrintName(entity.getPrintName());
-			response.setPosition(entity.getPosition());
-			response.setDate(entity.getDate());
-			response.setAdditionalNotes(entity.getAdditionalNotes());
-			response.setSignerName(entity.getSignerName());
-			response.setIpAddress(entity.getIpAddress());
+			// response.setStatus("SUCCESS");
+			// response.setId(entity.getId());
+			// response.setAdvisorId(entity.getAdvisorId());
+			// response.setPost(entity.getPost());
+			// response.setPhone(entity.getPhone());
+			// response.setSms(entity.getSms());
+			// response.setEmail(entity.getEmail());
+			// response.setSignature(entity.getSignature());
+			// response.setPrintName(entity.getPrintName());
+			// response.setPosition(entity.getPosition());
+			// response.setDate(entity.getDate());
+			// response.setAdditionalNotes(entity.getAdditionalNotes());
+			// response.setSignerName(entity.getSignerName());
+			// response.setIpAddress(entity.getIpAddress());
 		} else {
 			response.setStatus("FAILED");
 		}
@@ -2111,87 +2289,87 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public DocumentsRes getDocuments(String advisorId) {
 		DocumentsEntity entity = documentsRepository.findByAdvisorId(advisorId);
-		DocumentsRes response = new DocumentsRes();
-
+		// DocumentsRes response = new DocumentsRes();
+			DocumentsRes response = documentsMapper.entityToDto(entity);
 		if (entity != null) {
-			response.setStatus("SUCCESS");
-			response.setId(entity.getId());
-			response.setAdvisorId(entity.getAdvisorId());
-			response.setIdProof(entity.getIdProof());
-			response.setAddressProof(entity.getAddressProof());
-			response.setEducationalQualifications(entity.getEducationalQualifications());
-			response.setProfessionalCertificate(entity.getProfessionalCertificate());
-			response.setBankStmt1(entity.getBankStmt1());
-			response.setBankStmt2(entity.getBankStmt2());
-			response.setBankStmt3(entity.getBankStmt3());
-			response.setBankStmt4(entity.getBankStmt4());
-			response.setBankStmt5(entity.getBankStmt5());
-			response.setBankStmt6(entity.getBankStmt6());
-			response.setTaxReturn(entity.getTaxReturn());
-			response.setTaxReturn2(entity.getTaxReturn2());
-			response.setTaxReturn3(entity.getTaxReturn3());
-			response.setCreditReport(entity.getCreditReport());
-			response.setAdditionalDocument1(entity.getAdditionalDocument1());
-			response.setAdditionalDocument2(entity.getAdditionalDocument2());
-			response.setAdditionalDocument3(entity.getAdditionalDocument3());
-			response.setAdditionalDocumentHeading1(entity.getAdditionalDocumentHeading1());
-			response.setAdditionalDocumentHeading2(entity.getAdditionalDocumentHeading2());
-			response.setAdditionalDocumentHeading3(entity.getAdditionalDocumentHeading3());
+			// response.setStatus("SUCCESS");
+			// response.setId(entity.getId());
+			// response.setAdvisorId(entity.getAdvisorId());
+			// response.setIdProof(entity.getIdProof());
+			// response.setAddressProof(entity.getAddressProof());
+			// response.setEducationalQualifications(entity.getEducationalQualifications());
+			// response.setProfessionalCertificate(entity.getProfessionalCertificate());
+			// response.setBankStmt1(entity.getBankStmt1());
+			// response.setBankStmt2(entity.getBankStmt2());
+			// response.setBankStmt3(entity.getBankStmt3());
+			// response.setBankStmt4(entity.getBankStmt4());
+			// response.setBankStmt5(entity.getBankStmt5());
+			// response.setBankStmt6(entity.getBankStmt6());
+			// response.setTaxReturn(entity.getTaxReturn());
+			// response.setTaxReturn2(entity.getTaxReturn2());
+			// response.setTaxReturn3(entity.getTaxReturn3());
+			// response.setCreditReport(entity.getCreditReport());
+			// response.setAdditionalDocument1(entity.getAdditionalDocument1());
+			// response.setAdditionalDocument2(entity.getAdditionalDocument2());
+			// response.setAdditionalDocument3(entity.getAdditionalDocument3());
+			// response.setAdditionalDocumentHeading1(entity.getAdditionalDocumentHeading1());
+			// response.setAdditionalDocumentHeading2(entity.getAdditionalDocumentHeading2());
+			// response.setAdditionalDocumentHeading3(entity.getAdditionalDocumentHeading3());
 
-			response.setIdProofUrl(entity.getIdProofUrl());
-			response.setAddressProofUrl(entity.getAddressProofUrl());
-			response.setEducationalQualificationsUrl(entity.getEducationalQualificationsUrl());
-			response.setProfessionalCertificateUrl(entity.getProfessionalCertificateUrl());
-			response.setBankStmt1Url(entity.getBankStmt1Url());
-			response.setBankStmt2Url(entity.getBankStmt2Url());
-			response.setBankStmt3Url(entity.getBankStmt3Url());
-			response.setBankStmt4Url(entity.getBankStmt4Url());
-			response.setBankStmt5Url(entity.getBankStmt5Url());
-			response.setBankStmt6Url(entity.getBankStmt6Url());
-			response.setTaxReturnUrl(entity.getTaxReturnUrl());
-			response.setTaxReturn2Url(entity.getTaxReturn2Url());
-			response.setTaxReturn3Url(entity.getTaxReturn3Url());
-			response.setCreditReportUrl(entity.getCreditReportUrl());
-			response.setAdditionalDocument1Url(entity.getAdditionalDocument1Url());
-			response.setAdditionalDocument2Url(entity.getAdditionalDocument2Url());
-			response.setAdditionalDocument3Url(entity.getAdditionalDocument3Url());
+			// response.setIdProofUrl(entity.getIdProofUrl());
+			// response.setAddressProofUrl(entity.getAddressProofUrl());
+			// response.setEducationalQualificationsUrl(entity.getEducationalQualificationsUrl());
+			// response.setProfessionalCertificateUrl(entity.getProfessionalCertificateUrl());
+			// response.setBankStmt1Url(entity.getBankStmt1Url());
+			// response.setBankStmt2Url(entity.getBankStmt2Url());
+			// response.setBankStmt3Url(entity.getBankStmt3Url());
+			// response.setBankStmt4Url(entity.getBankStmt4Url());
+			// response.setBankStmt5Url(entity.getBankStmt5Url());
+			// response.setBankStmt6Url(entity.getBankStmt6Url());
+			// response.setTaxReturnUrl(entity.getTaxReturnUrl());
+			// response.setTaxReturn2Url(entity.getTaxReturn2Url());
+			// response.setTaxReturn3Url(entity.getTaxReturn3Url());
+			// response.setCreditReportUrl(entity.getCreditReportUrl());
+			// response.setAdditionalDocument1Url(entity.getAdditionalDocument1Url());
+			// response.setAdditionalDocument2Url(entity.getAdditionalDocument2Url());
+			// response.setAdditionalDocument3Url(entity.getAdditionalDocument3Url());
 
-			response.setIdProofStatus(entity.getIdProofStatus());
-			response.setAddressProofStatus(entity.getAddressProofStatus());
-			response.setEducationalQualificationsStatus(entity.getEducationalQualificationsStatus());
-			response.setProfessionalCertificateStatus(entity.getProfessionalCertificateStatus());
-			response.setBankStmt1Status(entity.getBankStmt1Status());
-			response.setBankStmt2Status(entity.getBankStmt2Status());
-			response.setBankStmt3Status(entity.getBankStmt3Status());
-			response.setBankStmt4Status(entity.getBankStmt4Status());
-			response.setBankStmt5Status(entity.getBankStmt5Status());
-			response.setBankStmt6Status(entity.getBankStmt6Status());
-			response.setTaxReturnStatus(entity.getTaxReturnStatus());
-			response.setTaxReturn2Status(entity.getTaxReturn2Status());
-			response.setTaxReturn3Status(entity.getTaxReturn3Status());
-			response.setCreditReportStatus(entity.getCreditReportStatus());
-			response.setAdditionalDocument1Status(entity.getAdditionalDocument1Status());
-			response.setAdditionalDocument2Status(entity.getAdditionalDocument2Status());
-			response.setAdditionalDocument3Status(entity.getAdditionalDocument3Status());
+			// response.setIdProofStatus(entity.getIdProofStatus());
+			// response.setAddressProofStatus(entity.getAddressProofStatus());
+			// response.setEducationalQualificationsStatus(entity.getEducationalQualificationsStatus());
+			// response.setProfessionalCertificateStatus(entity.getProfessionalCertificateStatus());
+			// response.setBankStmt1Status(entity.getBankStmt1Status());
+			// response.setBankStmt2Status(entity.getBankStmt2Status());
+			// response.setBankStmt3Status(entity.getBankStmt3Status());
+			// response.setBankStmt4Status(entity.getBankStmt4Status());
+			// response.setBankStmt5Status(entity.getBankStmt5Status());
+			// response.setBankStmt6Status(entity.getBankStmt6Status());
+			// response.setTaxReturnStatus(entity.getTaxReturnStatus());
+			// response.setTaxReturn2Status(entity.getTaxReturn2Status());
+			// response.setTaxReturn3Status(entity.getTaxReturn3Status());
+			// response.setCreditReportStatus(entity.getCreditReportStatus());
+			// response.setAdditionalDocument1Status(entity.getAdditionalDocument1Status());
+			// response.setAdditionalDocument2Status(entity.getAdditionalDocument2Status());
+			// response.setAdditionalDocument3Status(entity.getAdditionalDocument3Status());
 
-			response.setIdProofComments(entity.getIdProofComments());
-			response.setAddressProofComments(entity.getAddressProofComments());
-			response.setEducationalQualificationsComments(entity.getEducationalQualificationsComments());
-			response.setProfessionalCertificateComments(entity.getProfessionalCertificateComments());
-			response.setBankStmt1Comments(entity.getBankStmt1Comments());
-			response.setBankStmt2Comments(entity.getBankStmt2Comments());
-			response.setBankStmt3Comments(entity.getBankStmt3Comments());
-			response.setBankStmt4Comments(entity.getBankStmt4Comments());
-			response.setBankStmt5Comments(entity.getBankStmt5Comments());
-			response.setBankStmt6Comments(entity.getBankStmt6Comments());
-			response.setTaxReturnComments(entity.getTaxReturnComments());
-			response.setTaxReturn2Comments(entity.getTaxReturn2Comments());
-			response.setTaxReturn3Comments(entity.getTaxReturn3Comments());
-			response.setCreditReportComments(entity.getCreditReportComments());
-			response.setAdditionalDocument1Comments(entity.getAdditionalDocument1Comments());
-			response.setAdditionalDocument2Comments(entity.getAdditionalDocument2Comments());
-			response.setAdditionalDocument3Comments(entity.getAdditionalDocument3Comments());
-			response.setApprovedCount(entity.getApprovedCount());
+			// response.setIdProofComments(entity.getIdProofComments());
+			// response.setAddressProofComments(entity.getAddressProofComments());
+			// response.setEducationalQualificationsComments(entity.getEducationalQualificationsComments());
+			// response.setProfessionalCertificateComments(entity.getProfessionalCertificateComments());
+			// response.setBankStmt1Comments(entity.getBankStmt1Comments());
+			// response.setBankStmt2Comments(entity.getBankStmt2Comments());
+			// response.setBankStmt3Comments(entity.getBankStmt3Comments());
+			// response.setBankStmt4Comments(entity.getBankStmt4Comments());
+			// response.setBankStmt5Comments(entity.getBankStmt5Comments());
+			// response.setBankStmt6Comments(entity.getBankStmt6Comments());
+			// response.setTaxReturnComments(entity.getTaxReturnComments());
+			// response.setTaxReturn2Comments(entity.getTaxReturn2Comments());
+			// response.setTaxReturn3Comments(entity.getTaxReturn3Comments());
+			// response.setCreditReportComments(entity.getCreditReportComments());
+			// response.setAdditionalDocument1Comments(entity.getAdditionalDocument1Comments());
+			// response.setAdditionalDocument2Comments(entity.getAdditionalDocument2Comments());
+			// response.setAdditionalDocument3Comments(entity.getAdditionalDocument3Comments());
+			// response.setApprovedCount(entity.getApprovedCount());
 
 		} else {
 			response.setStatus("FAILED");
@@ -2426,16 +2604,18 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		System.out.println(list.size());
 		List<NotificationTemplateRes> templates = new ArrayList<>();
 		for (int i = 0; i < list.size(); i++) {
-			NotificationTemplateRes res = new NotificationTemplateRes();
-			res.setId(list.get(i).getId());
-			res.setNotificationId(list.get(i).getNotificationId());
-			res.setNotificationSubject(list.get(i).getNotificationSubject());
-			res.setNotificationContent(list.get(i).getNotificationContent());
-			res.setStatus(list.get(i).getStatus());
-			res.setCreatedBy(list.get(i).getCreatedBy());
-			res.setCreatedDate(list.get(i).getCreatedDate());
-			res.setUpdatedBy(list.get(i).getUpdatedBy());
-			res.setUpdatedDate(list.get(i).getUpdatedDate());
+			// NotificationTemplateRes res = new NotificationTemplateRes();
+			NotificationTemplateEntity entity = list.get(i);
+			NotificationTemplateRes res = notificationTemplateMapper.entityToDto(entity);
+			// res.setId(list.get(i).getId());
+			// res.setNotificationId(list.get(i).getNotificationId());
+			// res.setNotificationSubject(list.get(i).getNotificationSubject());
+			// res.setNotificationContent(list.get(i).getNotificationContent());
+			// res.setStatus(list.get(i).getStatus());
+			// res.setCreatedBy(list.get(i).getCreatedBy());
+			// res.setCreatedDate(list.get(i).getCreatedDate());
+			// res.setUpdatedBy(list.get(i).getUpdatedBy());
+			// res.setUpdatedDate(list.get(i).getUpdatedDate());
 			templates.add(res);
 		}
 		return templates;
@@ -2458,18 +2638,19 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 	public CommonResponse addNotificationTemplate(NotificationTemplateReq request) {
 		CommonResponse response = new CommonResponse();
-		NotificationTemplateEntity entity = new NotificationTemplateEntity();
+		// NotificationTemplateEntity entity = new NotificationTemplateEntity();
+		NotificationTemplateEntity entity = notificationTemplateMapper.dtoToEntity(request);
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
-		entity.setNotificationId(request.getNotificationId());
-		entity.setNotificationSubject(request.getNotificationSubject());
-		entity.setNotificationContent(request.getNotificationContent());
-		entity.setStatus(request.getStatus());
-		entity.setCreatedBy(request.getCreatedBy());
-		entity.setCreatedDate(request.getCreatedDate());
-		entity.setUpdatedBy(request.getUpdatedBy());
-		entity.setUpdatedDate(request.getUpdatedDate());
+		// entity.setNotificationId(request.getNotificationId());
+		// entity.setNotificationSubject(request.getNotificationSubject());
+		// entity.setNotificationContent(request.getNotificationContent());
+		// entity.setStatus(request.getStatus());
+		// entity.setCreatedBy(request.getCreatedBy());
+		// entity.setCreatedDate(request.getCreatedDate());
+		// entity.setUpdatedBy(request.getUpdatedBy());
+		// entity.setUpdatedDate(request.getUpdatedDate());
 
 		entity = notificationTemplateRepository.save(entity);
 
@@ -2490,12 +2671,13 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		// EmployeeDocumentEntity entity =
 		// employeeDocumentRepo.save(employeeDocumentsRes);
 
-		EmployeeDocumentEntity entity = new EmployeeDocumentEntity();
+		// EmployeeDocumentEntity entity = new EmployeeDocumentEntity();
+		EmployeeDocumentEntity entity = employeeDocumentsMapper.dtoToEntity(request);
 
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setDocumentType(request.getDocumentType());
-		entity.setDocumentTitle(request.getDocumentTitle());
-		entity.setDocument(request.getDocument());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setDocumentType(request.getDocumentType());
+		// entity.setDocumentTitle(request.getDocumentTitle());
+		// entity.setDocument(request.getDocument());
 
 		employeeDocumentRepository.save(entity);
 
@@ -2569,42 +2751,43 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public ExamEntity addExam(ExamReq request) {
 
-		ExamEntity entity = new ExamEntity();
+		// ExamEntity entity = new ExamEntity();
+		ExamEntity entity = examMapper.dtoToEntity(request);
 
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
 
 		// entity.setId(request.getId());
-		entity.setExamTitle(request.getExamTitle());
-		entity.setExamGroup(request.getExamGroup());
-		entity.setExamStartingDate(request.getExamStartingDate());
-		entity.setExamEndingDate(request.getExamEndingDate());
-		entity.setExamNumberOfQuestions(request.getExamNumberOfQuestions());
-		entity.setExamDuration(request.getExamDuration());
-		entity.setCategory(request.getCategory());
-		entity.setNumberOfAttempts(request.getNumberOfAttempts());
-		entity.setFormat(request.getFormat());
-		entity.setCpdActivity(request.getCpdActivity());
-		entity.setCpdHours(request.getCpdHours());
-		entity.setExamDescription(request.getExamDescription());
-		entity.setExamInstructions(request.getExamInstructions());
+		// entity.setExamTitle(request.getExamTitle());
+		// entity.setExamGroup(request.getExamGroup());
+		// entity.setExamStartingDate(request.getExamStartingDate());
+		// entity.setExamEndingDate(request.getExamEndingDate());
+		// entity.setExamNumberOfQuestions(request.getExamNumberOfQuestions());
+		// entity.setExamDuration(request.getExamDuration());
+		// entity.setCategory(request.getCategory());
+		// entity.setNumberOfAttempts(request.getNumberOfAttempts());
+		// entity.setFormat(request.getFormat());
+		// entity.setCpdActivity(request.getCpdActivity());
+		// entity.setCpdHours(request.getCpdHours());
+		// entity.setExamDescription(request.getExamDescription());
+		// entity.setExamInstructions(request.getExamInstructions());
 
-		entity.setExamStatus(request.getExamStatus());
+		// entity.setExamStatus(request.getExamStatus());
 		examRepository.save(entity);
-    CompletableFuture.runAsync(() -> {
-        try {
-            sendMailAndNotificationAfterExamCrudOperation(request);
-        } catch (Exception e) {
-            // For example:
-            log.error("Failed to send mail and notification after exam CRUD operation: {}", e.getMessage());
-        }
-    });		
-	return entity;
-
-	}
-
-	public void sendMailAndNotificationAfterExamCrudOperation( ExamReq request) {
+		CompletableFuture.runAsync(() -> {
+			try {
+				sendMailAndNotificationAfterExamCrudOperation(request);
+			} catch (Exception e) {
+				// For example:
+				log.error("Failed to send mail and notification after exam CRUD operation: {}", e.getMessage());
+			}
+		});		
+		return entity;
+	
+		}
+	
+		public void sendMailAndNotificationAfterExamCrudOperation( ExamReq request) {
 
 		if (request.getExamGroup().equals("All")) {
 
@@ -2622,7 +2805,9 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 					Date createdDate = new Date();
 					notificationentity.setCreatedOn("" + createdDate);
 					notificationentity.setType("INITIATED");
+
 					notificationRepository.save(notificationentity);
+
 					distList.add(advEntity.get(i).getEmailId());
 				}
 			} else {
@@ -2692,7 +2877,6 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 	}
 
-
 	@Override
 	public List<ExamEntity> getExam() {
 		List<ExamEntity> list = this.examRepository.findingAll();
@@ -2734,20 +2918,21 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		// TODO Auto-generated method stub
 		CommonResponse response = new CommonResponse();
 
-		QuestionEntity entity = new QuestionEntity();
+		// QuestionEntity entity = new QuestionEntity();
+		QuestionEntity entity = questionMapper.dtoToEntity(request);
 
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
 
 		// entity.setId(request.getId());
-		entity.setExamId(request.getExamId());
-		entity.setQuestion(request.getQuestion());
-		entity.setOptionOne(request.getOptionOne());
-		entity.setOptionTwo(request.getOptionTwo());
-		entity.setOptionThree(request.getOptionThree());
-		entity.setOptionFour(request.getOptionFour());
-		entity.setCorrectAnswer(request.getCorrectAnswer());
+		// entity.setExamId(request.getExamId());
+		// entity.setQuestion(request.getQuestion());
+		// entity.setOptionOne(request.getOptionOne());
+		// entity.setOptionTwo(request.getOptionTwo());
+		// entity.setOptionThree(request.getOptionThree());
+		// entity.setOptionFour(request.getOptionFour());
+		// entity.setCorrectAnswer(request.getCorrectAnswer());
 
 		questionRepository.save(entity);
 
@@ -2790,8 +2975,6 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		List<QuestionEntity> list = this.questionRepository.findAllRandomByExamId(examId);
 		return list;
 	}
-	
-	
 
 	@Override
 	public CommonResponse deleteExamQuestion(Long id) {
@@ -2841,22 +3024,23 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		// Date date=new Date();
 		LocalDate date = LocalDate.now();
 
-		ExamAnswerEntity entity = new ExamAnswerEntity();
+		// ExamAnswerEntity entity = new ExamAnswerEntity();
+		ExamAnswerEntity entity = examAnswerMapper.dtoToEntity(request);
 		// entity.setId(request.getId());
 
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setExamId(request.getExamId());
-		entity.setQuestionId(request.getQuestionId());
-		entity.setSubmittedDateTime("" + date);
-		// entity.setQuestion(request.getQuestion());
-		entity.setGivenAnswer(request.getGivenAnswer());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setExamId(request.getExamId());
+		// entity.setQuestionId(request.getQuestionId());
+		// entity.setSubmittedDateTime("" + date);
+		// // entity.setQuestion(request.getQuestion());
+		// entity.setGivenAnswer(request.getGivenAnswer());
 
-		entity.setCorrectAnswer(request.getCorrectAnswer());
-		entity.setResult(request.getResult());
-		entity.setExamtimeRemaining(request.getExamtimeRemaining());
+		// entity.setCorrectAnswer(request.getCorrectAnswer());
+		// entity.setResult(request.getResult());
+		// entity.setExamtimeRemaining(request.getExamtimeRemaining());
 
 		examAnswerRepository.save(entity);
 
@@ -5276,6 +5460,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 		ExamAcceptInstructionsEntity entity = new ExamAcceptInstructionsEntity();
 
+		// ExamAcceptInstructionsEntity entity = examAcceptInstructionsMapper.dtoToEntity(request);
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
@@ -5360,39 +5545,39 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	// }
 
 	// send grid
-	@Override
-	public Response sendemail(EmailRequest emailrequest) {
-		String emailName = "WealthMAx";
+	// @Override
+	// public Response sendemail(EmailRequest emailrequest) {
+	// String emailName = "WealthMAx";
 
-		Mail mail = new Mail(new Email(emailrequest.getFrom()),
-				emailrequest.getSubject(),
-				new Email(emailrequest.getTo(), emailrequest.getCc()),
-				new Content("text/html", emailrequest.getBody()));
-		mail.setReplyTo(new Email("WealthMax<noreply@wealthmax.co.uk>"));
-		Request request = new Request();
+	// Mail mail = new Mail(new Email(emailrequest.getFrom()),
+	// emailrequest.getSubject(),
+	// new Email(emailrequest.getTo(), emailrequest.getCc()),
+	// new Content("text/html", emailrequest.getBody()));
+	// mail.setReplyTo(new Email("WealthMax<noreply@wealthmax.co.uk>"));
+	// Request request = new Request();
 
-		Response response = null;
+	// Response response = null;
 
-		try {
+	// try {
 
-			request.setMethod(Method.POST);
-			request.addHeader(emailName, emailName);
+	// request.setMethod(Method.POST);
+	// request.addHeader(emailName, emailName);
 
-			request.setEndpoint("mail/send");
+	// request.setEndpoint("mail/send");
 
-			request.setBody(mail.build());
+	// request.setBody(mail.build());
 
-			response = this.sendGrid.api(request);
+	// response = this.sendGrid.api(request);
 
-		} catch (IOException ex) {
+	// } catch (IOException ex) {
 
-			System.out.println(ex.getMessage());
+	// System.out.println(ex.getMessage());
 
-		}
+	// }
 
-		return response;
+	// return response;
 
-	}
+	// }
 
 	// Get Reporting
 	@Override
@@ -5463,44 +5648,44 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	 * @see com.theassay.wealthmax.advisorapp.service.AdvisorApplicationService#
 	 * sendemailList(com.theassay.wealthmax.advisorapp.dto.EmailReqList)
 	 */
-	@Override
-	public Response sendemailList(EmailReqList emailReqList) {
+	// @Override
+	// public Response sendemailList(EmailReqList emailReqList) {
 
-		// toList.add("emailReqList.getToList()");
+	// // toList.add("emailReqList.getToList()");
 
-		// Personalization personalization = new Personalization();
-		Response response = null;
+	// // Personalization personalization = new Personalization();
+	// Response response = null;
 
-		for (int i = 0; i < emailReqList.getToList().size(); i++) {
+	// for (int i = 0; i < emailReqList.getToList().size(); i++) {
 
-			Mail mail = new Mail(new Email("WealthMax<noreply@wealthmax.co.uk>"),
-					emailReqList.getSubject(),
-					new Email(emailReqList.getToList().get(i).toString()),
-					new Content("text/html", emailReqList.getBody()));
-			mail.setReplyTo(new Email("WealthMax<noreply@wealthmax.co.uk>"));
-			Request request = new Request();
+	// Mail mail = new Mail(new Email("WealthMax<noreply@wealthmax.co.uk>"),
+	// emailReqList.getSubject(),
+	// new Email(emailReqList.getToList().get(i).toString()),
+	// new Content("text/html", emailReqList.getBody()));
+	// mail.setReplyTo(new Email("WealthMax<noreply@wealthmax.co.uk>"));
+	// Request request = new Request();
 
-			try {
+	// try {
 
-				request.setMethod(Method.POST);
+	// request.setMethod(Method.POST);
 
-				request.setEndpoint("mail/send");
+	// request.setEndpoint("mail/send");
 
-				request.setBody(mail.build());
+	// request.setBody(mail.build());
 
-				response = this.sendGrid.api(request);
+	// response = this.sendGrid.api(request);
 
-			} catch (IOException ex) {
+	// } catch (IOException ex) {
 
-				System.out.println(ex.getMessage());
+	// System.out.println(ex.getMessage());
 
-			}
+	// }
 
-		}
+	// }
 
-		return response;
+	// return response;
 
-	}
+	// }
 
 	// Document Library related functions
 
@@ -5553,7 +5738,9 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addCpdRegister(CpdRegisterReq request) {
 
-		CpdRegisterEntity entity = new CpdRegisterEntity();
+		// CpdRegisterEntity entity = new CpdRegisterEntity();
+		CpdRegisterEntity entity = cpdRegisterMapper.dtoToEntity(request);
+
 		CommonResponse response = new CommonResponse();
 		AdvisorEntity advRes = this.advisorRepository.findByAdvisorId(request.getAdvisorId());
 
@@ -5561,27 +5748,28 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 			entity.setId(request.getId());
 		}
 
-		entity.setId(request.getId());
-		entity.setAdvisorId(request.getAdvisorId());
-		entity.setCourseName(request.getCourseName());
-		entity.setCategory(request.getCategory());
-		entity.setFormat(request.getFormat());
-		entity.setState(request.getState());
-		entity.setLocation(request.getLocation());
-		// SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MMM-YYYY HH:mm:ss");
+		// entity.setId(request.getId());
+		// entity.setAdvisorId(request.getAdvisorId());
+		// entity.setCourseName(request.getCourseName());
+		// entity.setCategory(request.getCategory());
+		// entity.setFormat(request.getFormat());
+		// entity.setState(request.getState());
+		// entity.setLocation(request.getLocation());
+		// SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MMM-YYYY
+		// HH:mm:ss");
 
 		// String date = simpleDateFormat.format(new Date());
-		entity.setDate(request.getDate());
-		entity.setCertificate1(request.getCertificate1());
-		entity.setCertificate2(request.getCertificate2());
-		entity.setCertificate3(request.getCertificate3());
-		entity.setCertificate4(request.getCertificate4());
-		entity.setMinutes(request.getMinutes());
-		entity.setHours(request.getHours());
-		entity.setCpdActivity(request.getCpdActivity());
-		entity.setActivity(request.getActivity());
+		// entity.setDate(request.getDate());
+		// entity.setCertificate1(request.getCertificate1());
+		// entity.setCertificate2(request.getCertificate2());
+		// entity.setCertificate3(request.getCertificate3());
+		// entity.setCertificate4(request.getCertificate4());
+		// entity.setMinutes(request.getMinutes());
+		// entity.setHours(request.getHours());
+		// entity.setCpdActivity(request.getCpdActivity());
+		// entity.setActivity(request.getActivity());
 		// entity.setRequirements(request.getRequirements());
-		entity.setComments(request.getComments());
+		// entity.setComments(request.getComments());
 		// entity.setRegisterCpdHours(request.getRegisterCpdHours());
 		// entity.setPercentage(request.getPercentage());
 		entity.setNameOfTheCandidate(advRes.getNameOfCandidate());
@@ -5615,8 +5803,6 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 			response.setMessage("Unable to save. Please try later");
 		}
 
-		
-			  
 
 		return response;
 
@@ -5637,7 +5823,8 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 			sanitizedEntity.setFormat(entity.getFormat());
 			sanitizedEntity.setState(entity.getState());
 			sanitizedEntity.setLocation(entity.getLocation());
-			// SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MMM-YYYY HH:mm:ss");
+			// SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MMM-YYYY
+			// HH:mm:ss");
 
 			// String date = simpleDateFormat.format(new Date());
 			sanitizedEntity.setDate(entity.getDate());
@@ -5646,7 +5833,6 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 			sanitizedEntity.setCpdActivity(entity.getCpdActivity());
 			sanitizedEntity.setActivity(entity.getActivity());
 			sanitizedEntity.setCreatedDate(entity.getCreatedDate());
-
 			// entity.setRequirements(request.getRequirements());
 			sanitizedEntity.setComments(entity.getComments());
 			// sanitizedEntity.setRegisterCpdHours(entity.getRegisterCpdHours());
@@ -5736,15 +5922,16 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	public CommonResponse addExamHelpingMaterial(ExamMaterialReq request) {
 
 		CommonResponse response = new CommonResponse();
-		ExamMaterialEntity entity = new ExamMaterialEntity();
+		// ExamMaterialEntity entity = new ExamMaterialEntity();
+		ExamMaterialEntity entity = examMaterialMapper.dtoToEntity(request);
 
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
-		entity.setExamId(request.getExamId());
-		entity.setExamMaterialTitle(request.getExamMaterialTitle());
-		entity.setExamMaterialType(request.getExamMaterialType());
-		entity.setExamMaterial(request.getExamMaterial());
+		// entity.setExamId(request.getExamId());
+		// entity.setExamMaterialTitle(request.getExamMaterialTitle());
+		// entity.setExamMaterialType(request.getExamMaterialType());
+		// entity.setExamMaterial(request.getExamMaterial());
 
 		examMaterialRepository.save(entity);
 
@@ -5944,187 +6131,193 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	 * java.lang.String, java.lang.Long)
 	 */
 	// @Override
-	// public EmployeeDocumentEntity certificateGeneratoe(String advisorId, Long id) throws IOException {
+	// public EmployeeDocumentEntity certificateGeneratoe(String advisorId, Long id)
+	// throws IOException {
 
-	// 	CpdRegisterEntity cpdRegisterEntity = cpdRegisterRepository.findCpdById(id);
-	// 	AdvisorEntity advisorEntity = advisorRepository.findByAdvisorId(advisorId);
+	// CpdRegisterEntity cpdRegisterEntity = cpdRegisterRepository.findCpdById(id);
+	// AdvisorEntity advisorEntity = advisorRepository.findByAdvisorId(advisorId);
 
-	// 	ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-	// 	// Document document = new Document(PageSize.A4);
-	// 	// PdfWriter.getInstance(document, response.getOutputStream());
-	// 	// PdfWriter.getInstance(document, byteArrayOutputStream);
+	// ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+	// // Document document = new Document(PageSize.A4);
+	// // PdfWriter.getInstance(document, response.getOutputStream());
+	// // PdfWriter.getInstance(document, byteArrayOutputStream);
 
-	// 	// opening the documnet
-	// 	// document.open();
+	// // opening the documnet
+	// // document.open();
 
-	// 	Rectangle pageSize = new Rectangle(650, 910);
-	// 	Document document = new Document(pageSize);
-	// 	PdfWriter writer = PdfWriter.getInstance(document, byteArrayOutputStream);
+	// Rectangle pageSize = new Rectangle(650, 910);
+	// Document document = new Document(pageSize);
+	// PdfWriter writer = PdfWriter.getInstance(document, byteArrayOutputStream);
 
-	// 	// opening the documnet
-	// 	document.open();
+	// // opening the documnet
+	// document.open();
 
-	// 	// BG
-	// 	Image imagebg = Image.getInstance("https://i.imgur.com/sYl1w44.jpg");
-	// 	PdfContentByte canvas = writer.getDirectContentUnder();
-	// 	imagebg.scaleAbsolute(650, 910);
-	// 	imagebg.setAbsolutePosition(0, 0);
-	// 	canvas.saveState();
-	// 	PdfGState state = new PdfGState();
-	// 	// state.setFillOpacity(0.1f);
-	// 	canvas.setGState(state);
-	// 	canvas.addImage(imagebg);
-	// 	canvas.restoreState();
+	// // BG
+	// Image imagebg = Image.getInstance("https://i.imgur.com/sYl1w44.jpg");
+	// PdfContentByte canvas = writer.getDirectContentUnder();
+	// imagebg.scaleAbsolute(650, 910);
+	// imagebg.setAbsolutePosition(0, 0);
+	// canvas.saveState();
+	// PdfGState state = new PdfGState();
+	// // state.setFillOpacity(0.1f);
+	// canvas.setGState(state);
+	// canvas.addImage(imagebg);
+	// canvas.restoreState();
 
-	// 	Font fontParagraph = FontFactory.getFont(FontFactory.TIMES_BOLD);
-	// 	fontParagraph.setColor(10, 03, 63);
-	// 	fontParagraph.setSize(25);
+	// Font fontParagraph = FontFactory.getFont(FontFactory.TIMES_BOLD);
+	// fontParagraph.setColor(10, 03, 63);
+	// fontParagraph.setSize(25);
 
-	// 	Paragraph paragraph = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph);
+	// Paragraph paragraph = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph);
 
-	// 	Paragraph paragraph1 = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph1.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph1);
+	// Paragraph paragraph1 = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph1.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph1);
 
-	// 	Paragraph paragraph2 = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph2.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph2);
+	// Paragraph paragraph2 = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph2.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph2);
 
-	// 	Paragraph paragraph3 = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph3.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph3);
+	// Paragraph paragraph3 = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph3.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph3);
 
-	// 	Paragraph paragraph4 = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph4.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph4);
+	// Paragraph paragraph4 = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph4.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph4);
 
-	// 	Paragraph paragraph5 = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph5.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph5);
+	// Paragraph paragraph5 = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph5.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph5);
 
-	// 	Paragraph paragraph6 = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph6.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph6);
+	// Paragraph paragraph6 = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph6.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph6);
 
-	// 	Paragraph paragraph7 = new Paragraph(advisorEntity.getNameOfCandidate(), fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph7.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph7);
+	// Paragraph paragraph7 = new Paragraph(advisorEntity.getNameOfCandidate(),
+	// fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph7.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph7);
 
-	// 	Paragraph paragraph8 = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph8.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph8);
+	// Paragraph paragraph8 = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph8.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph8);
 
-	// 	Paragraph paragraph9 = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph9.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph9);
+	// Paragraph paragraph9 = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph9.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph9);
 
-	// 	Paragraph paragraph10 = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph10.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph10);
+	// Paragraph paragraph10 = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph10.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph10);
 
-	// 	Font cpdName = FontFactory.getFont(FontFactory.TIMES_BOLD);
-	// 	cpdName.setColor(226, 91, 27);
-	// 	cpdName.setSize(20);
+	// Font cpdName = FontFactory.getFont(FontFactory.TIMES_BOLD);
+	// cpdName.setColor(226, 91, 27);
+	// cpdName.setSize(20);
 
-	// 	Paragraph paragraph11 = new Paragraph(" ", cpdName);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph11.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph11);
+	// Paragraph paragraph11 = new Paragraph(" ", cpdName);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph11.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph11);
 
-	// 	Paragraph paragraph12 = new Paragraph(cpdRegisterEntity.getCourseName(), cpdName);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph12.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph12);
+	// Paragraph paragraph12 = new Paragraph(cpdRegisterEntity.getCourseName(),
+	// cpdName);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph12.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph12);
 
-	// 	Paragraph paragraph13 = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph13.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph13);
+	// Paragraph paragraph13 = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph13.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph13);
 
-	// 	Paragraph paragraph14 = new Paragraph(cpdRegisterEntity.getPercentage() + " %", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph14.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph14);
+	// Paragraph paragraph14 = new Paragraph(cpdRegisterEntity.getPercentage() + "
+	// %", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph14.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph14);
 
-	// 	Paragraph paragraph15 = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph15.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph15);
+	// Paragraph paragraph15 = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph15.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph15);
 
-	// 	Paragraph paragraph16 = new Paragraph(" ", fontParagraph);
-	// 	// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
-	// 	paragraph16.setAlignment(Paragraph.ALIGN_CENTER);
-	// 	document.add(paragraph16);
+	// Paragraph paragraph16 = new Paragraph(" ", fontParagraph);
+	// // paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
+	// paragraph16.setAlignment(Paragraph.ALIGN_CENTER);
+	// document.add(paragraph16);
 
-	// 	// Table
-	// 	float columwidth[] = { 700f, 200f };
-	// 	PdfPTable table = new PdfPTable(columwidth);
-	// 	table.setWidthPercentage(100f); // 109f
-	// 	table.setSpacingBefore(7);// 8
-	// 	table.setSpacingAfter(10);
-	// 	table.setHorizontalAlignment(Element.ALIGN_RIGHT);
-	// 	// Color blue = new Color(0, 200, 0);
-	// 	table.getDefaultCell().setBorder(0);
+	// // Table
+	// float columwidth[] = { 700f, 200f };
+	// PdfPTable table = new PdfPTable(columwidth);
+	// table.setWidthPercentage(100f); // 109f
+	// table.setSpacingBefore(7);// 8
+	// table.setSpacingAfter(10);
+	// table.setHorizontalAlignment(Element.ALIGN_RIGHT);
+	// // Color blue = new Color(0, 200, 0);
+	// table.getDefaultCell().setBorder(0);
 
-	// 	// cell
+	// // cell
 
-	// 	PdfPCell cell = new PdfPCell();
-	// 	// cell.setBackgroundColor(Color.ORANGE);
-	// 	// cell.setPadding(20);
-	// 	// cell.setPaddingRight(10);
-	// 	cell.setPaddingTop(3);
-	// 	cell.setPaddingLeft(140);
-	// 	cell.setBorder(0);
-	// 	// cell.setBackgroundColor(Color.LIGHT_GRAY);
-	// 	Font font = FontFactory.getFont(FontFactory.COURIER);
-	// 	font.setSize(10);
-	// 	font.setColor(Color.darkGray);
+	// PdfPCell cell = new PdfPCell();
+	// // cell.setBackgroundColor(Color.ORANGE);
+	// // cell.setPadding(20);
+	// // cell.setPaddingRight(10);
+	// cell.setPaddingTop(3);
+	// cell.setPaddingLeft(140);
+	// cell.setBorder(0);
+	// // cell.setBackgroundColor(Color.LIGHT_GRAY);
+	// Font font = FontFactory.getFont(FontFactory.COURIER);
+	// font.setSize(10);
+	// font.setColor(Color.darkGray);
 
-	// 	Font font1 = FontFactory.getFont(FontFactory.COURIER);
-	// 	font1.setSize(10);
-	// 	font1.setColor(Color.gray);
+	// Font font1 = FontFactory.getFont(FontFactory.COURIER);
+	// font1.setSize(10);
+	// font1.setColor(Color.gray);
 
-	// 	Font subHead = FontFactory.getFont(FontFactory.HELVETICA);
-	// 	subHead.setSize(18);
-	// 	subHead.setColor(Color.black);
+	// Font subHead = FontFactory.getFont(FontFactory.HELVETICA);
+	// subHead.setSize(18);
+	// subHead.setColor(Color.black);
 
-	// 	cell.setPhrase(new Phrase(cpdRegisterEntity.getDate(), subHead));
-	// 	table.addCell(cell);
-	// 	table.addCell(new Phrase(String.valueOf(cpdRegisterEntity.getRegisterCpdHours()), subHead));
+	// cell.setPhrase(new Phrase(cpdRegisterEntity.getDate(), subHead));
+	// table.addCell(cell);
+	// table.addCell(new
+	// Phrase(String.valueOf(cpdRegisterEntity.getRegisterCpdHours()), subHead));
 
-	// 	document.add(table);
+	// document.add(table);
 
-	// 	document.close();
-	// 	writer.close();
+	// document.close();
+	// writer.close();
 
-	// 	String base64String = Base64.getEncoder().encodeToString(byteArrayOutputStream.toByteArray());
+	// String base64String =
+	// Base64.getEncoder().encodeToString(byteArrayOutputStream.toByteArray());
 
-	// 	System.out.println("_______________________________________________");
-	// 	System.out.println(base64String);
-	// 	System.out.println("_______________________________________________");
+	// System.out.println("_______________________________________________");
+	// System.out.println(base64String);
+	// System.out.println("_______________________________________________");
 
-	// 	EmployeeDocumentEntity empDoc = new EmployeeDocumentEntity();
-	// 	empDoc.setAdvisorId(advisorId);
-	// 	empDoc.setDocumentType("CERTIFICATE");
-	// 	empDoc.setDocumentTitle("Generated Certificate");
-	// 	empDoc.setDocument(base64String);
+	// EmployeeDocumentEntity empDoc = new EmployeeDocumentEntity();
+	// empDoc.setAdvisorId(advisorId);
+	// empDoc.setDocumentType("CERTIFICATE");
+	// empDoc.setDocumentTitle("Generated Certificate");
+	// empDoc.setDocument(base64String);
 
-	// 	employeeDocumentRepository.save(empDoc);
+	// employeeDocumentRepository.save(empDoc);
 
-	// 	return empDoc;
+	// return empDoc;
 
 	// }
 
@@ -6409,7 +6602,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		// TODO Auto-generated method stub
 		List<NotificationEntity> notifications = new ArrayList<>();
 
-		for(int i=0;i<emailId.size();i++){
+		for (int i = 0; i < emailId.size(); i++) {
 			NotificationEntity notificationentity = new NotificationEntity();
 			notificationentity.setUserId(emailId.get(i).toString());
 			notificationentity.setTitle(name + "'s Application is rejected by Director");
@@ -6422,7 +6615,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 			notifications.add(notificationentity);
 		}
-	
+
 		return notifications;
 
 	}
@@ -6430,33 +6623,33 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addExamSummary(ExamSummaryReq request) {
 
-		ExamSummaryEntity examSummaryEntity=new ExamSummaryEntity();
+		// ExamSummaryEntity examSummaryEntity = new ExamSummaryEntity();
+		ExamSummaryEntity examSummaryEntity = examSummaryMapper.dtoToEntity(request);
 		CommonResponse response = new CommonResponse();
 		AdvisorEntity advRes = this.advisorRepository.findByAdvisorId(request.getAdvisorId());
 
 		if (request.getId() != null) {
 			examSummaryEntity.setId(request.getId());
 		}
-		examSummaryEntity.setId(request.getId());
-		examSummaryEntity.setExamTitle(request.getExamTitle());
-		examSummaryEntity.setAdvisorId(request.getAdvisorId());
-		examSummaryEntity.setExamStatus(request.getExamStatus());
-		examSummaryEntity.setPercentage(request.getPercentage());
-		examSummaryEntity.setCpdHours(request.getCpdHours());
-		examSummaryEntity.setCategory(request.getCategory());
-		examSummaryEntity.setFormat(request.getFormat());
-		examSummaryEntity.setNumberOfAttempts(request.getNumberOfAttempts());
-		examSummaryEntity.setNumberOfCpdAttempts(request.getNumberOfCpdAttempts());
-		examSummaryEntity.setExamId(request.getExamId());
-		examSummaryEntity.setNameOfTheCandidate(advRes.getNameOfCandidate());
-		examSummaryEntity.setActivity(request.getActivity());
-		 Date date = new Date();
+		// examSummaryEntity.setId(request.getId());
+		// examSummaryEntity.setExamTitle(request.getExamTitle());
+		// examSummaryEntity.setAdvisorId(request.getAdvisorId());
+		// examSummaryEntity.setExamStatus(request.getExamStatus());
+		// examSummaryEntity.setPercentage(request.getPercentage());
+		// examSummaryEntity.setCpdHours(request.getCpdHours());
+		// examSummaryEntity.setCategory(request.getCategory());
+		// examSummaryEntity.setFormat(request.getFormat());
+		// examSummaryEntity.setNumberOfAttempts(request.getNumberOfAttempts());
+		// examSummaryEntity.setNumberOfCpdAttempts(request.getNumberOfCpdAttempts());
+		// examSummaryEntity.setExamId(request.getExamId());
+		// examSummaryEntity.setNameOfTheCandidate(advRes.getNameOfCandidate());
+		// examSummaryEntity.setActivity(request.getActivity());
+		Date date = new Date();
 
-		 // Create a SimpleDateFormat instance with the desired format
-		 String desiredFormat = "dd/MM/yyyy, HH:mm:ss";
-        SimpleDateFormat sdf = new SimpleDateFormat(desiredFormat);
+		// Create a SimpleDateFormat instance with the desired format
+		String desiredFormat = "dd/MM/yyyy, HH:mm:ss";
+		SimpleDateFormat sdf = new SimpleDateFormat(desiredFormat);
 		examSummaryEntity.setDate(date);
-
 
 		examSummaryRepository.save(examSummaryEntity);
 		if (examSummaryEntity != null) {
@@ -6484,50 +6677,48 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	}
 
 	@Override
-	public List<ExamSummaryEntity> getLatestRecord(String advisorId){
+	public List<ExamSummaryEntity> getLatestRecord(String advisorId) {
 		List<ExamSummaryEntity> response = this.examSummaryRepository.getThreeRecords(advisorId);
 		return response;
 	}
 
 	@Override
-	public int getExamHoursSum(String advisorId){
-		int response=this.examSummaryRepository.getHoursCOunt(advisorId);
-		return response;
-	}
-
-
-	@Override
-	public List<CpdRegisterEntity> getLatestCPdRegister(String advisorId){
-		List<CpdRegisterEntity> response=this.cpdRegisterRepository.getLAtestCPdRegister(advisorId);
+	public int getExamHoursSum(String advisorId) {
+		int response = this.examSummaryRepository.getHoursCOunt(advisorId);
 		return response;
 	}
 
 	@Override
-	public int getRegisterHoursSum(String advisorId){
-		int response=this.cpdRegisterRepository.getRegisterHours(advisorId);
-		return response;
-	}
-
-
-	@Override
-	public int getStatusCount(String emailId,String status){
-		int response=this.advisorRepository.findStatusCount(emailId, status);
-		return response;
-	}
-
-	public List<AdvisorEntity> getAdvisorByStatus(String emailId,String status){
-		List<AdvisorEntity> response=this.advisorRepository.findAdvisorByStatus(emailId, status);
+	public List<CpdRegisterEntity> getLatestCPdRegister(String advisorId) {
+		List<CpdRegisterEntity> response = this.cpdRegisterRepository.getLAtestCPdRegister(advisorId);
 		return response;
 	}
 
 	@Override
-	public ExamSummaryEntity updatePercentage(int percentage,String advisorId,int examId){
-		ExamSummaryEntity response=this.examSummaryRepository.findLatestRecord(advisorId,examId);
+	public int getRegisterHoursSum(String advisorId) {
+		int response = this.cpdRegisterRepository.getRegisterHours(advisorId);
+		return response;
+	}
+
+	@Override
+	public int getStatusCount(String emailId, String status) {
+		int response = this.advisorRepository.findStatusCount(emailId, status);
+		return response;
+	}
+
+	public List<AdvisorEntity> getAdvisorByStatus(String emailId, String status) {
+		List<AdvisorEntity> response = this.advisorRepository.findAdvisorByStatus(emailId, status);
+		return response;
+	}
+
+	@Override
+	public ExamSummaryEntity updatePercentage(int percentage, String advisorId, int examId) {
+		ExamSummaryEntity response = this.examSummaryRepository.findLatestRecord(advisorId, examId);
 		AdvisorEntity advRes = this.advisorRepository.findByAdvisorId(advisorId);
 
-		if(response !=null){
+		if (response != null) {
 			response.setPercentage(percentage);
-            examSummaryRepository.save(response);
+			examSummaryRepository.save(response);
 		}
 		if(percentage>=80){
 			NotificationEntity notificationentityManagerId = new NotificationEntity();
@@ -6571,26 +6762,37 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		return response;
 	}
 
-	public AdvisorEntity updateDesignation(String advisorId,String designation){
-		AdvisorEntity response=this.advisorRepository.findByAdvisorId(advisorId);
+	public AdvisorEntity updateDesignation(String advisorId, String designation) {
+		AdvisorEntity response = this.advisorRepository.findByAdvisorId(advisorId);
 
-		if(response!=null){
+		if (response != null) {
 			response.setDesignation(designation);
 			advisorRepository.save(response);
 		}
 		return response;
 	}
 
-	public AdvisorEntity updatePassword(String advisorId,String password){
-		AdvisorEntity response=this.advisorRepository.findByAdvisorId(advisorId);
+	public AdvisorEntity updatePassword(String advisorId, String password) {
+		AdvisorEntity response = this.advisorRepository.findByAdvisorId(advisorId);
 
-		if(response!=null){
+		if (response != null) {
 			response.setPassword(password);
 			advisorRepository.save(response);
 		}
 		return response;
 	}
-	
+
+	@Override
+	public Response sendemail(EmailRequest emailrequest) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'sendemail'");
+	}
+
+	@Override
+	public Response sendemailList(EmailReqList emailReqList) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'sendemailList'");
+	}
 	@Override
 	public List<ExamSummaryEntity> getExamUsers(int examId) {
 
@@ -6619,7 +6821,4 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 	        return responses;
 	    }
-
-
-	
 }
