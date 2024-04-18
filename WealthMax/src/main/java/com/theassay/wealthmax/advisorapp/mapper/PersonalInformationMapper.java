@@ -28,6 +28,12 @@ public interface PersonalInformationMapper {
     //     personalEntity.setAdvisorStatus("INITIATED");
     // }
 
+    @Mapping(target = "advisorStatus", constant = "INPROGRESS")
+    @Mapping(source = "advisorId", target = "lastUpdatedBy")
+    @Mapping(source = "referredBy", target = "createdBy")
+    @Mapping(target = "createdOn", expression = "java(new java.sql.Timestamp(System.currentTimeMillis()))")
+    @Mapping(target = "lastUpdatedOn", expression = "java(new java.sql.Timestamp(System.currentTimeMillis()))")
+
     PersonalInformationEntity dtoToEntity (PersonalInformationReq personalInformationReq);
 
     PersonalInformationReq EntityToDto (PersonalInformationEntity personalInformationEntity);

@@ -5458,16 +5458,16 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 		CommonResponse response = new CommonResponse();
 
-		ExamAcceptInstructionsEntity entity = new ExamAcceptInstructionsEntity();
+		// ExamAcceptInstructionsEntity entity = new ExamAcceptInstructionsEntity();
 
-		// ExamAcceptInstructionsEntity entity = examAcceptInstructionsMapper.dtoToEntity(request);
+		ExamAcceptInstructionsEntity entity = examAcceptInstructionsMapper.dtoToEntity(request);
 		if (request.getId() != null) {
 			entity.setId(request.getId());
 		}
 
-		entity.setExamId(request.getExamId());
-		Date date = new Date();
-		entity.setExamAcceptInstructions(date);
+		// entity.setExamId(request.getExamId());
+		// Date date = new Date();
+		// entity.setExamAcceptInstructions(date);
 		// entity.setExamAcceptInstructions(request.getExamAcceptInstructions());
 		examAcceptInstructionsRepository.save(entity);
 
