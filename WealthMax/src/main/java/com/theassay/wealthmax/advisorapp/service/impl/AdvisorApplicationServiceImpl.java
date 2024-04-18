@@ -3036,7 +3036,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		// entity.setAdvisorId(request.getAdvisorId());
 		// entity.setExamId(request.getExamId());
 		// entity.setQuestionId(request.getQuestionId());
-		// entity.setSubmittedDateTime("" + date);
+		entity.setSubmittedDateTime("" + date);
 		// // entity.setQuestion(request.getQuestion());
 		// entity.setGivenAnswer(request.getGivenAnswer());
 
@@ -5468,8 +5468,8 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		}
 
 		// entity.setExamId(request.getExamId());
-		// Date date = new Date();
-		// entity.setExamAcceptInstructions(date);
+		Date date = new Date();
+		entity.setExamAcceptInstructions(date);
 		// entity.setExamAcceptInstructions(request.getExamAcceptInstructions());
 		examAcceptInstructionsRepository.save(entity);
 
