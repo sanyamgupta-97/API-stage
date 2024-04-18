@@ -1090,13 +1090,13 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 			List<AuthBusinessRoleEntity> roleList = new ArrayList<>();
 			for (int i = 0; i < request.roles.size(); i++) {
 				// AuthBusinessRoleEntity roleEntity = new AuthBusinessRoleEntity();
-				AuthBusinessRoleEntity roleEntity = authBusinessRoleMapper.dtoToEntity(request);
+				AuthBusinessRoleEntity roleEntity = authBusinessRoleMapper.dtoToEntity(request.roles.get(i));
 				// To edit and save
 				if (request.roles.get(i).getId() != null) {
 					roleEntity.setId(request.roles.get(i).getId());
 				}
 				// roleEntity.setAdvisorId(request.roles.get(i).getAdvisorId());
-				// roleEntity.setAuthorisationId(authEntity.getId());
+				roleEntity.setAuthorisationId(authEntity.getId());
 				// roleEntity.setRole(request.roles.get(i).getRole());
 				// roleEntity.setValue(request.roles.get(i).getValue());
 

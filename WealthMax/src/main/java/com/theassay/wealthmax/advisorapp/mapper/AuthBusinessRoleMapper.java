@@ -10,7 +10,7 @@ import com.theassay.wealthmax.advisorapp.enity.*;
 @Mapper(componentModel = "spring")
 public interface AuthBusinessRoleMapper {
 
-    AuthBusinessRoleEntity dtoToEntity( AuthorisationReq authorisationReq);
+    AuthBusinessRoleEntity dtoToEntity( AuthorisationRoles authorisationRoles);
 
     AuthorisationRolesRes entityToDto(AuthBusinessRoleEntity  authBusinessRoleEntity);
     
