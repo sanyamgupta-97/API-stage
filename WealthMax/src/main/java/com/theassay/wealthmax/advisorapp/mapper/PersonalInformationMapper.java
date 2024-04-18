@@ -21,12 +21,11 @@ public interface PersonalInformationMapper {
     @Mapping(source = "phoneNo", target = "telePhone")
     @Mapping(source = "designation", target = "jobTitle")
     @Mapping(source = "comments", target = "complianceComments")
+    @Mapping(target = "advisorStatus", constant = "INITIATED")
+
 
     PersonalInformationEntity  dtoToEntity (AdvisorReq advisorReq ) ;
-    //  @AfterMapping
-    // default void setAdvisorStatus(@MappingTarget PersonalInformationEntity personalEntity) {
-    //     personalEntity.setAdvisorStatus("INITIATED");
-    // }
+
 
     @Mapping(target = "advisorStatus", constant = "INPROGRESS")
     @Mapping(source = "advisorId", target = "lastUpdatedBy")
@@ -35,8 +34,6 @@ public interface PersonalInformationMapper {
     @Mapping(target = "lastUpdatedOn", expression = "java(new java.sql.Timestamp(System.currentTimeMillis()))")
 
     PersonalInformationEntity dtoToEntity (PersonalInformationReq personalInformationReq);
-
-    PersonalInformationReq EntityToDto (PersonalInformationEntity personalInformationEntity);
 
 
 }

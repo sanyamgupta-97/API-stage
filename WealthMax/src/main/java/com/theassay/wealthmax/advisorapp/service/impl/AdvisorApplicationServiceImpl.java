@@ -379,7 +379,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 			// personalEntity.setBdmReferenceName(request.getIntroducerName());
 			// personalEntity.setEmailAddress(request.getEmailId());
 			// personalEntity.setTelePhone(Long.parseLong(request.getPhoneNo()));
-			personalEntity.setAdvisorStatus("INITIATED");
+			// personalEntity.setAdvisorStatus("INITIATED");
 			// personalEntity.setJobTitle(request.getDesignation());
 			// personalEntity.setComplianceComments(request.getComments());
 		}
@@ -1184,15 +1184,17 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 			for (int i = 0; i < request.conductCompetentAdviser.size(); i++) {
 
-				ConductCompetentAdviserEntity ccaEntity = new ConductCompetentAdviserEntity();
+				// ConductCompetentAdviserEntity ccaEntity = new ConductCompetentAdviserEntity();
+				ConductCompetentAdviserEntity ccaEntity= conductCompetentMapper.dtoToEntity(request.conductCompetentAdviser.get(i));
+
 				// To edit and save
 				if (request.conductCompetentAdviser.get(i).getId() != null) {
 					ccaEntity.setId(request.conductCompetentAdviser.get(i).getId());
 				}
 				ccaEntity.setConductId(conductEntity.getId());
-				ccaEntity.setAdvisorId(request.conductCompetentAdviser.get(i).getAdvisorId());
-				ccaEntity.setRole(request.conductCompetentAdviser.get(i).getRole());
-				ccaEntity.setValue(request.conductCompetentAdviser.get(i).getValue());
+				// ccaEntity.setAdvisorId(request.conductCompetentAdviser.get(i).getAdvisorId());
+				// ccaEntity.setRole(request.conductCompetentAdviser.get(i).getRole());
+				// ccaEntity.setValue(request.conductCompetentAdviser.get(i).getValue());
 
 				ccaList.add(ccaEntity);
 
