@@ -11,8 +11,8 @@ import com.theassay.wealthmax.advisorapp.enity.PersonalInformationEntity;
 
 
 @Mapper(componentModel = "spring")
-
 public interface PersonalInformationMapper {
+
     @Mapping(source = "advisorId", target = "advisorId")
     @Mapping(source = "nameOfCandidate", target = "fullName")
     @Mapping(source = "recruitingManager", target = "arName")
@@ -22,8 +22,6 @@ public interface PersonalInformationMapper {
     @Mapping(source = "designation", target = "jobTitle")
     @Mapping(source = "comments", target = "complianceComments")
     @Mapping(target = "advisorStatus", constant = "INITIATED")
-
-
     PersonalInformationEntity  dtoToEntity (AdvisorReq advisorReq ) ;
 
 
@@ -32,7 +30,6 @@ public interface PersonalInformationMapper {
     @Mapping(source = "referredBy", target = "createdBy")
     @Mapping(target = "createdOn", expression = "java(new java.sql.Timestamp(System.currentTimeMillis()))")
     @Mapping(target = "lastUpdatedOn", expression = "java(new java.sql.Timestamp(System.currentTimeMillis()))")
-
     PersonalInformationEntity dtoToEntity (PersonalInformationReq personalInformationReq);
 
 
