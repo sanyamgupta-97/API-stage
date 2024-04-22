@@ -371,7 +371,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 		if (entity != null) {
 			// PersonalInformationEntity personalEntity = new PersonalInformationEntity();
-			PersonalInformationEntity personalEntity = personalInformationMapper.dtoToEntity(request);
+			PersonalInformationEntity personalEntity = personalInformationMapper.dtoToPersonalInfoEntity(request);
 
 			// personalEntity.setAdvisorId(request.getAdvisorId());
 			// personalEntity.setFullName(request.getNameOfCandidate());
