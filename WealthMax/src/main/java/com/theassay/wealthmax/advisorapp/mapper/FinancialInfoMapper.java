@@ -11,7 +11,7 @@ import com.theassay.wealthmax.advisorapp.enity.*;
 
 
 public interface FinancialInfoMapper {
-    // @Mapping(source = "haveAwill", target = "haveAWill")
+    @Mapping(source = "haveAwill", target = "haveAWill")
     FinancialInfoEntity dtoToEntity(FinancialInfoReq req);
 
          
