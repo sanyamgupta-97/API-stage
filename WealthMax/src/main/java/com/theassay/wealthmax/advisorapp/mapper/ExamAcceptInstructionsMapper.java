@@ -10,7 +10,7 @@ import com.theassay.wealthmax.advisorapp.enity.ExamAcceptInstructionsEntity;
 @Mapper(componentModel="spring")
 public interface ExamAcceptInstructionsMapper {
 
-    @Mapping(target = "examAcceptInstructions", expression = "java(new java.util.Date())")
+    // @Mapping(target = "examAcceptInstructions", expression = "java(new java.util.Date())")
     ExamAcceptInstructionsEntity dtoToEntity(ExamAcceptInstructionsReq ExamAcceptInstructionsReq);
 
 }

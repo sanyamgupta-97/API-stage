@@ -16,8 +16,7 @@ public interface FinancialInfoMapper {
 
          
     @Mapping(target = "status", constant = "SUCCESS")
-    // @Mapping(source = "haveAWill", target = "haveAwill")
-
+    @Mapping(source = "haveAWill", target = "haveAwill")
     FinancialInfoRes entityToDto(FinancialInfoEntity entity);
 
 }
