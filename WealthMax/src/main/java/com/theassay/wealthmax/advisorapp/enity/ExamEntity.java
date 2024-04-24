@@ -8,9 +8,6 @@ import javax.persistence.Id;
 import javax.persistence.Lob;
 import javax.persistence.Table;
 
-import org.springframework.beans.factory.annotation.Required;
-
-import java.util.*;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

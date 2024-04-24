@@ -15,7 +15,9 @@
 	<description>Demo project for Spring Boot</description>
 	<properties>
 		<java.version>11</java.version>
-		    <org.mapstruct.version>1.5.5.Final</org.mapstruct.version>
+		<lombok.version>1.18.22</lombok.version>
+		<org.mapstruct.version>1.5.5.Final</org.mapstruct.version>
+		<maven.compiler.version>3.8.1</maven.compiler.version>
 	</properties>
 	<dependencies>
 
@@ -69,7 +71,8 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<optional>true</optional>
+			<version>${lombok.version}</version>
+			<!-- <optional>true</optional> -->
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -156,54 +159,73 @@
 
 		           <!--*********** SPRING SECURITY DEPENDENCIES *********** STOP-->
 	
+        <!-- MapStruct Core -->
+		<dependency>
+			<groupId>org.mapstruct</groupId>
+			<artifactId>mapstruct</artifactId>
+			<version>${org.mapstruct.version}</version>
+		</dependency>
 
-	<dependency>
-        <groupId>org.mapstruct</groupId>
-        <artifactId>mapstruct</artifactId>
-        <version>${org.mapstruct.version}</version>
-    </dependency>
+		<!-- MapStruct Processor for Annotation Processing -->
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct-processor</artifactId>
+            <version>${org.mapstruct.version}</version>
+            <scope>provided</scope> <!-- This scope should be 'provided' -->
+        </dependency>
+
+
 	</dependencies>
 
+
 	<build>
-		<plugins>
-		<plugin> 
-			<groupId>org.apache.maven.plugins</groupId> 
-			<artifactId>maven-compiler-plugin</artifactId> 
-			<configuration> 
-				<!-- <source>1.8</source>  -->
-				<!-- <target>1.8</target>  -->
-			</configuration> 
-		</plugin>
-			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>	
-				<configuration>
-					<excludes>
-						<exclude>
-							<groupId>org.projectlombok</groupId>
-							<artifactId>lombok</artifactId>
-						</exclude>
-					</excludes>
-				</configuration>
-			</plugin>
-		<plugin>
+    <plugins>
+        <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-compiler-plugin</artifactId>
-            <version>3.8.1</version>
+            <version>${maven.compiler.version}</version>
             <configuration>
-                <source>1.8</source> <!-- depending on your project -->
-                <target>1.8</target> <!-- depending on your project -->
+                <source>1.8</source>
+                <target>1.8</target>
                 <annotationProcessorPaths>
                     <path>
                         <groupId>org.mapstruct</groupId>
                         <artifactId>mapstruct-processor</artifactId>
                         <version>${org.mapstruct.version}</version>
                     </path>
-                    <!-- other annotation processors -->
+
+					 <!-- Add Lombok Annotation Processor -->
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    <!-- other annotation processors if any -->
                 </annotationProcessorPaths>
             </configuration>
         </plugin>
-		</plugins>
-	</build>
+        <!-- <plugin> 
+            <groupId>org.apache.maven.plugins</groupId> 
+            <artifactId>maven-compiler-plugin</artifactId> 
+            <configuration> 
+                <source>1.8</source> 
+                <target>1.8</target> 
+            </configuration> 
+        </plugin>
+        <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <configuration>
+                <excludes>
+                    <exclude>
+                        <groupId>org.projectlombok</groupId>
+                        <artifactId>lombok</artifactId>
+                    </exclude>
+                </excludes>
+            </configuration>
+        </plugin> -->
+    </plugins>
+</build>
+
 
 </project>
