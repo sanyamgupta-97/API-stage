@@ -1368,5 +1368,13 @@ public class AdvisorApplicationController {
 		
 			return new ResponseEntity<List<ExamSummaryEntity>>(response,HttpStatus.OK);
 	}
+	
+	@DeleteMapping("/deleteCpdById/{id}")
+	public CommonResponse deleteCpdById(@PathVariable("id") Long id) {
+		CommonResponse response=this.advisorApplicationService.deleteCpdById(id);
+		return response;
+		
+	}
+
 
 }

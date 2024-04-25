@@ -6823,4 +6823,17 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 	        return responses;
 	    }
+		@Override
+		public CommonResponse deleteCpdById(Long id) {
+			CommonResponse response = new CommonResponse();
+			try {
+				this.cpdRegisterRepository.deleteCpdById(id);
+				response.setStatus("SUCCESS");
+				response.setMessage("Deleted Successfully");
+			} catch (Exception ex) {
+				response.setStatus("FAILED");
+				response.setMessage("Unable to Delete. Please try later");
+			}
+			return response;
+		}
 }

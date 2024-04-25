@@ -353,4 +353,5 @@ public interface AdvisorApplicationService {
 	
 	 List<ExamSummaryEntity> updateExamAttempts(String advisorId,int examId);
 
+	 CommonResponse deleteCpdById(Long id);
 }
