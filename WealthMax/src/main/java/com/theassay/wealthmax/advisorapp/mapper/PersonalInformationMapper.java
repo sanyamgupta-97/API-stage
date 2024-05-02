@@ -1,9 +1,7 @@
 package com.theassay.wealthmax.advisorapp.mapper;
 
-import org.mapstruct.AfterMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.MappingTarget;
 
 import com.theassay.wealthmax.advisorapp.dto.AdvisorReq;
 import com.theassay.wealthmax.advisorapp.dto.PersonalInformationReq;
@@ -22,7 +20,7 @@ public interface PersonalInformationMapper {
     @Mapping(source = "designation", target = "jobTitle")
     @Mapping(source = "comments", target = "complianceComments")
     @Mapping(target = "advisorStatus", constant = "INITIATED")
-    PersonalInformationEntity  dtoToPersonalInfoEntity(AdvisorReq advisorReq ) ;
+    PersonalInformationEntity  dtoToPersonalInfoEntity(AdvisorReq advisorReq);
 
 
     @Mapping(target = "advisorStatus", constant = "INPROGRESS")

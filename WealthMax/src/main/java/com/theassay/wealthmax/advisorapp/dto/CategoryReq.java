@@ -6,5 +6,5 @@ import java.io.Serializable;
 
 @Data
 public class CategoryReq implements Serializable {
-    private final String categoryName;
+    private String categoryName;
 }
