@@ -45,5 +45,4 @@ public interface CpdRegisterRepository extends JpaRepository<CpdRegisterEntity, 
      int getRegisterHours(String advisorId);
 
      void deleteCpdById(Long id);
-
 }

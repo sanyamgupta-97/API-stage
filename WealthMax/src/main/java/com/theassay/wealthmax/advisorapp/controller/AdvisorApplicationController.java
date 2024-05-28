@@ -1375,6 +1375,10 @@ public class AdvisorApplicationController {
 		return response;
 		
 	}
-
-
+	// @PutMapping("/UpdateCpdStatusById/{id}{advisorId}{CpdStatus}{role}")
+	// public CommonResponse UpdateCpdStatusById(@PathVariable("id") Long id,@PathVariable("advisorId") String advisorId,@PathVariable String role, @PathVariable String CpdStatus) {
+	// 	CommonResponse response=this.advisorApplicationService.UpdateCpdStatusById(id,advisorId,role,CpdStatus);
+	// 	return response;
+		
+	// }
 }
