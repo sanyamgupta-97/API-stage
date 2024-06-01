@@ -22,28 +22,6 @@ import com.sendgrid.helpers.mail.objects.Email;
 import com.theassay.wealthmax.advisorapp.dto.*;
 import com.theassay.wealthmax.advisorapp.enity.*;
 import com.theassay.wealthmax.advisorapp.mapper.*;
-import com.theassay.wealthmax.advisorapp.mapper.AddressHistoryPreviousMapper;
-import com.theassay.wealthmax.advisorapp.mapper.AdvisorMapper;
-import com.theassay.wealthmax.advisorapp.mapper.AuthBusinessRoleMapper;
-import com.theassay.wealthmax.advisorapp.mapper.AuthorisationMapper;
-import com.theassay.wealthmax.advisorapp.mapper.CategoryMapper;
-import com.theassay.wealthmax.advisorapp.mapper.ConductCompetentMapper;
-import com.theassay.wealthmax.advisorapp.mapper.ConductMapper;
-import com.theassay.wealthmax.advisorapp.mapper.CpdRegisterMapper;
-import com.theassay.wealthmax.advisorapp.mapper.CurrentAdressMapper;
-import com.theassay.wealthmax.advisorapp.mapper.DeclarationMapper;
-import com.theassay.wealthmax.advisorapp.mapper.DirectorshipsMapper;
-import com.theassay.wealthmax.advisorapp.mapper.DocumentsMapper;
-import com.theassay.wealthmax.advisorapp.mapper.EmployeeDocumentsMapper;
-import com.theassay.wealthmax.advisorapp.mapper.EmploymentHistoryMapper;
-import com.theassay.wealthmax.advisorapp.mapper.ExamAcceptInstructionsMapper;
-import com.theassay.wealthmax.advisorapp.mapper.ExamAnswerMapper;
-import com.theassay.wealthmax.advisorapp.mapper.ExamMapper;
-import com.theassay.wealthmax.advisorapp.mapper.ExamMaterialMapper;
-import com.theassay.wealthmax.advisorapp.mapper.ExamSummaryMapper;
-import com.theassay.wealthmax.advisorapp.mapper.PersonalInformationMapper;
-import com.theassay.wealthmax.advisorapp.mapper.PreviousFirmMapper;
-import com.theassay.wealthmax.advisorapp.mapper.QuestionMapper;
 import com.theassay.wealthmax.advisorapp.repository.*;
 import com.theassay.wealthmax.advisorapp.service.AdvisorApplicationService;
 import com.theassay.wealthmax.common.CommonObject;
@@ -6823,4 +6801,31 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 	        return responses;
 	    }
+		@Override
+		public CommonResponse deleteCpdById(Long id) {
+			CommonResponse response = new CommonResponse();
+			try {
+				this.cpdRegisterRepository.deleteCpdById(id);
+				response.setStatus("SUCCESS");
+				response.setMessage("Deleted Successfully");
+			} catch (Exception ex) {
+				response.setStatus("FAILED");
+				response.setMessage("Unable to Delete. Please try later");
+			}
+			return response;
+		}
+
+		// public CommonResponse UpdateCpdStatusById(long id,String advisorId,String role,String CpdStatus){
+		// 	CommonResponse response = new CommonResponse();
+        //     try {
+        //         this.cpdRegisterRepository.UpdateCpdStatusById(id);
+        //         response.setStatus("SUCCESS");
+        //         response.setMessage("Updated Successfully");
+        //     } catch (Exception ex) {
+        //         response.setStatus("FAILED");
+        //         response.setMessage("Unable to Update. Please try later");
+        //     }
+        //     return response;
+			
+		// }
 }

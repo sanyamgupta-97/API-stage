@@ -102,6 +102,9 @@ public class CpdRegisterEntity {
     @Column(name="created_date")
     private Timestamp createdDate;
 
+    @Column(name = "cpd_status")
+    private String cpdStatus;
+
                                  //My CPD Screen
     // @Column(name = "register_cpd_hours")
     // private int registerCpdHours;
