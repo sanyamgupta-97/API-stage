@@ -8,7 +8,7 @@ import com.theassay.wealthmax.advisorapp.enity.CpdRegisterEntity;
 
 @Mapper(componentModel = "spring")
 public interface CpdRegisterMapper {
-  @Mapping(target = "cpdStatus", constant = "pending")
+  //@Mapping(target = "cpdStatus", constant = "pending")
     CpdRegisterEntity dtoToEntity(CpdRegisterReq cpdRegisterReq);
     CpdRegisterReq  entityToDto(CpdRegisterEntity cpdRegisterEntity);
 
