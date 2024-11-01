@@ -1,0 +1,85 @@
+package com.theassay.wealthmax.advisorapp.dto;
+
+import lombok.Data;
+
+import javax.persistence.Column;
+import java.sql.Date;
+
+@Data
+public class DocumentsReq {
+
+	public Long id;
+	public String advisorId;
+	public String idProof;
+	public String addressProof;
+	public String educationalQualifications;
+	public String professionalCertificate;
+	public String bankStmt1;
+	public String bankStmt2;
+	public String bankStmt3;
+	public String bankStmt4;
+	public String bankStmt5;
+	public String bankStmt6;
+	public String taxReturn;
+	public String taxReturn2;
+	public String taxReturn3;
+	public String creditReport;
+	public String additionalDocument1;
+	public String additionalDocument2;
+	public String additionalDocument3;
+	public String additionalDocumentHeading1;
+	public String additionalDocumentHeading2;
+	public String additionalDocumentHeading3;
+	public String idProofUrl;
+	public String addressProofUrl;
+	public String educationalQualificationsUrl;
+	public String professionalCertificateUrl;
+	public String bankStmt1Url;
+	public String bankStmt2Url;
+	public String bankStmt3Url;
+	public String bankStmt4Url;
+	public String bankStmt5Url;
+	public String bankStmt6Url;
+	public String taxReturnUrl;
+	public String taxReturn2Url;
+	public String taxReturn3Url;
+	public String creditReportUrl;
+	public String additionalDocument1Url;
+	public String additionalDocument2Url;
+	public String additionalDocument3Url;
+	public String idProofStatus;
+	public String addressProofStatus;
+	public String educationalQualificationsStatus;
+	public String professionalCertificateStatus;
+	public String bankStmt1Status;
+	public String bankStmt2Status;
+	public String bankStmt3Status;
+	public String bankStmt4Status;
+	public String bankStmt5Status;
+	public String bankStmt6Status;
+	public String taxReturnStatus;
+	public String taxReturn2Status;
+	public String taxReturn3Status;
+	public String creditReportStatus;
+	public String additionalDocument1Status;
+	public String additionalDocument2Status;
+	public String additionalDocument3Status;
+	public String idProofComments;
+	public String addressProofComments;
+	public String educationalQualificationsComments;
+	public String professionalCertificateComments;
+	public String bankStmt1Comments;
+	public String bankStmt2Comments;
+	public String bankStmt3Comments;
+	public String bankStmt4Comments;
+	public String bankStmt5Comments;
+	public String bankStmt6Comments;
+	public String taxReturnComments;
+	public String taxReturn2Comments;
+	public String taxReturn3Comments;
+	public String creditReportComments;
+	public String additionalDocument1Comments;
+	public String additionalDocument2Comments;
+	public String additionalDocument3Comments;
+	public int approvedCount;
+}

@@ -1,0 +1,6 @@
+rem set PATH=C:\Windows\system32\node_modules\.bin;C:\Windows\node_modules\.bin;C:\node_modules\.bin;C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\run-script\lib\node-gyp-bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Python310\Scripts\;C:\Python310\;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Microsoft\Web Platform Installer\;C:\ProgramData\chocolatey\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.8.5\bin;C:\Program Files\nodejs\;C:\Users\Vikram\AppData\Local\Microsoft\WindowsApps;C:\Users\Vikram\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Vikram\AppData\Roaming\npm
+rem echo %PATH%
+rem "C:\Program Files\nodejs\npx" kill-port 8181
+echo "Starting Java Program"
+"C:\Program Files\Java\jdk-18\bin\java" -jar C:\WMDev\DevOps\WMAPI\_work\r1\a\_WMAPI-Maven-CI\drop\WealthMax\target\WealthMax-0.0.1-SNAPSHOT.jar 1>out.log 2>err.log &
+echo "Completed Java Program"
