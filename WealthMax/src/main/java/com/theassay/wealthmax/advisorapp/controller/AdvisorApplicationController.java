@@ -47,6 +47,11 @@ public class AdvisorApplicationController {
 	@Autowired
 	FileService fileService;
 
+	@GetMapping("/test")
+	public String getTest(){
+		return "test it ";
+	}
+
 	@PostMapping("/addAdvisor")
 	public CommonResponse addAdvisor(@RequestBody AdvisorReq request) {
 		CommonResponse response = advisorApplicationService.addAdvisor(request);

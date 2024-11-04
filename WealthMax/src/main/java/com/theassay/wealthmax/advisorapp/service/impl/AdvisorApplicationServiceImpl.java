@@ -19,6 +19,7 @@ import com.sendgrid.helpers.mail.Mail;
 import com.sendgrid.helpers.mail.objects.Content;
 import com.sendgrid.helpers.mail.objects.Email;
 
+import com.sun.istack.NotNull;
 import com.theassay.wealthmax.advisorapp.dto.*;
 import com.theassay.wealthmax.advisorapp.enity.*;
 import com.theassay.wealthmax.advisorapp.repository.*;
@@ -177,8 +178,11 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	private String complianceEmail;
 
 	@Override
+	@Transactional
+	@NotNull
 	public CommonResponse addAdvisor(AdvisorReq request) {
 		CommonResponse response = new CommonResponse();
+		try{
 		AdvisorEntity entity = new AdvisorEntity();
 
 		// List<AdvisorEntity> storeEmail=advisorRepository.findAll();
@@ -272,6 +276,9 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 			response.setStatus("FAILED");
 			response.setMessage("Unable to save. Please try later");
 		}
+	}catch(Exception ex){
+		ex.printStackTrace();
+	}
 
 		return response;
 	}
