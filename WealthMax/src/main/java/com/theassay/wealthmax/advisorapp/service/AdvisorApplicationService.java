@@ -6,10 +6,8 @@ import com.theassay.wealthmax.advisorapp.enity.*;
 import com.theassay.wealthmax.common.CommonObject;
 import com.theassay.wealthmax.common.CommonResponse;
 
-import java.io.IOException;
 import java.util.List;
 
-import javax.servlet.http.HttpServletResponse;
 
 public interface AdvisorApplicationService {
 

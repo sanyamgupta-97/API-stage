@@ -2,15 +2,11 @@ package com.theassay.wealthmax.advisorapp.service.impl;
 
 import com.lowagie.text.Font;
 import com.lowagie.text.Image;
-import com.lowagie.text.Rectangle;
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
-import com.lowagie.text.pdf.BaseFont;
-import com.lowagie.text.pdf.PdfContentByte;
-import com.lowagie.text.pdf.PdfGState;
-import com.lowagie.text.pdf.PdfLayer;
+
 import com.sendgrid.Method;
 import com.sendgrid.Request;
 import com.sendgrid.Response;
@@ -28,8 +24,6 @@ import com.theassay.wealthmax.common.CommonResponse;
 
 import lombok.extern.slf4j.Slf4j;
 
-import org.modelmapper.ModelMapper;
-// import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
@@ -45,9 +39,7 @@ import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.stream.Collectors;
 
-import javax.servlet.http.HttpServletResponse;
 
 import java.util.*;
 import java.time.LocalDate;
@@ -554,7 +546,6 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 				// if("REJECTED".equals(advisorStatus)){
 				// sendRejectMail(advEntity.getEmailId() , advEntity.getNameOfCandidate());
 				// }
-				// TODO: Rejected by Compliance
 				// send mail to candidate and manager (line 449) including rejection comments
 				if ("REJECTED".equals(advisorStatus) && "Onboarding".equals(role)) {
 
@@ -597,7 +588,6 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 					sendRejectMail(distList, advEntity.getNameOfCandidate(), comments,
 							advEntity.getRecruitingManager());
 				}
-				// TODO: Rejected by Director
 				// send mail to compliance and manager including rejection comments
 
 				if ("REJECTED".equals(advisorStatus) && "Director".equals(role)) {

@@ -1,6 +1,5 @@
 package com.theassay.wealthmax.advisorapp.repository;
 
-import com.theassay.wealthmax.advisorapp.enity.CpdRegisterEntity;
 import com.theassay.wealthmax.advisorapp.enity.ExamSummaryEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

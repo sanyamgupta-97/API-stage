@@ -21,18 +21,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.HashMap;
 import java.util.List;
-import java.util.*;
 import java.util.Optional;
 import java.util.Random;
 
-import javax.servlet.http.HttpServletResponse;
 
 @RestController
 @CrossOrigin
+@RequestMapping("/api/v1/advisor")
 public class AdvisorApplicationController {
 
 	@Autowired
@@ -42,10 +39,15 @@ public class AdvisorApplicationController {
 	// CommonResponse commonResponse;
 
 	@Autowired
-	AdvisorApplicationService advisorApplicationService;
+	AdvisorApplicationService advisorApplicationService;  
 
 	@Autowired
 	FileService fileService;
+
+	@GetMapping("/test")
+	public ResponseEntity<String> test() {
+		return new ResponseEntity<>("Hello Api", HttpStatus.OK);
+	}
 
 	@PostMapping("/addAdvisor")
 	public CommonResponse addAdvisor(@RequestBody AdvisorReq request) {

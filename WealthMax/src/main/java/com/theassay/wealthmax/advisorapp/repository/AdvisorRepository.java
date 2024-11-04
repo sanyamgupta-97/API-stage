@@ -1,6 +1,5 @@
 package com.theassay.wealthmax.advisorapp.repository;
 
-import com.theassay.wealthmax.advisorapp.dto.AdvisorRes;
 import com.theassay.wealthmax.advisorapp.enity.AdvisorEntity;
 import com.theassay.wealthmax.common.CommonObject;
 import org.springframework.data.jpa.repository.JpaRepository;
