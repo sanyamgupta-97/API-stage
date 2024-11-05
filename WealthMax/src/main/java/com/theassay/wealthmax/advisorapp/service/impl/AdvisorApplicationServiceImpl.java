@@ -16,6 +16,7 @@ import com.sendgrid.helpers.mail.objects.Content;
 import com.sendgrid.helpers.mail.objects.Email;
 
 import com.sun.istack.NotNull;
+import com.sun.media.sound.InvalidDataException;
 import com.theassay.wealthmax.advisorapp.dto.*;
 import com.theassay.wealthmax.advisorapp.enity.*;
 import com.theassay.wealthmax.advisorapp.repository.*;
@@ -23,6 +24,7 @@ import com.theassay.wealthmax.advisorapp.service.AdvisorApplicationService;
 import com.theassay.wealthmax.common.CommonObject;
 import com.theassay.wealthmax.common.CommonResponse;
 
+import lombok.NonNull;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +32,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -171,7 +174,6 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 
 	@Override
 	@Transactional
-	@NotNull
 	public CommonResponse addAdvisor(AdvisorReq request) {
 		CommonResponse response = new CommonResponse();
 		try{
@@ -6617,6 +6619,21 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	        return responses;
 	    }
 
+	@Override
+	public CpdRegisterEntity updateCpdStatus(Long cpdId, String status) throws InvalidDataException {
+		try {
+			CpdRegisterEntity cpd = cpdRegisterRepository.findCpdById(cpdId);
+			if (cpd != null) {
+				cpd.setStatus(status);
+				cpdRegisterRepository.save(cpd);
+				return cpd;
+			} else {
+				throw new InvalidDataException("CPD doesn't exists");
+			}
+		} catch (Exception e) {
+			throw new RuntimeException(e);
+		}
+	}
 
-	
+
 }
