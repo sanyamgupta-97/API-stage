@@ -31,7 +31,6 @@ import java.util.Random;
 
 @RestController
 @CrossOrigin
-@RequestMapping("/api/v1/advisor")
 public class AdvisorApplicationController {
 
 	@Autowired
