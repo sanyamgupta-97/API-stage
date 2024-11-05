@@ -2,7 +2,6 @@ package com.theassay.wealthmax.advisorapp.dto;
 
 import lombok.Data;
 
-import javax.persistence.Column;
 import java.io.Serializable;
 import java.util.Date;
 

@@ -1,7 +1,5 @@
 package com.theassay.wealthmax.advisorapp.dto;
 
-import java.util.Date;
-
 import lombok.Data;
 
 @Data

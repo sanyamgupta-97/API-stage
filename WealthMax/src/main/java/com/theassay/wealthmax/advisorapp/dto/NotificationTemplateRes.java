@@ -2,11 +2,6 @@ package com.theassay.wealthmax.advisorapp.dto;
 
 import lombok.Data;
 
-import javax.persistence.Column;
-import javax.persistence.Lob;
-import java.sql.Date;
-import java.util.List;
-
 @Data
 public class NotificationTemplateRes {
 	public Long id;

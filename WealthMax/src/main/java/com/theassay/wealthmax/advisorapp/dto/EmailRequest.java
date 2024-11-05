@@ -1,8 +1,6 @@
 package com.theassay.wealthmax.advisorapp.dto;
 
 
-import java.util.*;
-
 public class EmailRequest {
 
 	private String to;
