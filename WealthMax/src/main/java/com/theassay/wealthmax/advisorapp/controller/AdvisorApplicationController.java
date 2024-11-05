@@ -7,6 +7,7 @@ import com.sendgrid.SendGrid;
 import com.sendgrid.helpers.mail.Mail;
 import com.sendgrid.helpers.mail.objects.Content;
 import com.sendgrid.helpers.mail.objects.Email;
+import com.sun.media.sound.InvalidDataException;
 import com.theassay.wealthmax.advisorapp.dto.*;
 import com.theassay.wealthmax.advisorapp.enity.*;
 import com.theassay.wealthmax.advisorapp.service.AdvisorApplicationService;
@@ -1369,6 +1370,11 @@ public class AdvisorApplicationController {
 		 List<ExamSummaryEntity> response=this.advisorApplicationService.updateExamAttempts(advisorId,examId);
 		
 			return new ResponseEntity<List<ExamSummaryEntity>>(response,HttpStatus.OK);
+	}
+
+	@PutMapping("updateCpdStatus/{cpdId}/{status}")
+	public ResponseEntity<CpdRegisterEntity> updateCpdStatus(@PathVariable long cpdId, @PathVariable String status) throws InvalidDataException {
+       return ResponseEntity.ok(advisorApplicationService.updateCpdStatus(cpdId,status));
 	}
 
 }

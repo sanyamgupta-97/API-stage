@@ -1,10 +1,13 @@
 package com.theassay.wealthmax.advisorapp.service;
 
 import com.sendgrid.Response;
+import com.sun.media.sound.InvalidDataException;
 import com.theassay.wealthmax.advisorapp.dto.*;
 import com.theassay.wealthmax.advisorapp.enity.*;
 import com.theassay.wealthmax.common.CommonObject;
 import com.theassay.wealthmax.common.CommonResponse;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
@@ -350,5 +353,7 @@ public interface AdvisorApplicationService {
 	List<ExamSummaryEntity> getExamUsers(int examId);
 	
 	 List<ExamSummaryEntity> updateExamAttempts(String advisorId,int examId);
+
+	CpdRegisterEntity updateCpdStatus(Long cpdId, String status) throws InvalidDataException;
 
 }
