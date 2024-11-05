@@ -354,6 +354,6 @@ public interface AdvisorApplicationService {
 	
 	 List<ExamSummaryEntity> updateExamAttempts(String advisorId,int examId);
 
-	CpdRegisterEntity updateCpdStatus(Long cpdId, String status) throws InvalidDataException;
+	CpdRegisterEntity updateCpdStatus(Long cpdId, String status);
 
 }
