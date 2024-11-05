@@ -2,7 +2,6 @@ package com.theassay.wealthmax.advisorapp.dto;
 
 import java.sql.Date;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 @Data

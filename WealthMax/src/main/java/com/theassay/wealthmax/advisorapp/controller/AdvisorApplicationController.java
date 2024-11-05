@@ -7,6 +7,8 @@ import com.sendgrid.SendGrid;
 import com.sendgrid.helpers.mail.Mail;
 import com.sendgrid.helpers.mail.objects.Content;
 import com.sendgrid.helpers.mail.objects.Email;
+
+import com.sun.media.sound.InvalidDataException;
 import com.theassay.wealthmax.advisorapp.dto.*;
 import com.theassay.wealthmax.advisorapp.enity.*;
 import com.theassay.wealthmax.advisorapp.service.AdvisorApplicationService;
@@ -21,18 +23,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.HashMap;
 import java.util.List;
-import java.util.*;
 import java.util.Optional;
 import java.util.Random;
 
-import javax.servlet.http.HttpServletResponse;
 
 @RestController
 @CrossOrigin
+@RequestMapping("/api/v1/advisor")
 public class AdvisorApplicationController {
 
 	@Autowired
@@ -42,10 +41,15 @@ public class AdvisorApplicationController {
 	// CommonResponse commonResponse;
 
 	@Autowired
-	AdvisorApplicationService advisorApplicationService;
+	AdvisorApplicationService advisorApplicationService;  
 
 	@Autowired
 	FileService fileService;
+
+	@GetMapping("/test")
+	public ResponseEntity<String> test() {
+		return new ResponseEntity<>("Hello Api", HttpStatus.OK);
+	}
 
 	@PostMapping("/addAdvisor")
 	public CommonResponse addAdvisor(@RequestBody AdvisorReq request) {
@@ -1367,6 +1371,11 @@ public class AdvisorApplicationController {
 		 List<ExamSummaryEntity> response=this.advisorApplicationService.updateExamAttempts(advisorId,examId);
 		
 			return new ResponseEntity<List<ExamSummaryEntity>>(response,HttpStatus.OK);
+	}
+
+	@PutMapping("updateCpdStatus/{cpdId}/{status}")
+	public ResponseEntity<CpdRegisterEntity> updateCpdStatus(@PathVariable long cpdId, @PathVariable String status) {
+       return ResponseEntity.ok(advisorApplicationService.updateCpdStatus(cpdId,status));
 	}
 
 }

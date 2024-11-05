@@ -4,8 +4,6 @@ import java.sql.Date;
 
 import lombok.Data;
 
-import javax.persistence.Column;
-
 @Data
 public class PreviousFirmReq {
 

@@ -3,7 +3,6 @@ package com.theassay.wealthmax.advisorapp.enity;
 import lombok.*;
 
 import javax.persistence.*;
-import java.util.Date;
 
 @Data
 @Builder
