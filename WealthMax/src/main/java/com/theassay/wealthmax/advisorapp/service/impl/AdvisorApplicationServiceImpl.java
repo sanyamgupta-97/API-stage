@@ -6620,7 +6620,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	    }
 
 	@Override
-	public CpdRegisterEntity updateCpdStatus(Long cpdId, String status) throws InvalidDataException {
+	public CpdRegisterEntity updateCpdStatus(Long cpdId, String status){
 		try {
 			CpdRegisterEntity cpd = cpdRegisterRepository.findCpdById(cpdId);
 			if (cpd != null) {
@@ -6628,7 +6628,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 				cpdRegisterRepository.save(cpd);
 				return cpd;
 			} else {
-				throw new InvalidDataException("CPD doesn't exists");
+				throw new RuntimeException("CPD doesn't exists");
 			}
 		} catch (Exception e) {
 			throw new RuntimeException(e);
