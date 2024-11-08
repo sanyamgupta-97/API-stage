@@ -47,7 +47,7 @@ public class AdvisorApplicationController {
 
 	@GetMapping("/test")
 	public ResponseEntity<String> test() {
-		return new ResponseEntity<>("Hello Api", HttpStatus.OK);
+		return new ResponseEntity<>("Hello Api ", HttpStatus.OK);
 	}
 
 	@PostMapping("/addAdvisor")
