@@ -5586,7 +5586,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		entity.setNameOfTheCandidate(advRes.getNameOfCandidate());
 		// entity.setNumberOfCpdAttempts(request.getNumberOfCpdAttempts());
 		// entity.setExamId(request.getExamId());
-
+        entity.setStatus(request.getStatus());
 		cpdRegisterRepository.save(entity);
 
 		if (entity != null) {

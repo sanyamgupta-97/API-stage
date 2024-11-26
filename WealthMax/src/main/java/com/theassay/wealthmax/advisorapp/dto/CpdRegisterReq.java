@@ -24,6 +24,7 @@ public class CpdRegisterReq {
     private String certificate4;
     private String comments;
     private String nameOfTheCandidate;
+    private String status;
     // private int registerCpdHours;
     // private double percentage;
     // private int numberOfCpdAttempts;
