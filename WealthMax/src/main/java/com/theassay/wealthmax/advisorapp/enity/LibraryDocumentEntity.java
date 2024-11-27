@@ -46,4 +46,7 @@ public class LibraryDocumentEntity {
 	@Column(name = "material_type")
     private int materialType;
 
+	@Column(name = "file_type")
+	private  String fileType;
+
 }
