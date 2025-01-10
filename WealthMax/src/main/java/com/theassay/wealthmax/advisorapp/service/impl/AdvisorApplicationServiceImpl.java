@@ -540,6 +540,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse updateAdvisorStatus(String advisorId, String advisorStatus, String role, String comments) {
 		CommonResponse response = new CommonResponse();
+		try{
 		PersonalInformationEntity perEntity = personalInformationRepository.findByAdvisorId(advisorId);
 		AdvisorEntity advEntity = advisorRepository.findByAdvisorId(advisorId);
 		List distList = new ArrayList<>();
@@ -777,6 +778,9 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 			response.setStatus("FAILED");
 			response.setMessage("No Advisor found.");
 		}
+	}catch(Exception e){
+		e.printStackTrace();
+	}
 		return response;
 	}
 
@@ -6597,7 +6601,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		return list;
 	}
 	
-	  public List<ExamSummaryEntity> updateExamAttempts(String advisorId,int examId) {
+	  public List<ExamSummaryEntity> updateExamAttempts(String advisorId,int examId, int reset) {
 	        List<ExamSummaryEntity> responses = new ArrayList<>();
 	        
 	        List<ExamSummaryEntity>examSummaryEntities =  this.examSummaryRepository.getUserExamRecords(advisorId, examId);
@@ -6606,7 +6610,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	        	System.out.println(entity);
 	            if (entity != null) {
 	                // Update the fields as needed
-	            	entity.setNumberOfCpdAttempts(0);
+	            	entity.setNumberOfCpdAttempts(entity.getNumberOfCpdAttempts() - reset);
 
 	                // Save the updated entity
 	                examSummaryRepository.save(entity);
