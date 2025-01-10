@@ -1362,12 +1362,12 @@ public class AdvisorApplicationController {
 		}
 	}
 	//reset exam attempts
-	@PutMapping("updateExamAttempts/{advisorId}/{examId}")
-	public ResponseEntity<List<ExamSummaryEntity>> updateExamAttempts(@PathVariable("advisorId") String advisorId,@PathVariable("examId") int examId){
+	@PutMapping("updateExamAttempts/{advisorId}/{examId}/{resets}")
+	public ResponseEntity<List<ExamSummaryEntity>> updateExamAttempts(@PathVariable("advisorId") String advisorId,@PathVariable("examId") int examId,@PathVariable("resets") int resets){
 		System.out.println("--- "+advisorId);
 		System.out.println("--- "+examId);
 
-		 List<ExamSummaryEntity> response=this.advisorApplicationService.updateExamAttempts(advisorId,examId);
+		 List<ExamSummaryEntity> response=this.advisorApplicationService.updateExamAttempts(advisorId,examId,resets);
 		
 			return new ResponseEntity<List<ExamSummaryEntity>>(response,HttpStatus.OK);
 	}
