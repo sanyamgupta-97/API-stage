@@ -42,4 +42,6 @@ public interface CpdRegisterRepository extends JpaRepository<CpdRegisterEntity, 
 
      @Query(value ="SELECT SUM(minutes) FROM cpd_register WHERE advisor_id = ?1" , nativeQuery = true)
      int getRegisterHours(String advisorId);
+
+    Page<CpdRegisterEntity> findAll(Pageable pageable);
 }

@@ -32,6 +32,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -5626,11 +5627,14 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	}
 
 	@Override
-	public List<CpdRegisterEntity> getAllCpdRegistrations() {
-		List<CpdRegisterEntity> response = this.cpdRegisterRepository.getAllCpdRegister();
+	public List<CpdRegisterEntity> getAllCpdRegistrations(Integer page, Integer size) {
+		Pageable pageable = PageRequest.of(page, size, Sort.by("createdDate").descending());
+
+		Page<CpdRegisterEntity> responsePage = this.cpdRegisterRepository.findAll(pageable);
+
 		List<CpdRegisterEntity> sanitizedResponse = new ArrayList<>();
 
-		for (CpdRegisterEntity entity : response) {
+		for (CpdRegisterEntity entity : responsePage.getContent()) {
 			AdvisorEntity advRes = this.advisorRepository.findByAdvisorId(entity.getAdvisorId());
 			CpdRegisterEntity sanitizedEntity = new CpdRegisterEntity();
 			sanitizedEntity.setId(entity.getId());
@@ -5640,25 +5644,16 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 			sanitizedEntity.setFormat(entity.getFormat());
 			sanitizedEntity.setState(entity.getState());
 			sanitizedEntity.setLocation(entity.getLocation());
-			// SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MMM-YYYY HH:mm:ss");
-
-			// String date = simpleDateFormat.format(new Date());
 			sanitizedEntity.setDate(entity.getDate());
 			sanitizedEntity.setHours(entity.getHours());
 			sanitizedEntity.setMinutes(entity.getMinutes());
 			sanitizedEntity.setCpdActivity(entity.getCpdActivity());
 			sanitizedEntity.setActivity(entity.getActivity());
 			sanitizedEntity.setCreatedDate(entity.getCreatedDate());
-
-			// entity.setRequirements(request.getRequirements());
 			sanitizedEntity.setComments(entity.getComments());
-			// sanitizedEntity.setRegisterCpdHours(entity.getRegisterCpdHours());
-			// sanitizedEntity.setPercentage(entity.getPercentage());
 			sanitizedEntity.setNameOfTheCandidate(advRes.getNameOfCandidate());
-			// sanitizedEntity.setNumberOfCpdAttempts(entity.getNumberOfCpdAttempts());
-			// sanitizedEntity.setExamId(entity.getExamId());
-			if (entity.getCertificate4() != null) {
 
+			if (entity.getCertificate4() != null) {
 				sanitizedEntity.setCertificate1("");
 				sanitizedEntity.setCertificate2("");
 				sanitizedEntity.setCertificate3("");
@@ -5668,13 +5663,11 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 				sanitizedEntity.setCertificate2("");
 				sanitizedEntity.setCertificate3("");
 				sanitizedEntity.setCertificate4(null);
-
 			} else if (entity.getCertificate2() != null) {
 				sanitizedEntity.setCertificate1("");
 				sanitizedEntity.setCertificate2("");
 				sanitizedEntity.setCertificate3(null);
 				sanitizedEntity.setCertificate4(null);
-
 			} else {
 				sanitizedEntity.setCertificate1("");
 				sanitizedEntity.setCertificate2(null);
@@ -5682,7 +5675,6 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 				sanitizedEntity.setCertificate4(null);
 			}
 
-			// Add the sanitized entity to the list
 			sanitizedResponse.add(sanitizedEntity);
 		}
 
