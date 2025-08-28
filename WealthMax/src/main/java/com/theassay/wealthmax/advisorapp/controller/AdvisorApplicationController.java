@@ -8,7 +8,7 @@ import com.sendgrid.helpers.mail.Mail;
 import com.sendgrid.helpers.mail.objects.Content;
 import com.sendgrid.helpers.mail.objects.Email;
 
-import com.sun.media.sound.InvalidDataException;
+
 import com.theassay.wealthmax.advisorapp.dto.*;
 import com.theassay.wealthmax.advisorapp.enity.*;
 import com.theassay.wealthmax.advisorapp.service.AdvisorApplicationService;
@@ -842,11 +842,12 @@ public class AdvisorApplicationController {
 	}
 
 	@GetMapping("/getAllCpdRegistrations")
-	public List<CpdRegisterEntity> getAllCpdRegister() {
-		List<CpdRegisterEntity> response = this.advisorApplicationService.getAllCpdRegistrations();
-		return response;
+	public List<CpdRegisterEntity> getAllCpdRegister(
+			@RequestParam(defaultValue = "0") Integer page,
+			@RequestParam(defaultValue = "10") Integer size) {
+		return advisorApplicationService.getAllCpdRegistrations(page, size);
 	}
-
+	
 	@GetMapping("/getCpdById/{advisorId}")
 	public ResponseEntity<List<CpdRegisterEntity>> getCpdRegisterById(@PathVariable("advisorId") String advisorId) {
 
@@ -1362,12 +1363,12 @@ public class AdvisorApplicationController {
 		}
 	}
 	//reset exam attempts
-	@PutMapping("updateExamAttempts/{advisorId}/{examId}")
-	public ResponseEntity<List<ExamSummaryEntity>> updateExamAttempts(@PathVariable("advisorId") String advisorId,@PathVariable("examId") int examId){
+	@PutMapping("updateExamAttempts/{advisorId}/{examId}/{resets}")
+	public ResponseEntity<List<ExamSummaryEntity>> updateExamAttempts(@PathVariable("advisorId") String advisorId,@PathVariable("examId") int examId,@PathVariable("resets") int resets){
 		System.out.println("--- "+advisorId);
 		System.out.println("--- "+examId);
 
-		 List<ExamSummaryEntity> response=this.advisorApplicationService.updateExamAttempts(advisorId,examId);
+		 List<ExamSummaryEntity> response=this.advisorApplicationService.updateExamAttempts(advisorId,examId,resets);
 		
 			return new ResponseEntity<List<ExamSummaryEntity>>(response,HttpStatus.OK);
 	}

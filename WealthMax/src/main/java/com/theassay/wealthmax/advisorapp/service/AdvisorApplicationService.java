@@ -1,15 +1,67 @@
 package com.theassay.wealthmax.advisorapp.service;
 
+import java.util.List;
+
 import com.sendgrid.Response;
-import com.sun.media.sound.InvalidDataException;
-import com.theassay.wealthmax.advisorapp.dto.*;
-import com.theassay.wealthmax.advisorapp.enity.*;
+import com.theassay.wealthmax.advisorapp.dto.AddressHistoryReq;
+import com.theassay.wealthmax.advisorapp.dto.AddressHistoryRes;
+import com.theassay.wealthmax.advisorapp.dto.AdvisorList;
+import com.theassay.wealthmax.advisorapp.dto.AdvisorReq;
+import com.theassay.wealthmax.advisorapp.dto.AuthorisationReq;
+import com.theassay.wealthmax.advisorapp.dto.AuthorizationRes;
+import com.theassay.wealthmax.advisorapp.dto.ConductReq;
+import com.theassay.wealthmax.advisorapp.dto.ConductRes;
+import com.theassay.wealthmax.advisorapp.dto.CpdRegisterReq;
+import com.theassay.wealthmax.advisorapp.dto.DeclarationReq;
+import com.theassay.wealthmax.advisorapp.dto.DeclarationRes;
+import com.theassay.wealthmax.advisorapp.dto.DirectorshipsReq;
+import com.theassay.wealthmax.advisorapp.dto.DirectorshipsRes;
+import com.theassay.wealthmax.advisorapp.dto.DocumentsReq;
+import com.theassay.wealthmax.advisorapp.dto.DocumentsRes;
+import com.theassay.wealthmax.advisorapp.dto.EmailReqList;
+import com.theassay.wealthmax.advisorapp.dto.EmailRequest;
+import com.theassay.wealthmax.advisorapp.dto.EmployeeDocumentsReq;
+import com.theassay.wealthmax.advisorapp.dto.EmploymentHistoryRes;
+import com.theassay.wealthmax.advisorapp.dto.EmploymentHistroryReq;
+import com.theassay.wealthmax.advisorapp.dto.ExamAcceptInstructionsReq;
+import com.theassay.wealthmax.advisorapp.dto.ExamAnswerReq;
+import com.theassay.wealthmax.advisorapp.dto.ExamMaterialReq;
+import com.theassay.wealthmax.advisorapp.dto.ExamReq;
+import com.theassay.wealthmax.advisorapp.dto.ExamSummaryReq;
+import com.theassay.wealthmax.advisorapp.dto.FinancialInfoReq;
+import com.theassay.wealthmax.advisorapp.dto.FinancialInfoRes;
+import com.theassay.wealthmax.advisorapp.dto.MedicalDetailsReq;
+import com.theassay.wealthmax.advisorapp.dto.MedicalDetailsRes;
+import com.theassay.wealthmax.advisorapp.dto.NotificationReq;
+import com.theassay.wealthmax.advisorapp.dto.NotificationTemplateReq;
+import com.theassay.wealthmax.advisorapp.dto.NotificationTemplateRes;
+import com.theassay.wealthmax.advisorapp.dto.PersonalDetailsReq;
+import com.theassay.wealthmax.advisorapp.dto.PersonalDetailsRes;
+import com.theassay.wealthmax.advisorapp.dto.PersonalInformationReq;
+import com.theassay.wealthmax.advisorapp.dto.PersonalInformationRes;
+import com.theassay.wealthmax.advisorapp.dto.QualificationRes;
+import com.theassay.wealthmax.advisorapp.dto.QualificationsReq;
+import com.theassay.wealthmax.advisorapp.dto.QuestionReq;
+import com.theassay.wealthmax.advisorapp.dto.SalesInfoReq;
+import com.theassay.wealthmax.advisorapp.dto.SalesInfoRes;
+import com.theassay.wealthmax.advisorapp.enity.AdvisorEntity;
+import com.theassay.wealthmax.advisorapp.enity.CategoryEntity;
+import com.theassay.wealthmax.advisorapp.enity.CpdRegisterEntity;
+import com.theassay.wealthmax.advisorapp.enity.DocumentsEntity;
+import com.theassay.wealthmax.advisorapp.enity.EmployeeDocumentEntity;
+import com.theassay.wealthmax.advisorapp.enity.ExamAcceptInstructionsEntity;
+import com.theassay.wealthmax.advisorapp.enity.ExamAnswerEntity;
+import com.theassay.wealthmax.advisorapp.enity.ExamEntity;
+import com.theassay.wealthmax.advisorapp.enity.ExamMaterialEntity;
+import com.theassay.wealthmax.advisorapp.enity.ExamSummaryEntity;
+import com.theassay.wealthmax.advisorapp.enity.ExmAtemptsEntity;
+import com.theassay.wealthmax.advisorapp.enity.LibraryDocumentEntity;
+import com.theassay.wealthmax.advisorapp.enity.NotificationEntity;
+import com.theassay.wealthmax.advisorapp.enity.QuestionEntity;
+import com.theassay.wealthmax.advisorapp.enity.SubCategoryEntity;
+import com.theassay.wealthmax.advisorapp.enity.TopicEntity;
 import com.theassay.wealthmax.common.CommonObject;
 import com.theassay.wealthmax.common.CommonResponse;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
-
-import java.util.List;
 
 
 public interface AdvisorApplicationService {
@@ -220,7 +272,7 @@ public interface AdvisorApplicationService {
 
 	CommonResponse addCpdRegister(CpdRegisterReq request);
 
-	List<CpdRegisterEntity> getAllCpdRegistrations();
+	List<CpdRegisterEntity> getAllCpdRegistrations(Integer page, Integer size);
 
 	List<CpdRegisterEntity> getCpdByadvisorId(String advisorId);
 
@@ -352,7 +404,7 @@ public interface AdvisorApplicationService {
 	AdvisorEntity updatePassword(String advisorId,String password);
 	List<ExamSummaryEntity> getExamUsers(int examId);
 	
-	 List<ExamSummaryEntity> updateExamAttempts(String advisorId,int examId);
+	 List<ExamSummaryEntity> updateExamAttempts(String advisorId,int examId, int resets);
 
 	CpdRegisterEntity updateCpdStatus(Long cpdId, String status);
 
