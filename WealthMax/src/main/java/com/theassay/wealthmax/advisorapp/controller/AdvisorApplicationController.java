@@ -33,6 +33,7 @@ import javax.servlet.http.HttpServletResponse;
 
 @RestController
 @CrossOrigin
+@RequestMapping("/BE")
 public class AdvisorApplicationController {
 
 	@Autowired
@@ -46,6 +47,13 @@ public class AdvisorApplicationController {
 
 	@Autowired
 	FileService fileService;
+
+
+	@GetMapping("/test")
+	public String  addAdvisor() {
+		return "hello world";
+	}
+
 
 	@PostMapping("/addAdvisor")
 	public CommonResponse addAdvisor(@RequestBody AdvisorReq request) {
