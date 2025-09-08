@@ -8,12 +8,12 @@ import java.util.Date;
 
 @Data
 public class NotificationRes implements Serializable {
-    private Long id;
-    private String title;
-    private String description;
-    private String userId;
-    private String createdOn;
-    private String createdBy;
+    private final Long id;
+    private final String title;
+    private final String description;
+    private final String userId;
+    private final String createdOn;
+    private final String createdBy;
     private String type;
-    private String status;
+    private final String status;
 }

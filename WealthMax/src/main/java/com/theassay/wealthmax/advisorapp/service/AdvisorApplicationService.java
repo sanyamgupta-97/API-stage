@@ -24,7 +24,7 @@ public interface AdvisorApplicationService {
 	AddressHistoryRes getAddressHistory(String advisorId);
 
 	CommonResponse addAuthorization(AuthorisationReq request);
- 
+
 	CommonResponse addConduct(ConductReq request);
 
 	CommonResponse addDirectorships(DirectorshipsReq request);
@@ -352,9 +352,5 @@ public interface AdvisorApplicationService {
 	List<ExamSummaryEntity> getExamUsers(int examId);
 	
 	 List<ExamSummaryEntity> updateExamAttempts(String advisorId,int examId);
-
-	 CommonResponse deleteCpdById(Long id);
-	//  CommonResponse UpdateCpdStatusById(long id,String advisorId,String role,String CpdStatus);
-
 
 }

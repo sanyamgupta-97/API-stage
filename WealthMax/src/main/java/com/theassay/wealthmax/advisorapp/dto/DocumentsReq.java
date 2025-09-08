@@ -2,6 +2,8 @@ package com.theassay.wealthmax.advisorapp.dto;
 
 import lombok.Data;
 
+import javax.persistence.Column;
+import java.sql.Date;
 
 @Data
 public class DocumentsReq {

@@ -1368,17 +1368,5 @@ public class AdvisorApplicationController {
 		
 			return new ResponseEntity<List<ExamSummaryEntity>>(response,HttpStatus.OK);
 	}
-	
-	@DeleteMapping("/deleteCpdById/{id}")
-	public CommonResponse deleteCpdById(@PathVariable("id") Long id) {
-		CommonResponse response=this.advisorApplicationService.deleteCpdById(id);
-		return response;
-		
-	}
-	// @PutMapping("/UpdateCpdStatusById/{id}{advisorId}{CpdStatus}{role}")
-	// public CommonResponse UpdateCpdStatusById(@PathVariable("id") Long id,@PathVariable("advisorId") String advisorId,@PathVariable String role, @PathVariable String CpdStatus) {
-	// 	CommonResponse response=this.advisorApplicationService.UpdateCpdStatusById(id,advisorId,role,CpdStatus);
-	// 	return response;
-		
-	// }
+
 }

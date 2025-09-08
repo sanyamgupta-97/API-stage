@@ -4,6 +4,8 @@ import lombok.Data;
 
 import java.util.Date;
 
+import javax.persistence.Column;
+
 @Data
 public class ExamSummaryReq {
     private Long id;

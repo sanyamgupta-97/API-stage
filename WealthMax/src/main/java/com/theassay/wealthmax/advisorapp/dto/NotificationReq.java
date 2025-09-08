@@ -2,6 +2,8 @@ package com.theassay.wealthmax.advisorapp.dto;
 
 import lombok.Data;
 
+import java.sql.Date;
+import java.util.List;
 
 @Data
 public class NotificationReq {
