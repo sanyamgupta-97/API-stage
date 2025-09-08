@@ -33,7 +33,7 @@ public class ApplicationConfig {
         config.setAllowedOrigins(
                 List.of(
                         "https://stagemyzone.wealthmax.co.uk",
-                        "http://localhost:8080",
+                        "http://localhost:8181",
                         "http://localhost:4200"));
         config.addAllowedHeader("*");
         config.setAllowedMethods(Arrays.asList("GET", "POST", "DELETE", "PUT","PATCH"));
