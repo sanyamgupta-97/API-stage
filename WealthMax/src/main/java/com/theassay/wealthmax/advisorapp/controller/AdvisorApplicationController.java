@@ -29,7 +29,7 @@ import java.util.Random;
 
 
 @RestController
-@CrossOrigin
+@CrossOrigin("*")
 public class AdvisorApplicationController {
 
 	@Autowired
