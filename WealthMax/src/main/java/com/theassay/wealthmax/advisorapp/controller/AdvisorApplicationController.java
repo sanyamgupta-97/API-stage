@@ -15,7 +15,6 @@ import com.theassay.wealthmax.advisorapp.service.AdvisorApplicationService;
 import com.theassay.wealthmax.advisorapp.service.FileService;
 import com.theassay.wealthmax.common.CommonObject;
 import com.theassay.wealthmax.common.CommonResponse;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
@@ -45,10 +44,6 @@ public class AdvisorApplicationController {
 	@Autowired
 	FileService fileService;
 
-	@GetMapping("/test")
-	public ResponseEntity<String> test() {
-		return new ResponseEntity<>("Hello Api ", HttpStatus.OK);
-	}
 
 	@PostMapping("/addAdvisor")
 	public CommonResponse addAdvisor(@RequestBody AdvisorReq request) {
@@ -727,7 +722,7 @@ public class AdvisorApplicationController {
 
 	}
 
-	@ApiOperation(value = "Sending WealthMax password verification code")
+//	@ApiOperation(value = "Sending WealthMax password verification code")
 	@PostMapping("/sendOtpEmail")
 	public CommonResponse sendOtpEmail(@RequestBody EmailOtpRequest emailrequest) {
 		String otp = getOtp();
@@ -777,6 +772,17 @@ public class AdvisorApplicationController {
 		List<CategoryEntity> response = advisorApplicationService.getCategories();
 		return response;
 	}
+    @GetMapping("/test")
+    public String hello()
+    {
+        return "hello";
+    }
+
+    @GetMapping("/api/test")
+    public String test() {
+        return "Swagger Test OK!";
+    }
+
 
 	@PostMapping("/addCategory")
 	public CategoryEntity addCategory(@RequestBody CategoryEntity entity) {
