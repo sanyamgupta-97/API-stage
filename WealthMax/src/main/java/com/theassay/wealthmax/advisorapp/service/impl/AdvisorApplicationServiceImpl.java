@@ -594,8 +594,8 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 					distList.add(0, advEntity.getEmailId());
 					distList.add(1, advEntity.getRecruitingManagerId());
 					distList.add(2, directorEmail);
-					sendRejectMail(distList, advEntity.getNameOfCandidate(), comments,
-							advEntity.getRecruitingManager());
+//					sendRejectMail(distList, advEntity.getNameOfCandidate(), comments,
+//							advEntity.getRecruitingManager());
 				}
 				// send mail to compliance and manager including rejection comments
 
@@ -638,7 +638,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 					distList.add(3, directorEmail);
 
 					// distList.add(2,"info@theassay.co.uk");
-					sendOtherMails("DIRECTOR_REJECTION_MAIL", distList, advEntity.getNameOfCandidate(), comments);
+//					sendOtherMails("DIRECTOR_REJECTION_MAIL", distList, advEntity.getNameOfCandidate(), comments);
 				}
 
 				// TODO: Approved by Compliance
@@ -683,7 +683,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 					distList.add(2, directorEmail);
 					distList.add(3, advEntity.getEmailId());
 
-					sendOtherMails("DIRECTOR_APPROVAL_MAIL", distList, advEntity.getNameOfCandidate(), comments);
+//					sendOtherMails("DIRECTOR_APPROVAL_MAIL", distList, advEntity.getNameOfCandidate(), comments);
 				}
 				if ("DIRECTORREVIEW".equals(advisorStatus) && "Onboarding".equals(role)) {
 
@@ -722,8 +722,8 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 					distList.add(0, directorEmail);
 					distList.add(1, advEntity.getRecruitingManagerId());
 					distList.add(2, advEntity.getEmailId());
-					sendOtherMails("COMPLIANCE_APPROVED_APPLICATION", distList, advEntity.getNameOfCandidate(),
-							comments);
+//					sendOtherMails("COMPLIANCE_APPROVED_APPLICATION", distList, advEntity.getNameOfCandidate(),
+//							comments);
 				}
 
 				if ("INITIATED".equals(advisorStatus)) {
@@ -734,8 +734,8 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 					distList.add(2, directorEmail);
 
 					// distList.add(2,"info@theassay.co.uk");
-					sendInitiateMails("NEW_APPLICATION_INITIATED", distList, advEntity.getNameOfCandidate(),
-							advEntity.getRole());
+//					sendInitiateMails("NEW_APPLICATION_INITIATED", distList, advEntity.getNameOfCandidate(),
+//							advEntity.getRole());
 				}
 
 				// if ("APPROVED".equals(advisorStatus)) {
