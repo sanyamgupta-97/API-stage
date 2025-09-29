@@ -4863,7 +4863,6 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		Image img = Image.getInstance("https://myzone.wealthmax.co.uk/assets/img/wealthmax.png");
 		img.scaleAbsolute(100f, 24f);
 		document.add(img);
-
 		Paragraph paragraph = new Paragraph("EMPLOYEE INTERVIEW FORM", fontTitle);
 		// paragraph.setAlignment(paragraph.ALIGN_BOTTOM);
 		paragraph.setAlignment(Paragraph.ALIGN_CENTER);
