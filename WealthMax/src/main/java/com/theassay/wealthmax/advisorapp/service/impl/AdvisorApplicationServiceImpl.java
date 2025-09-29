@@ -2946,7 +2946,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		fontParagraph.setSize(12);
 
 		// Image
-		Image img = Image.getInstance("https://wmdev.theassay.co.uk/assets/img/wealthmax.png");
+		Image img = Image.getInstance("https://myzone.wealthmax.co.uk/assets/img/wealthmax.png");
 		img.scaleAbsolute(100f, 24f);
 		document.add(img);
 
@@ -4860,7 +4860,7 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		Font fontTitle = FontFactory.getFont(FontFactory.COURIER);
 		fontTitle.setSize(16);
 
-		Image img = Image.getInstance("https://wmdev.theassay.co.uk/assets/img/wealthmax.png");
+		Image img = Image.getInstance("https://myzone.wealthmax.co.uk/assets/img/wealthmax.png");
 		img.scaleAbsolute(100f, 24f);
 		document.add(img);
 
