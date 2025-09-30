@@ -252,11 +252,10 @@ public class AdvisorApplicationController {
 		return response;
 	}
 
-	@GetMapping("/getNotificationTemplates")
-	public List<NotificationTemplateRes> getNotificationTemplates() {
-		List<NotificationTemplateRes> response = advisorApplicationService.getNotificationTemplates();
-		return response;
-	}
+    @GetMapping("/getNotificationTemplates")
+    public List<NotificationTemplateRes> getNotificationTemplates() {
+        return advisorApplicationService.getNotificationTemplates();
+    }
 
 	@GetMapping("/getNotificationDetails/{id}")
 	public NotificationTemplateRes getNotificationDetails(@PathVariable String id) {

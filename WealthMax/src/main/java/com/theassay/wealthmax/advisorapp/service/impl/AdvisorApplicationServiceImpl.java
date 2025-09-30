@@ -46,6 +46,8 @@ import java.util.concurrent.CompletableFuture;
 
 import java.util.*;
 import java.time.LocalDate;
+import java.util.stream.Collectors;
+
 @Slf4j
 @Transactional
 @Service
@@ -2422,26 +2424,24 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 		}
 	}
 
-	public List<NotificationTemplateRes> getNotificationTemplates() {
-		List<NotificationTemplateEntity> list = notificationTemplateRepository.findAll();
-		System.out.println(list);
-		System.out.println(list.size());
-		List<NotificationTemplateRes> templates = new ArrayList<>();
-		for (int i = 0; i < list.size(); i++) {
-			NotificationTemplateRes res = new NotificationTemplateRes();
-			res.setId(list.get(i).getId());
-			res.setNotificationId(list.get(i).getNotificationId());
-			res.setNotificationSubject(list.get(i).getNotificationSubject());
-			res.setNotificationContent(list.get(i).getNotificationContent());
-			res.setStatus(list.get(i).getStatus());
-			res.setCreatedBy(list.get(i).getCreatedBy());
-			res.setCreatedDate(list.get(i).getCreatedDate());
-			res.setUpdatedBy(list.get(i).getUpdatedBy());
-			res.setUpdatedDate(list.get(i).getUpdatedDate());
-			templates.add(res);
-		}
-		return templates;
-	}
+    public List<NotificationTemplateRes> getNotificationTemplates() {
+        return notificationTemplateRepository.findAll()
+                .stream()
+                .map(entity -> {
+                    NotificationTemplateRes res = new NotificationTemplateRes();
+                    res.setId(entity.getId());
+                    res.setNotificationId(entity.getNotificationId());
+                    res.setNotificationSubject(entity.getNotificationSubject());
+                    res.setNotificationContent(entity.getNotificationContent());
+                    res.setStatus(entity.getStatus());
+                    res.setCreatedBy(entity.getCreatedBy());
+                    res.setCreatedDate(entity.getCreatedDate());
+                    res.setUpdatedBy(entity.getUpdatedBy());
+                    res.setUpdatedDate(entity.getUpdatedDate());
+                    return res;
+                })
+                .collect(Collectors.toList());
+    }
 
 	public NotificationTemplateRes getNotificationDetails(String id) {
 		NotificationTemplateEntity entity = notificationTemplateRepository.findByNotificationId(id);
