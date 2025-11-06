@@ -29,7 +29,7 @@ import java.util.Random;
 
 
 @RestController
-@CrossOrigin("*")
+@CrossOrigin
 public class AdvisorApplicationController {
 
 	@Autowired
@@ -44,6 +44,10 @@ public class AdvisorApplicationController {
 	@Autowired
 	FileService fileService;
 
+	@GetMapping("/test")
+	public ResponseEntity<String> test() {
+		return new ResponseEntity<>("Hello Api new one", HttpStatus.OK);
+	}
 
 	@PostMapping("/addAdvisor")
 	public CommonResponse addAdvisor(@RequestBody AdvisorReq request) {
@@ -772,17 +776,6 @@ public class AdvisorApplicationController {
 		List<CategoryEntity> response = advisorApplicationService.getCategories();
 		return response;
 	}
-    @GetMapping("/test")
-    public String hello()
-    {
-        return "hello";
-    }
-
-    @GetMapping("/api/test")
-    public String test() {
-        return "Swagger Test OK!";
-    }
-
 
 	@PostMapping("/addCategory")
 	public CategoryEntity addCategory(@RequestBody CategoryEntity entity) {
