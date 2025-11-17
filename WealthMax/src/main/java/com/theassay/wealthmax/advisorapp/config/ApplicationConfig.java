@@ -29,7 +29,6 @@ public class ApplicationConfig {
         config.setAllowCredentials(true);
         config.setAllowedOrigins(
                 List.of(
-                        "https://stagemyzone.wealthmax.co.uk",
                         "http://localhost:8181",
                         "http://localhost:4200",
                         "http://192.168.1.39:8181",
