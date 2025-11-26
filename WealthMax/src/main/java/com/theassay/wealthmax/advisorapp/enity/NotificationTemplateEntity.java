@@ -25,8 +25,7 @@ public class NotificationTemplateEntity {
 	@Column(name = "notification_subject")
 	private String notificationSubject;
 
-
-    @Column(name = "notification_content", columnDefinition = "TEXT") // updated here
+    @Column(name = "notification_content")
     private String notificationContent;
 
 	@Column(name = "status")
