@@ -847,10 +847,8 @@ public class AdvisorApplicationController {
 	}
 
 	@GetMapping("/getAllCpdRegistrations")
-	public List<CpdRegisterEntity> getAllCpdRegister(
-			@RequestParam(defaultValue = "0") Integer page,
-			@RequestParam(defaultValue = "10") Integer size) {
-		return advisorApplicationService.getAllCpdRegistrations(page, size);
+	public ResponseEntity<List<CpdRegisterEntity>> getAllCpdRegister() {
+		return new ResponseEntity(advisorApplicationService.getAllCpdRegistrations(),HttpStatus.OK);
 	}
 	
 	@GetMapping("/getCpdById/{advisorId}")

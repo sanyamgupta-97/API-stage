@@ -28,10 +28,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -5624,14 +5621,14 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	}
 
 	@Override
-	public List<CpdRegisterEntity> getAllCpdRegistrations(Integer page, Integer size) {
-		Pageable pageable = PageRequest.of(page, size, Sort.by("createdDate").descending());
+	public List<CpdRegisterEntity> getAllCpdRegistrations() {
+//		Pageable pageable = PageRequest.of(page, size, Sort.by("createdDate").descending());
 
-		Page<CpdRegisterEntity> responsePage = this.cpdRegisterRepository.findAll(pageable);
+		List<CpdRegisterEntity> responsePage = this.cpdRegisterRepository.findAll();
 
 		List<CpdRegisterEntity> sanitizedResponse = new ArrayList<>();
 
-		for (CpdRegisterEntity entity : responsePage.getContent()) {
+		for (CpdRegisterEntity entity : responsePage) {
 			AdvisorEntity advRes = this.advisorRepository.findByAdvisorId(entity.getAdvisorId());
 			CpdRegisterEntity sanitizedEntity = new CpdRegisterEntity();
 			sanitizedEntity.setId(entity.getId());

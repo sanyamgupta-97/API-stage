@@ -272,7 +272,7 @@ public interface AdvisorApplicationService {
 
 	CommonResponse addCpdRegister(CpdRegisterReq request);
 
-	List<CpdRegisterEntity> getAllCpdRegistrations(Integer page, Integer size);
+	List<CpdRegisterEntity> getAllCpdRegistrations();
 
 	List<CpdRegisterEntity> getCpdByadvisorId(String advisorId);
 
