@@ -32,7 +32,7 @@ public class ApplicationConfig {
                         "http://localhost:8181",
                         "http://localhost:4200",
                         "http://192.168.1.39:8181",
-                        "https://stagingmyzone.wealthmax.co.uk"
+                        "https://myzone.wealthmax.co.uk"
                 )
         );
         config.addAllowedHeader("*");
