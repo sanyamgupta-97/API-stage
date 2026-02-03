@@ -1461,7 +1461,12 @@ public class AdvisorApplicationServiceImpl implements AdvisorApplicationService 
 	@Override
 	public CommonResponse addDeclaration(DeclarationReq request) {
 		CommonResponse response = new CommonResponse();
-		DeclarationEntity entity = new DeclarationEntity();
+		DeclarationEntity entity;
+        DeclarationEntity alreadyExist;
+
+        alreadyExist = declarationRepository.findByAdvisorId(request.getAdvisorId());
+        entity = alreadyExist != null ? alreadyExist : new DeclarationEntity();
+
 		// To edit and save
 		if (request.getId() != null) {
 			entity.setId(request.getId());
